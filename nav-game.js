@@ -280,10 +280,10 @@
 
   /* nav "~/play" replays the intro */
   var play = document.querySelector("[data-play]");
-  if (play) play.addEventListener("click", function (e) {
-    e.preventDefault(); window.scrollTo(0, 0); begin(false);
-  });
-  window.HeroGame = { replay: function () { window.scrollTo(0, 0); begin(false); } };
+  function jumpTop() { var h = document.documentElement; h.style.scrollBehavior = "auto"; window.scrollTo(0, 0); h.style.scrollBehavior = ""; }
+  function replay() { jumpTop(); if (location.hash) history.replaceState(null, "", location.pathname + location.search); begin(false); }
+  if (play) play.addEventListener("click", function (e) { e.preventDefault(); replay(); });
+  window.HeroGame = { replay: replay };
 
   /* ---------- back to the main page, from anywhere ---------- */
   function goHome(e) {
