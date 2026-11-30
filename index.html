@@ -14,11 +14,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0c0615">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Mono:wght@400;700&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <script>document.documentElement.className='js'</script>
 <style>
 /* TOKENS */
-:root{--ink:#0c0615;--plum:#1a0b2e;--card:#241238;--mag:#ff3df2;--cy:#38f3ff;--lime:#d4ff3a;--terra:#e2725b;--must:#f2b84b;--sage:#9db88a;--cream:#f6ecd9;--mut:#a79bbd;--disp:'Syne',sans-serif;--mono:'Space Mono',monospace;--serif:'Cormorant Garamond',serif;--gap:clamp(20px,5vw,72px)}
+:root{--ink:#0c0615;--plum:#1a0b2e;--card:#241238;--mag:#ff3df2;--cy:#38f3ff;--lime:#d4ff3a;--terra:#e2725b;--must:#f2b84b;--sage:#9db88a;--cream:#f6ecd9;--mut:#a79bbd;--disp:'Instrument Serif',serif;--mono:'DM Mono',monospace;--serif:'Instrument Serif',serif;--gap:clamp(20px,5vw,72px)}
 /* BASE */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -197,13 +197,65 @@ footer{background:#000;border-top:1px solid #fff}
 .sheet .win{box-shadow:0 18px 30px -14px rgba(0,0,0,.45),0 2px 4px rgba(0,0,0,.2)}
 .sheet #contact{background:#000;color:#fff;--ink:#000;--card:#111;--mag:#fff;--cy:#fff;--lime:#fff;--cream:#fff;--mut:#999}
 #contact input,#contact select,#contact textarea{border-color:#444}
+/* ===== FONT OVERRIDE ===== */
+body,input,select,textarea{font-family:'DM Sans',sans-serif;font-weight:400}
+h1,h2,.name,.card b,.card h3,.brand,.formal,.bio em,.l{font-weight:400}
+h1,h2{letter-spacing:-.02em}
+.name{font-size:clamp(48px,15vw,250px);letter-spacing:-.02em}
+.card h3{font-size:25px;line-height:1.15;letter-spacing:-.01em}
+.tl b{font:700 14px 'DM Sans',sans-serif}
+.bio{font-size:17px}
+.sheet h2{font-size:clamp(40px,6vw,76px)}
+/* ===== CLEAN / EDITORIAL ===== */
+.sheet{background:#fff;color:#111}
+.sheet section{padding:120px var(--gap)}
+.sheet .band{display:none}
+.sheet .sh{margin-bottom:56px;align-items:flex-end}
+.sheet h2{font:400 clamp(44px,6.5vw,88px)/1 'Instrument Serif',serif;letter-spacing:-.02em;text-shadow:none}
+.sheet h2 em{font-style:italic}
+.n{display:block;margin-bottom:18px;font:400 12px 'DM Mono',monospace;letter-spacing:2px;text-transform:uppercase;color:#777}
+.hint{color:#999}
+.sheet .tag{color:#777}
+.btn{border:0;border-radius:99px;background:#000;color:#fff;box-shadow:none;padding:13px 28px;font:500 13px 'DM Mono',monospace}
+.btn:hover{transform:none;box-shadow:none;background:#333}
+.sheet .rail{background:none;box-shadow:none;border-radius:0;padding:12px var(--gap) 40px;margin:0 calc(var(--gap)*-1);gap:22px}
+.sheet .card{border:1px solid #e6e6e6;border-radius:16px;background:#fff;padding:32px 28px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 14px 30px -18px rgba(0,0,0,.22)}
+.sheet .card:hover{transform:none;translate:0 -4px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 24px 40px -20px rgba(0,0,0,.3)}
+.sheet .card b{position:static;display:block;margin-bottom:18px;font:400 12px 'DM Mono',monospace;color:#999;-webkit-text-stroke:0;letter-spacing:2px}
+.sheet .card small{padding-right:0;color:#777;font-size:11px;letter-spacing:.5px}
+.sheet .card h3{font:400 26px/1.15 'Instrument Serif',serif;color:#000}
+.sheet .card p{border-top:1px solid #eee;color:#555;font-size:12px}
+.sheet .card p::before{color:#aaa}
+.sheet .win{border:1px solid #e6e6e6;border-radius:18px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 20px 40px -24px rgba(0,0,0,.25);background:#fff}
+.sheet .tb{background:#f6f6f6;color:#777;border-bottom:1px solid #eee;font-weight:400}
+.sheet .tb i{border:0;background:#ddd}
+.sheet .wb{padding:48px;gap:56px}
+.sheet .wb h3{color:#777;font-weight:400;letter-spacing:2px;text-transform:uppercase;font-size:11px}
+.sheet .formal{font:400 clamp(24px,3vw,38px)/1.3 'Instrument Serif',serif;font-style:normal;color:#000}
+.sheet .tl{border-left:1px solid #ddd}
+.sheet .tl li{color:#555;font-size:14px}
+.sheet .tl li::before{content:'';width:7px;height:7px;left:-22px;top:9px;border-radius:50%;background:#000}
+.sheet .tl time{color:#999}
+.sheet .tl b{color:#000}
+.sheet .pills li{border:1px solid #ddd;color:#333}
+.sheet .pills li:hover{border-color:#000;color:#000}
+.sheet #contact{background:#fff;color:#111;--ink:#fff;--card:#fff;--mag:#000;--cy:#000;--lime:#000;--cream:#000;--mut:#666}
+.sheet #contact input,.sheet #contact select,.sheet #contact textarea{border:1px solid #ddd;border-radius:10px;background:#fafafa;color:#000}
+.sheet #contact input:focus,.sheet #contact select:focus,.sheet #contact textarea:focus{border-color:#000;outline:0}
+.sheet dl{border:1px solid #e6e6e6;border-radius:14px}
+.sheet dl div{border-bottom:1px solid #eee}
+.sheet dl a:hover{text-decoration:underline;color:#000}
+footer{background:#fff;color:#111;border-top:1px solid #e6e6e6}
+footer .brand{color:#000}
+footer small{color:#888}
+.peek{font-weight:500}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <nav aria-label="Main">
 <a class="brand" href="#home" aria-label="Elaf Alnayer">E</a>
-<ul><li><a href="#research">~/research</a><li><a href="#dossier">~/dossier</a><li><a href="Elaf-Alnayer-CV.pdf" target="_blank" rel="noopener">~/cv</a><li><a href="projects.html">~/casework</a><li><a href="#contact">~/contact</a></ul>
+<ul><li><a href="#research">~/research</a><li><a href="#dossier">~/dossier</a><li><a href="Elaf-Alnayer-CV.pdf" target="_blank" rel="noopener">~/cv</a><li><a href="#contact">~/contact</a></ul>
 </nav>
 <main id="main">
 <div class="stage">
@@ -232,7 +284,7 @@ footer{background:#000;border-top:1px solid #fff}
   </svg>
 
   <div class="cue" id="cue">SCROLL ↓</div>
-  <a class="peek" href="#research"><span>02 — RESEARCH &amp; WORKING REPORTS</span><span>↓</span></a>
+  <a class="peek" href="#research"><span>01 — RESEARCH</span><span>↓</span></a>
 </div>
 
 <div class="scrollspace"></div>
@@ -240,21 +292,21 @@ footer{background:#000;border-top:1px solid #fff}
 <div class="sheet" id="sheet">
 
 <section id="research" aria-labelledby="rt">
-<div class="sh"><h2 id="rt">Research &amp; Working Reports</h2><span class="hint">drag or scroll sideways</span></div>
+<div class="sh"><h2 id="rt"><span class="n">01 — Research</span>Working <em>reports</em></h2><span class="hint">drag or scroll sideways →</span></div>
 <div class="rail" id="rail">
 <a class="card rv" href="hate-speech.html"><b>01</b><small>Lead Researcher · HBs &amp; Build Up</small><h3>Online Hate Speech in Sudan: A Systemic Design Analysis</h3><p>Diagnostic blueprint with multi-layered stakeholder map</p></a>
 <a class="card rv" href="cosp.html"><b>02</b><small>Research Assistant · ISTinaD</small><h3>Sustainable Financing of Communally Operated Social Service Provision (COSP)</h3><p>Presented at DSA 2025 (Bath, UK) · SASE 2025 (Montreal, Canada)</p></a>
-<a class="card rv" href="project.html?id=03"><b>03</b><small>Research Assistant · ERF / RAISED Africa</small><h3>Renewable Energy Access Impact on Africa's Socio-Economic Development — Sudan Case Study</h3><p>Co-authoring National Case Study (Expected Jan–Apr 2027) · Regional Policy Forum (2028)</p></a>
+<a class="card rv" href="renewable.html"><b>03</b><small>Research Assistant · ERF / RAISED Africa</small><h3>Renewable Energy Access Impact on Africa's Socio-Economic Development — Sudan Case Study</h3><p>Co-authoring National Case Study (Expected Jan–Apr 2027) · Regional Policy Forum (2028)</p></a>
 <a class="card rv" href="fintech.html"><b>04</b><small>Lead Author · ISTinaD Research Centre</small><h3>Digital Payment Technology in Sudan — Policy Paper</h3><p>Published policy brief · istinad.org/policy-paper-digital-payment-technology-in-sudan</p></a>
 <a class="card rv" href="sorghum.html"><b>05</b><small>Lead Author · University of Khartoum</small><h3>Enhancement of Sorghum Forecasting Models: Optimizing XGBoost Regressors</h3><p>Published at ICECCE 2023 (UAE) · DOI: 10.1109/ICECCE61019.2023.10442132</p></a>
-<a class="card rv" href="project.html?id=06"><b>06</b><small>Data Scientist · UNICEF × World Bank × ERF</small><h3>Evolving Governance Modalities of Service Provision</h3><p>Co-authored comprehensive report for UNICEF and the World Bank</p></a>
+<a class="card rv" href="governance.html"><b>06</b><small>Data Scientist · UNICEF × World Bank × ERF</small><h3>Evolving Governance Modalities of Service Provision</h3><p>Co-authored comprehensive report for UNICEF and the World Bank</p></a>
 </div>
 </section>
 
 <div class="band" aria-hidden="true"></div>
 
 <section id="dossier" aria-labelledby="dt">
-<div class="sh"><h2 id="dt">The formal file</h2><span class="hint">the grown-up version of me</span></div>
+<div class="sh"><h2 id="dt"><span class="n">02 — Profile</span>The formal <em>file</em></h2><span class="hint">the grown-up version of me</span></div>
 <div class="win rv">
 <div class="tb"><i></i><i></i><i></i><span>elaf_formal_bio.txt</span></div>
 <div class="wb">
@@ -292,7 +344,7 @@ footer{background:#000;border-top:1px solid #fff}
 <div class="ct">
 <div>
 <span class="tag">// get in touch</span>
-<h2 id="ct">Let's work together.</h2>
+<h2 id="ct"><span class="n">03 — Contact</span>Let's work <em>together.</em></h2>
 <p class="sub">Available for research collaborations, data analysis projects, policy consulting, and speaking engagements. Based in UAE, working globally.</p>
 <dl>
 <div><dt>Email</dt><dd><a href="mailto:alnayer.eee@gmail.com">alnayer.eee@gmail.com</a></dd></div>
