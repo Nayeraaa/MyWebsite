@@ -1,0 +1,289 @@
+/* =====================================================================
+   nav-game.js — hero game for the scroll hero (SINGLE FILE)
+   Contains: config + CSS + markup + logic. Replaces nav-game.css AND the
+   old nav-game.js. Needs the existing #home, #sheet and the ROBOT (.sk-*)
+   + pose-walk / pose-dance CSS that is already inside index.html.
+   ===================================================================== */
+(function () {
+  "use strict";
+
+  /* ---------- EDIT ME: everything you'd want to tweak ---------- */
+  var CONFIG = {
+    title: "Elaf Alnayer",
+    subtitle: "Start by walking over a desired section, or click it",
+    hintKey: "← → / A D to walk · hover a folder · or scroll ↓",
+    hintTouch: "tap a folder to walk there · or scroll ↓",
+    loadingMs: 2600,   // minimum fake-load time
+    arrivalMs: 700,    // the "beat" standing on a folder before it opens
+    speed: 0.26,       // walking speed, fraction of screen width per second
+    folders: [
+      // type: "section" -> smooth-scrolls to an #id on this page
+      //       "link"    -> goes to a URL / file (same tab)
+      //       "event"   -> fires document event "hg:open" {detail:{id}}
+      { id: "research", label: "Research", type: "section", href: "#research" },
+      { id: "profile",  label: "Profile",  type: "section", href: "#dossier"  },
+      { id: "cv",       label: "CV",       type: "link",    href: "Elaf-Alnayer-CV.pdf" },
+      { id: "contact",  label: "Contact",  type: "section", href: "#contact"  }
+    ]
+  };
+
+  var home = document.getElementById("home");
+  var sheet = document.getElementById("sheet");
+  if (!home) return;
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- CSS (injected, all scoped to #hg / #home) ---------- */
+  var css = [
+    "html.hg-lock{overflow:hidden}",
+    "#home .cue{display:none}",
+    "#hg{position:absolute;inset:0;z-index:2;pointer-events:none;color:#fff;font:400 10px/1.8 'Press Start 2P',monospace}",
+    "#hg a,#hg button{pointer-events:auto}",
+    "#hg button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}",
+
+    /* header */
+    ".hg-head{position:absolute;left:0;right:0;top:clamp(64px,13vh,130px);text-align:center;padding:0 16px;opacity:0;transform:translateY(-10px);transition:opacity .6s .15s,transform .6s .15s}",
+    ".hg-title{font:400 clamp(16px,3.6vw,30px)/1.4 'Press Start 2P',monospace;margin:0 0 16px;letter-spacing:0}",
+    ".hg-sub{font-size:clamp(7px,1.35vw,11px);color:#bbb;max-width:640px;margin:0 auto;line-height:2}",
+    ".hg-hint{font-size:clamp(6px,1.1vw,8px);color:#777;margin-top:10px;line-height:2}",
+    ".hg-touch{display:none}@media (hover:none){.hg-key{display:none}.hg-touch{display:inline}}",
+    "#hg.ready .hg-head{opacity:1;transform:none}",
+
+    /* folders: icon sits on the ground line, label underneath it */
+    ".hg-folders{position:absolute;left:0;right:0;bottom:10vh;display:flex;justify-content:space-around;padding:0 4%;opacity:0;transition:opacity .6s .3s}",
+    "#hg.ready .hg-folders{opacity:1}",
+    ".hg-f{display:flex;flex-direction:column;align-items:center;width:clamp(64px,17vw,140px);color:#fff;text-decoration:none}",
+    ".hg-f svg{width:78%;height:auto;display:block;image-rendering:pixelated;shape-rendering:crispEdges;filter:drop-shadow(4px 4px 0 rgba(255,255,255,.14));transition:transform .2s}",
+    ".hg-f:hover svg,.hg-f:focus-visible svg,.hg-f.hot svg{transform:translateY(-8px)}",
+    ".hg-gap{height:max(0px,calc(7vh - 26px))}",
+    ".hg-lab{position:relative;height:26px;text-align:center}",
+    ".hg-lab span{display:inline-block;font-size:clamp(6px,1.5vw,9px);line-height:18px;padding:0 6px;white-space:nowrap}",
+    ".hg-lab i{position:absolute;left:0;bottom:0;height:3px;width:0;background:#fff}",
+    ".hg-f.hot .hg-lab span,.hg-f:hover .hg-lab span,.hg-f:focus-visible .hg-lab span{background:#fff;color:#000}",
+    "#hg a:focus-visible,#hg button:focus-visible{outline:3px solid #fff;outline-offset:4px}",
+
+    /* character wrapper: x-position + scale come from JS */
+    ".hg-char{position:absolute;left:0;bottom:calc(17vh - 2px);width:46px;height:58px;transform-origin:50% 100%;z-index:4;will-change:transform;transition:bottom .7s cubic-bezier(.5,0,.3,1)}",
+    "#hg:not(.ready) .hg-char{bottom:46vh}",
+    ".hg-flip,.hg-ci{width:100%;height:100%}",
+    ".hg-ci{transform-origin:50% 100%}",
+    ".hg-char[data-s=spin] .hg-ci{animation:hg-turn 1.1s steps(8) infinite}",
+    ".hg-char[data-s=idle] .hg-ci{animation:hg-breathe 1.6s steps(2) infinite}",
+    "@keyframes hg-turn{from{transform:perspective(400px) rotateY(0)}to{transform:perspective(400px) rotateY(360deg)}}",
+    "@keyframes hg-breathe{50%{transform:translateY(-2px)}}",
+
+    /* sidekick -> black & white, layered for the walking pose:
+       legs < body < neck < arms < head < hair < pin */
+    "#hg .sidekick{transition:none}",
+    "#hg .sk-leg{background:#fff;z-index:0}",
+    "#hg .sk-body{z-index:1;background:#000;border-color:#fff;box-shadow:none}",
+    "#hg .sk-nk{z-index:2;border-bottom-color:#fff}",
+    "#hg .sk-arm{z-index:3;background:#fff}",
+    "#hg .sk-head{z-index:4;background:#000;border:1.5px solid #fff}",
+    "#hg .sk-e,#hg .sk-er{background:#fff;box-shadow:none}",
+    "#hg .sk-m{background:#fff}",
+    "#hg .sk-hair{z-index:5;background:#fff;box-shadow:-6px 4px 0 -1px #fff,6px 4px 0 -1px #fff,0 -3px 0 -1px #fff}",
+    "#hg .sk-pin{z-index:6;background:#000;box-shadow:none}",
+    "#hg .sk-sh{background:radial-gradient(ellipse,rgba(255,255,255,.28),transparent 75%)}",
+    "#hg .pose-walk .sk-hair,#hg .pose-walk .sk-pin{animation:bob .6s ease-in-out infinite}",
+
+    /* loader */
+    ".hg-load{position:absolute;left:50%;bottom:26vh;width:min(280px,70vw);transform:translateX(-50%);text-align:center;transition:opacity .45s,transform .45s}",
+    ".hg-bar{height:16px;border:3px solid #fff;margin:12px 0;padding:2px}",
+    ".hg-bar i{display:block;height:100%;width:0;background:#fff}",
+    ".hg-pct{font-size:10px}",
+    "#hg.ready .hg-load{opacity:0;transform:translate(-50%,12px);pointer-events:none}",
+    ".hg-skip{position:absolute;right:var(--gap,20px);bottom:calc(9vh + 14px);z-index:5;padding:8px 10px;border:2px solid #fff!important;font-size:8px;color:#fff}",
+    ".hg-skip:hover{background:#fff!important;color:#000}",
+    "#hg.ready .hg-skip{display:none}",
+    "@media (prefers-reduced-motion:reduce){#hg *,#hg{animation:none!important;transition:none!important}}"
+  ].join("\n");
+  var st = document.createElement("style"); st.id = "hg-css"; st.textContent = css; document.head.appendChild(st);
+
+  /* ---------- markup ---------- */
+  var folderSvg = '<svg viewBox="0 0 16 13" aria-hidden="true"><rect x="0" y="0" width="7" height="3" fill="#aaa"/>' +
+    '<rect x="0" y="2" width="16" height="11" fill="#fff"/><rect x="0" y="12" width="16" height="1" fill="#999"/>' +
+    '<rect x="2" y="5" width="12" height="1" fill="#000" opacity=".25"/><rect x="2" y="8" width="8" height="1" fill="#000" opacity=".25"/></svg>';
+
+  var robot = '<div class="sidekick" aria-hidden="true">' +
+    '<i class="sk-leg l"></i><i class="sk-leg r"></i><i class="sk-body"></i><i class="sk-nk"></i>' +
+    '<i class="sk-arm l"></i><i class="sk-arm r"></i>' +
+    '<i class="sk-head"><i class="sk-e l"></i><i class="sk-e r"></i><i class="sk-er l"></i><i class="sk-er r"></i><i class="sk-m"></i></i>' +
+    '<i class="sk-hair"></i><i class="sk-pin"></i><i class="sk-sh"></i></div>';
+
+  var hg = document.createElement("div");
+  hg.id = "hg";
+  hg.innerHTML =
+    '<div class="hg-head"><div class="hg-title"></div><p class="hg-sub"></p>' +
+    '<p class="hg-hint"><span class="hg-key"></span><span class="hg-touch"></span></p></div>' +
+    '<nav class="hg-folders" aria-label="Sections"></nav>' +
+    '<div class="hg-char" data-s="spin"><div class="hg-flip"><div class="hg-ci">' + robot + '</div></div></div>' +
+    '<div class="hg-load" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">LOADING' +
+    '<div class="hg-bar"><i></i></div><div class="hg-pct">0%</div></div>' +
+    '<button class="hg-skip" type="button">SKIP</button>';
+  home.insertBefore(hg, home.firstChild);
+
+  var $ = function (s) { return hg.querySelector(s); };
+  $(".hg-title").textContent = CONFIG.title;
+  $(".hg-sub").textContent = CONFIG.subtitle;
+  $(".hg-key").textContent = CONFIG.hintKey;
+  $(".hg-touch").textContent = CONFIG.hintTouch;
+
+  var charEl = $(".hg-char"), flipEl = $(".hg-flip"), bot = $(".sidekick"),
+      barFill = $(".hg-bar i"), pctEl = $(".hg-pct"), loader = $(".hg-load"), nav = $(".hg-folders");
+
+  var folders = CONFIG.folders.map(function (c) {
+    var a = document.createElement("a");
+    a.className = "hg-f"; a.href = c.href;
+    a.innerHTML = folderSvg + '<div class="hg-gap"></div><div class="hg-lab"><span></span><i></i></div>';
+    a.querySelector("span").textContent = c.label;
+    nav.appendChild(a);
+    return { cfg: c, el: a, bar: a.querySelector(".hg-lab i"), c: 0 };
+  });
+
+  /* ---------- state ---------- */
+  var W = 0, K = 3, x = 0, target = null, hoverSet = false, face = 1;
+  var keys = { l: false, r: false };
+  var ready = false, opening = false, locked = null, dwellF = null, dwellT = 0;
+  var t0 = 0, fontsOk = false, lastPct = -1, last = 0, curS = "", curWalk = false, curDance = false;
+
+  function measure() {
+    var oldW = W; W = home.clientWidth;
+    K = Math.max(1.8, Math.min(3.6, innerHeight / 240, innerWidth / 120));
+    if (oldW && x) x = x / oldW * W;
+    var hr = home.getBoundingClientRect();
+    folders.forEach(function (f) { var r = f.el.getBoundingClientRect(); f.c = r.left - hr.left + r.width / 2; });
+  }
+  function clampX() { var p = 23 * K; x = Math.max(p, Math.min(W - p, x)); }
+  function render() {
+    charEl.style.transform = "translate3d(" + (x - 23) + "px,0,0) scale(" + K + ")";
+    flipEl.style.transform = "scaleX(" + face + ")";
+  }
+  function setS(s) { if (s !== curS) { curS = s; charEl.setAttribute("data-s", s); } }
+  function pose(walk, dance) {
+    if (walk !== curWalk) { curWalk = walk; bot.classList.toggle("pose-walk", walk); }
+    if (dance !== curDance) { curDance = dance; bot.classList.toggle("pose-dance", dance); }
+  }
+
+  /* ---------- loading / replay ---------- */
+  function begin(skipLoad) {
+    opening = false; locked = null; dwellF = null; dwellT = 0; target = null;
+    ready = false; lastPct = -1; hg.classList.remove("ready");
+    measure(); x = W / 2; face = 1; clampX(); render(); setS("spin"); pose(false, false);
+    t0 = performance.now(); if (skipLoad) t0 = -1e9;
+    if (!skipLoad) { document.documentElement.classList.add("hg-lock"); }
+    setTimeout(function () { fontsOk = true; }, 3000);
+  }
+  function finish() {
+    ready = true; document.documentElement.classList.remove("hg-lock");
+    hg.classList.add("ready"); setS("idle"); measure(); last = performance.now();
+  }
+  fontsOk = !(document.fonts && document.fonts.ready);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fontsOk = true; });
+
+  /* ---------- main loop ---------- */
+  function loop(now) {
+    requestAnimationFrame(loop);
+    if (!ready) {
+      var dur = reduce ? 300 : CONFIG.loadingMs, p = Math.min(1, (now - t0) / dur);
+      var pc = Math.round(100 * (1 - Math.pow(1 - p, 2.2)));
+      if (!fontsOk && pc > 92) pc = 92;
+      if (pc !== lastPct) {
+        lastPct = pc; barFill.style.width = pc + "%"; pctEl.textContent = pc + "%";
+        loader.setAttribute("aria-valuenow", pc);
+      }
+      if (pc >= 100 && fontsOk) finish();
+      return;
+    }
+    var dt = Math.min(0.05, (now - last) / 1000); last = now;
+    var sp = Math.max(220, W * CONFIG.speed), dir = (keys.r ? 1 : 0) - (keys.l ? 1 : 0), moving = false;
+    if (!opening) {
+      if (dir) { target = null; x += dir * sp * dt; face = dir; moving = true; }
+      else if (target !== null) {
+        var d = target - x;
+        if (reduce || Math.abs(d) <= Math.max(2, sp * dt)) { x = target; target = null; }
+        else { x += (d > 0 ? 1 : -1) * sp * dt; face = d > 0 ? 1 : -1; moving = true; }
+      }
+      clampX();
+    }
+    render();
+
+    /* arrival: stand on a folder for a beat -> opens */
+    var thr = Math.max(26, 18 * K), near = null;
+    for (var i = 0; i < folders.length; i++) if (Math.abs(x - folders[i].c) < thr) { near = folders[i]; break; }
+    folders.forEach(function (f) { f.el.classList.toggle("hot", f === near); });
+    if (!near) locked = null;
+    var arming = near && !moving && !opening && near !== locked && target === null;
+    if (arming) {
+      if (dwellF !== near) { dwellF = near; dwellT = 0; }
+      dwellT += dt * 1000;
+      near.bar.style.width = Math.min(100, dwellT / CONFIG.arrivalMs * 100) + "%";
+      if (dwellT >= CONFIG.arrivalMs) open(near);
+    } else if (dwellF) { dwellF.bar.style.width = "0"; dwellF = null; dwellT = 0; }
+
+    pose(moving, !!arming && dwellT > 150);
+    setS(moving ? "walk" : "idle");
+  }
+
+  /* ---------- opening ---------- */
+  function open(f) {
+    if (opening) return;
+    opening = true; locked = f; pose(false, true);
+    setTimeout(function () {
+      var c = f.cfg;
+      if (c.type === "link") { window.location.href = c.href; return; }
+      if (c.type === "event") document.dispatchEvent(new CustomEvent("hg:open", { detail: { id: c.id } }));
+      else { var el = document.querySelector(c.href); if (el) el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }
+      f.bar.style.width = "0"; dwellF = null; dwellT = 0;
+      setTimeout(function () { opening = false; pose(false, false); }, 500);
+    }, reduce ? 0 : 250);
+  }
+  function walkTo(f, byHover) { if (!ready || opening) return; target = f.c; hoverSet = !!byHover; }
+  function atFolder(f) { return Math.abs(x - f.c) < Math.max(26, 18 * K); }
+
+  /* ---------- input ---------- */
+  folders.forEach(function (f) {
+    f.el.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") walkTo(f, true); });
+    f.el.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse" && hoverSet && !opening) target = null; });
+    f.el.addEventListener("focus", function () { walkTo(f, false); });
+    f.el.addEventListener("click", function (e) {
+      e.preventDefault();
+      if (!ready || opening) return;
+      if (atFolder(f)) open(f); else walkTo(f, false);
+    });
+  });
+  home.addEventListener("click", function (e) { /* click empty stage = walk there */
+    if (!ready || opening || e.target.closest("a,button,nav,.peek")) return;
+    target = e.clientX - home.getBoundingClientRect().left; hoverSet = false;
+  });
+  $(".hg-skip").addEventListener("click", function () { t0 = -1e9; fontsOk = true; });
+
+  function heroVisible() { return !sheet || sheet.getBoundingClientRect().top > innerHeight * 0.35; }
+  function keyDir(e) {
+    var k = e.key;
+    if (k === "ArrowLeft" || k === "a" || k === "A") return "l";
+    if (k === "ArrowRight" || k === "d" || k === "D") return "r";
+    return null;
+  }
+  addEventListener("keydown", function (e) {
+    var d = keyDir(e);
+    if (!d || !ready || e.ctrlKey || e.metaKey || e.altKey || !heroVisible()) return;
+    if (/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || "")) return;
+    keys[d] = true; if (e.key.indexOf("Arrow") === 0) e.preventDefault();
+  });
+  addEventListener("keyup", function (e) { var d = keyDir(e); if (d) keys[d] = false; });
+  addEventListener("blur", function () { keys.l = keys.r = false; });
+  addEventListener("resize", function () { measure(); clampX(); if (ready) render(); });
+  addEventListener("pageshow", function (e) { if (e.persisted) begin(true), finish(); });
+
+  /* nav "~/play" replays the intro */
+  var play = document.querySelector("[data-play]");
+  if (play) play.addEventListener("click", function (e) {
+    e.preventDefault(); window.scrollTo(0, 0); begin(false);
+  });
+  window.HeroGame = { replay: function () { window.scrollTo(0, 0); begin(false); } };
+
+  /* ---------- go ---------- */
+  var deepLinked = !!location.hash && location.hash !== "#home" && location.hash !== "#play";
+  begin(deepLinked || reduce);          // deep link -> skip intro so the browser lands on the section
+  requestAnimationFrame(loop);
+})();
