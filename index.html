@@ -169,6 +169,52 @@ footer small{font:400 11px var(--mono);color:var(--mut)}
 /* RESPONSIVE */
 @media(max-width:860px){.hero,.ct,.wb{grid-template-columns:1fr}.hero{min-height:auto}.portrait{order:-1;width:min(76%,300px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
+  /* ===== B&W + SCROLL-HERO OVERRIDE ===== */
+:root{--ink:#000;--plum:#0a0a0a;--card:#111;--mag:#fff;--cy:#fff;--lime:#fff;--terra:#888;--must:#bbb;--sage:#777;--cream:#fff;--mut:#8f8f8f}
+body{background:#000}
+body::after{display:none}
+h2{text-shadow:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* nav + "E" signature */
+nav{position:fixed;left:0;right:0;top:0;background:none;backdrop-filter:none;border:0;mix-blend-mode:difference;color:#fff}
+.brand{font:italic 500 40px/1 var(--serif);letter-spacing:0}
+footer{background:#000;border-top:1px solid #fff}
+
+/* HERO (sticky, 100vh) */
+.stage{position:relative}
+.hero-stick{position:sticky;top:0;height:100vh;overflow:hidden;background:#000;z-index:1}
+.scrollspace{height:300vh}
+#char{position:absolute;left:50%;bottom:6.7vh;height:62vh;aspect-ratio:240/340;transform:translateX(-50%);overflow:visible;z-index:2}
+.name{position:absolute;inset:0 0 14vh;z-index:1;display:grid;place-items:center;white-space:nowrap;text-align:center;
+  font:800 clamp(40px,11vw,170px)/.9 var(--disp);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px #fff;opacity:0;pointer-events:none}
+.ground{position:absolute;left:0;right:0;bottom:14vh;height:3vh;z-index:1;border-top:2px solid #fff;
+  background:linear-gradient(90deg,#fff 2px,transparent 2px) 0 0/70px 60% repeat-x}
+.cue{position:absolute;left:var(--gap);bottom:calc(9vh + 20px);z-index:3;font:400 12px var(--mono);color:#8f8f8f;letter-spacing:2px}
+.peek{position:absolute;left:6%;right:6%;bottom:0;height:9vh;z-index:3;display:flex;align-items:flex-start;justify-content:space-between;
+  padding:20px 32px;background:#fff;color:#000;border-radius:28px 28px 0 0;font:700 12px var(--mono);letter-spacing:2px}
+
+/* SECTION 2+ : white sheet that slides over the hero, goes full width at screen middle */
+.sheet{position:relative;z-index:5;width:88%;margin:0 auto;background:#fff;color:#000;border-radius:28px 28px 0 0;
+  transition:width .7s cubic-bezier(.16,1,.3,1),border-radius .7s;
+  --ink:#fff;--plum:#f4f4f4;--card:#fff;--mag:#000;--cy:#000;--lime:#000;--terra:#444;--must:#222;--sage:#777;--cream:#000;--mut:#555}
+.sheet.full{width:100%;border-radius:0}
+.sheet .band{height:10px;background:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 10px)}
+.sheet input,.sheet select,.sheet textarea{border-color:#000}
+
+/* research boxes "sitting" in a recessed tray */
+.sheet .rail{margin:0;padding:36px 28px 40px;border-radius:18px;background:#e9e9e9;
+  box-shadow:inset 0 8px 16px -6px rgba(0,0,0,.3),inset 0 -2px 0 #fff}
+.sheet .card{border:1px solid #000;border-radius:14px;
+  box-shadow:inset 0 1px 0 #fff,0 16px 22px -12px rgba(0,0,0,.5),0 3px 6px rgba(0,0,0,.2)}
+.sheet .card.rv{transition:opacity .8s,transform .8s,translate .25s,box-shadow .25s}
+.sheet .card:hover{translate:0 -6px;box-shadow:inset 0 1px 0 #fff,0 26px 30px -14px rgba(0,0,0,.55),0 4px 8px rgba(0,0,0,.2)}
+.sheet .win{box-shadow:0 18px 30px -14px rgba(0,0,0,.45),0 2px 4px rgba(0,0,0,.2)}
+
+/* contact flips back to black */
+.sheet #contact{background:#000;color:#fff;--ink:#000;--card:#111;--mag:#fff;--cy:#fff;--lime:#fff;--cream:#fff;--mut:#999}
+#contact input,#contact select,#contact textarea{border-color:#444}
+  
 </style>
 </head>
 <body>
