@@ -14,8 +14,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0c0615">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=Press+Start+2P&display=swap" rel="stylesheet">
 <script>document.documentElement.className='js'</script>
+<link rel="stylesheet" href="nav-game.css">
 <style>
 /* TOKENS */
 :root{--ink:#0c0615;--plum:#1a0b2e;--card:#241238;--mag:#ff3df2;--cy:#38f3ff;--lime:#d4ff3a;--terra:#e2725b;--must:#f2b84b;--sage:#9db88a;--cream:#f6ecd9;--mut:#a79bbd;--disp:'Instrument Serif',serif;--mono:'DM Mono',monospace;--serif:'Instrument Serif',serif;--gap:clamp(20px,5vw,72px)}
@@ -255,7 +256,7 @@ footer small{color:#888}
 <a class="skip" href="#main">Skip to content</a>
 <nav aria-label="Main">
 <a class="brand" href="#home" aria-label="Elaf Alnayer">E</a>
-<ul><li><a href="#research">~/research</a><li><a href="#dossier">~/dossier</a><li><a href="Elaf-Alnayer-CV.pdf" target="_blank" rel="noopener">~/cv</a><li><a href="#contact">~/contact</a></ul>
+<ul><li><a href="#play" data-play>~/play</a><li><a href="#research">~/research</a><li><a href="#dossier">~/dossier</a><li><a href="Elaf-Alnayer-CV.pdf" target="_blank" rel="noopener">~/cv</a><li><a href="#contact">~/contact</a></ul>
 </nav>
 <main id="main">
 <div class="stage">
@@ -295,8 +296,8 @@ footer small{color:#888}
 <div class="sh"><h2 id="rt"><span class="n">01 — Research</span>Working <em>reports</em></h2><span class="hint">drag or scroll sideways →</span></div>
 <div class="rail" id="rail">
 <a class="card rv" href="hate-speech.html"><b>01</b><small>Lead Researcher · HBs &amp; Build Up</small><h3>Online Hate Speech in Sudan: A Systemic Design Analysis</h3><p>Diagnostic blueprint with multi-layered stakeholder map</p></a>
-<a class="card rv" href="cosp.html"><b>02</b><small>Research Assistant · ISTinaD Research Centre</small><h3>Sustainable Financing of Communally Operated Social Service Provision (COSP)</h3><p>Presented at DSA 2025 (Bath, UK) · SASE 2025 (Montreal, Canada)</p></a>
-<a class="card rv" href="Blockchain.html"><b>03</b><small>Research Fellow · ISTinaD Research Centre</small><h3>Blockchain-Enabled Resource Coordination</h3><p>Producing a series of articles</p></a>
+<a class="card rv" href="cosp.html"><b>02</b><small>Research Assistant · ISTinaD</small><h3>Sustainable Financing of Communally Operated Social Service Provision (COSP)</h3><p>Presented at DSA 2025 (Bath, UK) · SASE 2025 (Montreal, Canada)</p></a>
+<a class="card rv" href="renewable.html"><b>03</b><small>Research Assistant · ERF / RAISED Africa</small><h3>Renewable Energy Access Impact on Africa's Socio-Economic Development — Sudan Case Study</h3><p>Co-authoring National Case Study (Expected Jan–Apr 2027) · Regional Policy Forum (2028)</p></a>
 <a class="card rv" href="fintech.html"><b>04</b><small>Lead Author · ISTinaD Research Centre</small><h3>Digital Payment Technology in Sudan — Policy Paper</h3><p>Published policy brief · istinad.org/policy-paper-digital-payment-technology-in-sudan</p></a>
 <a class="card rv" href="sorghum.html"><b>05</b><small>Lead Author · University of Khartoum</small><h3>Enhancement of Sorghum Forecasting Models: Optimizing XGBoost Regressors</h3><p>Published at ICECCE 2023 (UAE) · DOI: 10.1109/ICECCE61019.2023.10442132</p></a>
 <a class="card rv" href="governance.html"><b>06</b><small>Data Scientist · UNICEF × World Bank × ERF</small><h3>Evolving Governance Modalities of Service Provision</h3><p>Co-authored comprehensive report for UNICEF and the World Bank</p></a>
@@ -423,5 +424,6 @@ r.style.color=j.success?'#9bff9b':'#ff7a7a';r.textContent=j.success?'Message sen
 catch{r.style.color='#ff7a7a';r.textContent='Network error. Please try again later.'}
 b.disabled=false})})();
 </script>
+<script src="nav-game.js" defer></script>
 </body>
 </html>
