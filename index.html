@@ -4,735 +4,27 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Elaf Alnayer — Data Analyst & Researcher</title>
+<meta name="description" content="Researcher and analyst exploring the power dynamics of the digital economy. Combining rigorous informatics with a focus on how technology and data shape local communities."/>
+<link rel="canonical" href="https://nayeraaa.github.io/MyWebsite/"/>
+<meta property="og:title" content="Elaf Alnayer — Data Analyst & Researcher"/>
+<meta property="og:description" content="Researcher and analyst exploring the power dynamics of the digital economy. Combining rigorous informatics with a focus on how technology and data shape local communities."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://nayeraaa.github.io/MyWebsite/"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="theme-color" content="#0B1120"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
-<style>
-/* ── TOKENS ─────────────────────────────── */
-:root {
-  --night:   #0B1120;
-  --deep:    #111827;
-  --surface: #1A2438;
-  --rim:     rgba(78,205,196,0.15);
-  --teal:    #4ECDC4;
-  --amber:   #F7C59F;
-  --sand:    #E8E0D0;
-  --muted:   #8892A4;
-  --mono:    'Space Mono', monospace;
-  --display: 'Space Grotesk', sans-serif;
-  --body:    'Inter', sans-serif;
-  --ease:    cubic-bezier(0.16,1,0.3,1);
-  --max:     1140px;
-  --gap:     clamp(24px,6vw,80px);
-}
-
-/* ── RESET ──────────────────────────────── */
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{font-size:16px;scroll-behavior:smooth}
-body{font-family:var(--body);background:var(--night);color:var(--sand);overflow-x:hidden;-webkit-font-smoothing:antialiased}
-
-/* Subtle film-grain, sits above the background but below all content — gives the
-   flat dark palette an "artistic print" texture instead of a flat CSS fill. */
-body::before{
-  content:'';
-  position:fixed;inset:0;z-index:1;
-  pointer-events:none;
-  opacity:0.035;
-  mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* Custom cursor is opt-in via JS adding .has-cursor to <html> once it confirms
-   a fine pointer is present — this keeps native cursors/tap targets intact on touch. */
-html.has-cursor, html.has-cursor a, html.has-cursor button, html.has-cursor input,
-html.has-cursor textarea, html.has-cursor select{ cursor:none; }
-
-.cursor-dot,.cursor-ring{
-  position:fixed;top:0;left:0;z-index:9999;
-  pointer-events:none;
-  border-radius:50%;
-  transform:translate(-50%,-50%);
-  will-change:transform;
-}
-.cursor-dot{
-  width:6px;height:6px;
-  background:var(--teal);
-}
-.cursor-ring{
-  width:34px;height:34px;
-  border:1px solid rgba(78,205,196,0.5);
-  display:flex;align-items:center;justify-content:center;
-  transition:width .25s var(--ease),height .25s var(--ease),border-color .25s var(--ease),background .25s var(--ease);
-}
-.cursor-ring .cursor-label{
-  font-family:var(--mono);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;
-  color:var(--night);
-  opacity:0;
-  transition:opacity .2s ease;
-  white-space:nowrap;
-}
-/* Hover state: ring grows, fills teal, and can show a contextual word (e.g. VIEW, SEND) */
-.cursor-ring.is-active{
-  width:64px;height:64px;
-  background:var(--teal);
-  border-color:var(--teal);
-}
-.cursor-ring.is-active .cursor-label{opacity:1}
-.cursor-ring.is-active ~ .cursor-dot,
-body.cursor-hovering .cursor-dot{opacity:0}
-@media(hover:none),(pointer:coarse){
-  .cursor-dot,.cursor-ring{display:none}
-}
-a{color:inherit;text-decoration:none}
-img{display:block;width:100%}
-
-/* ── UTILS ──────────────────────────────── */
-.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gap)}
-.tag{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--teal);display:inline-block;margin-bottom:12px}
-.grid-line{position:absolute;inset:0;background-image:linear-gradient(rgba(78,205,196,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(78,205,196,0.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
-
-/* ── NAV ────────────────────────────────── */
-nav{position:fixed;top:0;left:0;right:0;z-index:900;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--gap);border-bottom:1px solid rgba(78,205,196,0.1);background:rgba(11,17,32,0.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-.nav-logo{font-family:var(--display);font-size:15px;font-weight:700;letter-spacing:-0.3px;color:var(--sand);position:relative;z-index:2}
-.nav-logo span{color:var(--teal)} 
-  .brand{display:flex;align-items:center;gap:10px;position:relative;z-index:2}
-.brand-glyph{
-  width:18px;height:18px;
-  display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);
-  gap:2px;flex-shrink:0;
-}
-.brand-glyph i{display:block;background:var(--sand)}
-.brand-glyph i:nth-child(5),.brand-glyph i:nth-child(6){background:transparent}
-.brand:hover .brand-glyph i{background:var(--signal);transition:background .05s steps(1)}
-.brand:hover .brand-glyph i:nth-child(5){animation:px-flicker .4s steps(2) infinite}
-@keyframes px-flicker{0%,100%{background:transparent}50%{background:var(--signal)}}
-
-.brand-word{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:-0.3px;color:var(--sand);position:relative}
-.brand-word::after{content:'';position:absolute;left:0;bottom:-3px;width:0;height:2px;background:var(--signal);transition:width .25s var(--ease)}
-.brand:hover .brand-word::after{width:100%}
-.brand-word .curs{display:inline-block;width:7px;height:1em;background:var(--teal);margin-left:2px;vertical-align:-2px;animation:blink .9s step-end infinite}
-.nav-links{display:flex;gap:32px;list-style:none}
-.nav-links a{font-family:var(--mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);transition:color .2s}
-.nav-links a:hover{color:var(--teal)}
-.nav-badge{font-family:var(--mono);font-size:10px;letter-spacing:1px;padding:5px 14px;border:1px solid var(--teal);border-radius:2px;color:var(--teal);transition:all .2s}
-.nav-badge:hover{background:var(--teal);color:var(--night)}
-
-/* Hamburger toggle — hidden on desktop, shown under the tablet breakpoint */
-.nav-toggle{
-  display:none;
-  position:relative;z-index:2;
-  width:34px;height:34px;
-  border:1px solid rgba(78,205,196,0.3);
-  border-radius:3px;
-  background:transparent;
-  cursor:pointer;
-  padding:0;
-  align-items:center;justify-content:center;
-}
-.nav-toggle .bars{position:relative;width:16px;height:12px}
-.nav-toggle .bars span{
-  position:absolute;left:0;width:100%;height:1.5px;
-  background:var(--teal);border-radius:2px;
-  transition:transform .3s var(--ease),opacity .3s var(--ease),top .3s var(--ease);
-}
-.nav-toggle .bars span:nth-child(1){top:0}
-.nav-toggle .bars span:nth-child(2){top:5px}
-.nav-toggle .bars span:nth-child(3){top:10px}
-body.nav-open .nav-toggle .bars span:nth-child(1){top:5px;transform:rotate(45deg)}
-body.nav-open .nav-toggle .bars span:nth-child(2){opacity:0}
-body.nav-open .nav-toggle .bars span:nth-child(3){top:5px;transform:rotate(-45deg)}
-
-/* Fullscreen mobile menu overlay */
-.mobile-menu{
-  position:fixed;inset:0;z-index:850;
-  background:var(--night);
-  display:flex;flex-direction:column;
-  align-items:flex-start;justify-content:center;
-  gap:6px;
-  padding:0 var(--gap);
-  opacity:0;visibility:hidden;
-  transform:translateY(-12px);
-  transition:opacity .35s var(--ease),transform .35s var(--ease),visibility 0s linear .35s;
-}
-.mobile-menu::before{
-  content:'';position:absolute;inset:0;
-  background-image:linear-gradient(rgba(78,205,196,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(78,205,196,0.04) 1px,transparent 1px);
-  background-size:44px 44px;pointer-events:none;
-}
-body.nav-open .mobile-menu{
-  opacity:1;visibility:visible;
-  transform:translateY(0);
-  transition:opacity .35s var(--ease),transform .35s var(--ease),visibility 0s linear 0s;
-}
-body.nav-open{overflow:hidden}
-.mobile-menu a{
-  position:relative;
-  font-family:var(--display);font-weight:600;
-  font-size:clamp(30px,9vw,48px);
-  letter-spacing:-0.5px;
-  color:var(--sand);
-  padding:10px 0;
-  opacity:0;transform:translateY(14px);
-  transition:opacity .4s var(--ease),transform .4s var(--ease),color .2s;
-}
-body.nav-open .mobile-menu a{opacity:1;transform:translateY(0)}
-.mobile-menu a:nth-child(1){transition-delay:.05s}
-.mobile-menu a:nth-child(2){transition-delay:.1s}
-.mobile-menu a:nth-child(3){transition-delay:.15s}
-.mobile-menu a:nth-child(4){transition-delay:.2s}
-.mobile-menu a:nth-child(5){transition-delay:.25s}
-.mobile-menu a:hover{color:var(--teal)}
-.mobile-menu a span{font-family:var(--mono);font-size:11px;color:var(--teal);margin-right:14px;vertical-align:middle}
-.mobile-menu-badge{
-  margin-top:24px;
-  font-family:var(--mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;
-  padding:11px 22px;border:1px solid var(--teal);border-radius:2px;color:var(--teal);
-  opacity:0;transform:translateY(14px);
-  transition:opacity .4s var(--ease) .3s,transform .4s var(--ease) .3s;
-}
-body.nav-open .mobile-menu-badge{opacity:1;transform:translateY(0)}
-
-/* ── HERO ────────────────────────────────── */
-.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding-top:60px;overflow:hidden}
-.hero .grid-line{opacity:0.6}
-
-.hero-content{position:relative;z-index:2;padding:80px 0}
-.hero-eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:28px}
-.hero-eyebrow::before{content:'';display:block;width:40px;height:1px;background:var(--teal)}
-.hero-eyebrow .tag{margin:0}
-
-.hero-name{font-family:var(--display);font-size:clamp(52px,8vw,96px);font-weight:700;line-height:0.95;letter-spacing:-2px;color:var(--sand);margin-bottom:8px}
-.hero-name .first{display:block}
-
-/* First name: animated gradient sweep + per-letter pop-in */
-.hero-name .first{
-  background:linear-gradient(100deg,var(--teal) 0%,var(--sand) 35%,var(--amber) 60%,var(--teal) 100%);
-  background-size:300% 100%;
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
-  animation:name-gradient 6s ease-in-out infinite;
-}
-@keyframes name-gradient{
-  0%{background-position:0% 50%}
-  50%{background-position:100% 50%}
-  100%{background-position:0% 50%}
-}
-.hero-name .letter{
-  display:inline-block;
-  opacity:0;
-  transform:translateY(0.4em) scale(0.6) rotate(-6deg);
-  animation:letter-pop .7s var(--ease) forwards;
-}
-@keyframes letter-pop{
-  0%{opacity:0;transform:translateY(0.4em) scale(0.6) rotate(-6deg)}
-  60%{opacity:1;transform:translateY(-0.06em) scale(1.08) rotate(1deg)}
-  100%{opacity:1;transform:translateY(0) scale(1) rotate(0)}
-}
-
-/* Last name: outline that slowly glows and shifts hue */
-.hero-name .last{
-  display:block;
-  color:transparent;
-  -webkit-text-stroke:1.5px var(--sand);
-  position:relative;
-  animation:last-glow 4s ease-in-out infinite;
-}
-@keyframes last-glow{
-  0%,100%{-webkit-text-stroke-color:var(--sand);filter:drop-shadow(0 0 0px rgba(78,205,196,0))}
-  50%{-webkit-text-stroke-color:var(--teal);filter:drop-shadow(0 0 14px rgba(78,205,196,0.45))}
-}
-
-.terminal-line{font-family:var(--mono);font-size:clamp(14px,2vw,18px);color:var(--teal);margin:32px 0 40px;min-height:28px;position:relative;display:flex;align-items:center;gap:14px}
-.terminal-line .terminal-text::before{content:'> ';color:var(--muted)}
-.cursor{display:inline-block;width:10px;height:1.2em;background:var(--teal);margin-left:3px;vertical-align:text-bottom;animation:blink .8s step-end infinite}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
-
-/* ── SIDEKICK CHARACTER ──────────────────── */
-.sidekick{
-  position:relative;
-  width:46px;height:58px;
-  flex-shrink:0;
-  transform-origin:bottom center;
-  transition:transform .18s var(--ease);
-}
-.sidekick .sk-body{
-  position:absolute;left:50%;bottom:10px;
-  width:22px;height:20px;
-  margin-left:-11px;
-  background:#1C6E68;
-  border:1.5px solid #134F4A;
-  border-radius:9px 9px 5px 5px;
-  transition:transform .3s var(--ease);
-}
-.sidekick .sk-necklace{
-  position:absolute;left:50%;bottom:17px;
-  width:10px;height:3px;
-  margin-left:-5px;
-  border-bottom:1.5px dotted var(--sand);
-  border-radius:0 0 50% 50%;
-  z-index:2;
-}
-.sidekick .sk-head{
-  position:absolute;left:50%;bottom:26px;
-  width:20px;height:18px;
-  margin-left:-10px;
-  background:#8A5A3B;
-  border:1.5px solid #5C3A24;
-  border-radius:7px 7px 6px 6px;
-  transform-origin:bottom center;
-  transition:transform .3s var(--ease);
-  overflow:visible;
-}
-/* Curly hair, built from layered circles so it silhouettes like a curly afro/coils */
-.sidekick .sk-hair{
-  position:absolute;left:50%;top:-9px;
-  width:26px;height:20px;
-  margin-left:-13px;
-  z-index:1;
-  pointer-events:none;
-}
-.sidekick .sk-hair::before,
-.sidekick .sk-hair::after{
-  content:'';
-  position:absolute;
-  border-radius:50%;
-  background:#221712;
-}
-.sidekick .sk-hair::before{
-  /* main curl mass on top */
-  top:0;left:3px;width:20px;height:14px;
-  box-shadow:
-    -5px 4px 0 -1px #221712,
-    5px 4px 0 -1px #221712,
-    -2px -3px 0 -2px #221712,
-    3px -3px 0 -2px #221712;
-}
-.sidekick .sk-hair::after{
-  /* side coils that hang past the jaw */
-  top:6px;left:-3px;width:6px;height:9px;
-  box-shadow:20px 2px 0 0 #221712;
-}
-.sidekick .sk-earring{
-  position:absolute;bottom:1px;
-  width:2.5px;height:2.5px;
-  border-radius:50%;
-  background:var(--sand);
-  box-shadow:0 0 3px rgba(232,224,208,0.8);
-  z-index:2;
-}
-.sidekick .sk-earring.l{left:-1px}
-.sidekick .sk-earring.r{right:-1px}
-.sidekick .sk-mouth{
-  position:absolute;bottom:3px;left:50%;
-  width:7px;height:3px;
-  margin-left:-3.5px;
-  border-radius:0 0 7px 7px;
-  background:#3A2416;
-  z-index:2;
-}
-.sidekick .sk-eye{
-  position:absolute;top:7px;
-  width:3.5px;height:4.5px;
-  border-radius:50%;
-  background:#241611;
-  transition:transform .2s var(--ease), height .2s var(--ease);
-}
-.sidekick .sk-eye::after{
-  content:'';
-  position:absolute;top:0.5px;left:0.5px;
-  width:1.2px;height:1.2px;
-  border-radius:50%;
-  background:var(--sand);
-}
-.sidekick .sk-eye.l{left:4px}
-.sidekick .sk-eye.r{right:4px}
-.sidekick .sk-pin{
-  position:absolute;left:50%;top:-2px;
-  width:5px;height:5px;
-  margin-left:4px;
-  border-radius:50%;
-  background:var(--amber);
-  box-shadow:0 0 5px rgba(247,197,159,0.8);
-  z-index:2;
-}
-.sidekick .sk-arm{
-  position:absolute;bottom:16px;
-  width:9px;height:2.5px;
-  border-radius:2px;
-  background:#8A5A3B;
-  transform-origin:left center;
-  transition:transform .25s var(--ease);
-}
-.sidekick .sk-arm.l{left:8px;transform-origin:right center}
-.sidekick .sk-arm.r{right:8px}
-.sidekick .sk-leg{
-  position:absolute;bottom:0;
-  width:2.5px;height:9px;
-  border-radius:2px;
-  background:#2B2320;
-  transform-origin:top center;
-  transition:transform .2s var(--ease);
-}
-.sidekick .sk-leg.l{left:17px}
-.sidekick .sk-leg.r{right:17px}
-.sidekick .sk-shadow{
-  position:absolute;bottom:-4px;left:50%;
-  width:26px;height:5px;margin-left:-13px;
-  background:radial-gradient(ellipse at center, rgba(78,205,196,0.25) 0%, transparent 75%);
-  transition:transform .2s ease;
-}
-.sidekick .sk-thought{
-  position:absolute;top:-30px;left:50%;margin-left:6px;
-  font-family:var(--mono);font-size:14px;color:var(--amber);
-  opacity:0;
-  transition:opacity .3s ease;
-}
-
-/* — WALK pose: legs + arms swing, gentle bob — */
-.sidekick.pose-walk .sk-leg.l{animation:walk-leg-l .6s ease-in-out infinite}
-.sidekick.pose-walk .sk-leg.r{animation:walk-leg-r .6s ease-in-out infinite}
-.sidekick.pose-walk .sk-arm.l{animation:walk-arm-l .6s ease-in-out infinite}
-.sidekick.pose-walk .sk-arm.r{animation:walk-arm-r .6s ease-in-out infinite}
-.sidekick.pose-walk .sk-body,.sidekick.pose-walk .sk-head{animation:walk-bob .6s ease-in-out infinite}
-.sidekick.pose-walk .sk-shadow{animation:walk-shadow .6s ease-in-out infinite}
-@keyframes walk-leg-l{0%,100%{transform:rotate(24deg)}50%{transform:rotate(-24deg)}}
-@keyframes walk-leg-r{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(24deg)}}
-@keyframes walk-arm-l{0%,100%{transform:rotate(-30deg)}50%{transform:rotate(30deg)}}
-@keyframes walk-arm-r{0%,100%{transform:rotate(30deg)}50%{transform:rotate(-30deg)}}
-@keyframes walk-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-@keyframes walk-shadow{0%,100%{transform:scaleX(1)}50%{transform:scaleX(0.85)}}
-
-/* — THINK pose: hand to chin (arm up), head tilt, eyes look up — */
-.sidekick.pose-think .sk-arm.r{transform:rotate(-95deg) translateX(2px);}
-.sidekick.pose-think .sk-head{transform:rotate(-8deg)}
-.sidekick.pose-think .sk-eye{transform:translateY(-1.5px)}
-.sidekick.pose-think .sk-thought{opacity:1;animation:think-pulse 1.6s ease-in-out infinite}
-@keyframes think-pulse{0%,100%{opacity:0.4;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
-
-/* — TYPE pose: both arms tap rapidly forward, quick head nod — */
-.sidekick.pose-type .sk-arm.l{animation:type-arm .28s ease-in-out infinite}
-.sidekick.pose-type .sk-arm.r{animation:type-arm .28s ease-in-out infinite .14s}
-.sidekick.pose-type .sk-head{animation:type-nod .5s ease-in-out infinite}
-@keyframes type-arm{0%,100%{transform:rotate(60deg)}50%{transform:rotate(85deg)}}
-@keyframes type-nod{0%,100%{transform:rotate(0)}50%{transform:rotate(4deg)}}
-
-/* — DANCE pose: full-body groove, arms up, hips shift — */
-.sidekick.pose-dance{animation:dance-sway .5s ease-in-out infinite}
-.sidekick.pose-dance .sk-arm.l{animation:dance-arm-l .5s ease-in-out infinite}
-.sidekick.pose-dance .sk-arm.r{animation:dance-arm-r .5s ease-in-out infinite}
-.sidekick.pose-dance .sk-leg.l,
-.sidekick.pose-dance .sk-leg.r{animation:dance-leg .5s ease-in-out infinite}
-.sidekick.pose-dance .sk-head{animation:dance-head .5s ease-in-out infinite}
-@keyframes dance-sway{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(6deg) translateY(-4px)}}
-@keyframes dance-arm-l{0%,100%{transform:rotate(-120deg)}50%{transform:rotate(-40deg)}}
-@keyframes dance-arm-r{0%,100%{transform:rotate(120deg)}50%{transform:rotate(40deg)}}
-@keyframes dance-leg{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
-@keyframes dance-head{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
-
-/* — POINT pose: one arm raised straight up, proud stance, eyes wide — */
-.sidekick.pose-point .sk-arm.r{transform:rotate(-160deg)}
-.sidekick.pose-point .sk-eye{transform:scale(1.25)}
-.sidekick.pose-point .sk-head{animation:point-bob 1s ease-in-out infinite}
-@keyframes point-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
-
-.hero-bio{font-size:15px;font-weight:300;line-height:1.85;color:var(--muted);max-width:520px;margin-bottom:48px}
-.hero-bio strong{color:var(--sand);font-weight:400}
-
-.hero-actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.btn-primary{font-family:var(--display);font-size:13px;font-weight:600;letter-spacing:0.5px;padding:13px 28px;background:var(--teal);color:var(--night);border-radius:3px;transition:all .2s var(--ease);display:inline-block}
-.btn-primary:hover{background:var(--sand);transform:translateY(-2px)}
-.btn-ghost{font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:12px 24px;border:1px solid rgba(232,224,208,0.2);border-radius:3px;color:var(--muted);transition:all .2s}
-.btn-ghost:hover{border-color:var(--sand);color:var(--sand)}
-
-.hero-stats{display:grid;grid-template-columns:repeat(3,auto);gap:0;margin-top:72px;padding-top:40px;border-top:1px solid rgba(78,205,196,0.15);width:fit-content}
-.stat{padding:0 40px 0 0;margin-right:40px;border-right:1px solid rgba(78,205,196,0.12)}
-.stat:last-child{border:none;margin:0;padding:0}
-.stat-n{font-family:var(--display);font-size:38px;font-weight:700;color:var(--teal);line-height:1}
-.stat-l{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:6px}
-
-/* Floating data nodes */
-.data-nodes{position:absolute;right:0;top:50%;transform:translateY(-50%);width:42%;height:70vh;pointer-events:none;z-index:1}
-.node{position:absolute;border:1px solid;border-radius:3px;font-family:var(--mono);font-size:10px;padding:12px 16px;line-height:1.6;opacity:0;animation:node-in .6s var(--ease) forwards}
-@keyframes node-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-.node-1{top:5%;left:15%;border-color:rgba(78,205,196,0.3);background:rgba(78,205,196,0.04);color:var(--teal);animation-delay:.4s}
-.node-2{top:28%;left:42%;border-color:rgba(247,197,159,0.3);background:rgba(247,197,159,0.04);color:var(--amber);animation-delay:.7s}
-.node-3{top:52%;left:8%;border-color:rgba(232,224,208,0.2);background:rgba(232,224,208,0.03);color:var(--muted);animation-delay:1s}
-.node-4{top:70%;left:38%;border-color:rgba(78,205,196,0.25);background:rgba(78,205,196,0.03);color:var(--teal);animation-delay:1.3s}
-.node-dot{width:6px;height:6px;border-radius:50%;background:var(--teal);position:absolute;top:-3px;right:20px}
-
-/* ── SECTION SHARED ──────────────────────── */
-section{position:relative;padding:100px 0}
-.sec-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:60px;padding-bottom:20px;border-bottom:1px solid rgba(78,205,196,0.1)}
-.sec-title{font-family:var(--display);font-size:clamp(28px,4vw,44px);font-weight:700;letter-spacing:-0.8px;color:var(--sand)}
-.sec-count{font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--muted)}
-
-  /* ── GRID-FRAME TABLE STRUCTURE ─────────── */
-.grid-frame{
-  display:grid;
-  border-top:1px solid rgba(78,205,196,0.18);
-  border-left:1px solid rgba(78,205,196,0.18);
-}
-.grid-frame > *{
-  border-right:1px solid rgba(78,205,196,0.18);
-  border-bottom:1px solid rgba(78,205,196,0.18);
-  padding:32px;
-  position:relative;
-  background:var(--surface);
-  transition:background .25s;
-}
-.grid-frame > *:hover{background:#1E2E48}
-.grid-frame.cols-2{grid-template-columns:1fr 1fr}
-.grid-frame.cols-3{grid-template-columns:repeat(3,1fr)}
-.grid-frame.cols-4{grid-template-columns:repeat(4,1fr)}
-
-.cell-idx{position:absolute;top:14px;right:18px;font-family:var(--display);font-size:2.2rem;font-weight:700;color:transparent;-webkit-text-stroke:1px rgba(78,205,196,0.2);line-height:1}
-.cell-label{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
-.cell-title{font-family:var(--display);font-weight:600;font-size:1.05rem;color:var(--sand);margin-bottom:8px}
-.cell-body{font-size:13px;font-weight:300;line-height:1.75;color:var(--muted)}
-
-@media(max-width:900px){
-  .grid-frame.cols-4{grid-template-columns:repeat(2,1fr)}
-  .grid-frame.cols-3{grid-template-columns:1fr 1fr}
-}
-@media(max-width:680px){
-  .grid-frame.cols-2,.grid-frame.cols-3,.grid-frame.cols-4{grid-template-columns:1fr}
-}
-
-/* ── EXPERIENCE ──────────────────────────── */
-.exp-section{background:var(--deep)}
-.exp-item{display:grid;grid-template-columns:200px 1fr;gap:48px;padding:40px 0;border-bottom:1px solid rgba(78,205,196,0.07);opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.exp-item.visible{opacity:1;transform:translateY(0)}
-.exp-left{padding-top:4px}
-.exp-period{font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--teal);margin-bottom:6px}
-.exp-org{font-family:var(--mono);font-size:11px;color:var(--muted);line-height:1.5}
-.exp-right{}
-.exp-role{font-family:var(--display);font-size:19px;font-weight:600;color:var(--sand);margin-bottom:14px;line-height:1.2}
-.exp-bullets{display:flex;flex-direction:column;gap:8px}
-.exp-bullets li{font-size:13px;font-weight:300;line-height:1.75;color:var(--muted);padding-left:16px;position:relative;list-style:none}
-.exp-bullets li::before{content:'—';position:absolute;left:0;color:var(--teal);font-size:10px;top:5px}
-.exp-bullets li strong{color:var(--sand);font-weight:400}
-.exp-link{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);margin-top:14px;border-bottom:1px solid rgba(78,205,196,0.3);padding-bottom:2px;transition:border-color .2s}
-.exp-link:hover{border-color:var(--teal)}
-.exp-link::after{content:'↗';font-size:12px}
-
-/* ── RESEARCH REPORTS — horizontal showcase rail ─────────────── */
-.reports-section{background:var(--night);overflow:hidden}
-.reports-hint{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
-.reports-hint::before{content:'';display:block;width:26px;height:1px;background:var(--muted)}
-
-.reports-rail{
-  display:flex;
-  gap:2px;
-  overflow-x:auto;
-  padding:0 var(--gap) 8px;
-  scroll-snap-type:x proximity;
-  cursor:grab;
-  /* hide the native scrollbar; the progress line below stands in for it */
-  scrollbar-width:none;
-}
-.reports-rail::-webkit-scrollbar{display:none}
-.reports-rail.is-dragging{cursor:grabbing;scroll-snap-type:none}
-
-/* .report-card{
-  position:relative;
-  flex:0 0 auto;
-  width:min(78vw,420px);
-  background:var(--surface);
-  padding:40px 36px 36px;
-  scroll-snap-align:start;
-  opacity:0;transform:translateY(20px);
-  transition:opacity .6s var(--ease),transform .6s var(--ease),background .25s;
-}
-.report-card.visible{opacity:1;transform:translateY(0)}
-.report-card:hover{background:#1E2E48}
-.report-index{
-  position:absolute;top:14px;right:20px;
-  font-family:var(--display);font-size:52px;font-weight:700;
-  color:transparent;-webkit-text-stroke:1px rgba(78,205,196,0.18);
-  line-height:1;pointer-events:none;
-  user-select:none;
-} */
-  .report-card{
-  position:relative;
-  display:block;
-  flex:0 0 auto;
-  width:min(78vw,420px);
-  background:var(--surface);
-  padding:40px 36px 36px;
-  scroll-snap-align:start;
-  opacity:0;transform:translateY(32px);
-  transition:opacity .8s var(--ease),transform .8s var(--ease),background .25s,box-shadow .25s;
-}
-.report-card.visible{opacity:1;transform:translateY(0)}
-.report-card:hover{background:#1E2E48;box-shadow:0 0 0 1px rgba(78,205,196,0.25) inset}
-.report-open{
-  position:absolute;bottom:36px;right:36px;
-  font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;
-  color:var(--teal);opacity:0;transform:translateX(-6px);
-  transition:opacity .25s var(--ease),transform .25s var(--ease);
-}
-.report-card:hover .report-open{opacity:1;transform:translateX(0)}
-.report-tag{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--amber);margin-bottom:14px;display:flex;align-items:center;gap:8px}
-.report-tag::before{content:'';display:block;width:20px;height:1px;background:var(--amber)}
-.report-title{font-family:var(--display);font-size:17px;font-weight:600;color:var(--sand);line-height:1.35;margin-bottom:14px;position:relative}
-.report-desc{font-size:13px;font-weight:300;line-height:1.8;color:var(--muted);position:relative}
-.report-outcome{margin-top:16px;padding-top:16px;border-top:1px solid rgba(78,205,196,0.08);font-family:var(--mono);font-size:10px;color:var(--teal);letter-spacing:0.5px;line-height:1.6;position:relative}
-.report-outcome::before{content:'OUTCOME ↳ ';color:var(--muted)}
-
-/* Progress line — fills as the rail scrolls, standing in for a visible scrollbar */
-.reports-progress-track{
-  height:2px;
-  margin:20px var(--gap) 0;
-  background:rgba(78,205,196,0.1);
-  position:relative;
-}
-.reports-progress-fill{
-  position:absolute;top:0;left:0;height:100%;
-  width:0%;
-  background:var(--teal);
-  transition:width .1s linear;
-}
-
-/* ── SKILLS CONSTELLATION ─────────────────── */
-.skills-section{background:var(--deep);overflow:hidden}
-.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-bottom:60px}
-.skill-cell{padding:28px 24px;background:var(--surface);position:relative;overflow:hidden;opacity:0;transform:scale(0.95);transition:opacity .5s var(--ease),transform .5s var(--ease)}
-.skill-cell.visible{opacity:1;transform:scale(1)}
-.skill-cell::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
-.skill-cell:hover::after{transform:scaleX(1)}
-.skill-cat{font-family:var(--mono);font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
-.skill-list{display:flex;flex-wrap:wrap;gap:8px}
-.skill-pill{font-family:var(--mono);font-size:10px;letter-spacing:0.5px;padding:5px 12px;border:1px solid rgba(78,205,196,0.2);border-radius:2px;color:var(--sand);background:rgba(78,205,196,0.04);transition:all .2s}
-.skill-pill:hover{border-color:var(--teal);color:var(--teal);background:rgba(78,205,196,0.08)}
-
-/* ── EDUCATION ────────────────────────────── */
-.edu-section{background:var(--night)}
-.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px}
-.edu-card{background:var(--surface);padding:44px;opacity:0;transform:translateY(20px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.edu-card.visible{opacity:1;transform:translateY(0)}
-.edu-card.featured{background:linear-gradient(135deg,#1A2E44 0%,#1A2438 100%);border:1px solid rgba(78,205,196,0.2)}
-.edu-year{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--teal);margin-bottom:12px}
-.edu-inst{font-family:var(--display);font-size:20px;font-weight:700;color:var(--sand);margin-bottom:6px;line-height:1.2}
-.edu-degree{font-size:13px;font-weight:300;color:var(--muted);line-height:1.6;margin-bottom:10px}
-.edu-badge{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;padding:4px 12px;background:rgba(78,205,196,0.1);border:1px solid rgba(78,205,196,0.3);border-radius:2px;color:var(--teal);margin-top:12px}
-.edu-badge.amber{background:rgba(247,197,159,0.1);border-color:rgba(247,197,159,0.3);color:var(--amber)}
-
-/* ── LEADERSHIP ───────────────────────────── */
-.lead-section{background:var(--deep)}
-.lead-list{display:flex;flex-direction:column}
-.lead-item{display:flex;align-items:center;gap:40px;padding:24px 0;border-bottom:1px solid rgba(78,205,196,0.07);transition:padding-left .3s var(--ease);opacity:0;transform:translateX(-16px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
-.lead-item.visible{opacity:1;transform:translateX(0)}
-.lead-item:hover{padding-left:12px}
-.lead-period{font-family:var(--mono);font-size:10px;letter-spacing:1px;color:var(--muted);min-width:160px;flex-shrink:0}
-.lead-role{font-family:var(--display);font-size:16px;font-weight:600;color:var(--sand)}
-.lead-org{font-size:12px;color:var(--muted);margin-top:3px}
-.lead-dot{width:8px;height:8px;border-radius:50%;background:var(--teal);flex-shrink:0;box-shadow:0 0 8px rgba(78,205,196,0.5)}
-
-/* ── CONTACT ─────────────────────────────── */
-.contact-section{background:var(--night)}
-.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
-.contact-title{font-family:var(--display);font-size:clamp(36px,5vw,64px);font-weight:700;letter-spacing:-1.5px;line-height:1;color:var(--sand);margin-bottom:28px}
-.contact-title em{color:var(--teal);font-style:normal}
-.contact-sub{font-size:14px;font-weight:300;line-height:1.85;color:var(--muted);margin-bottom:40px}
-.contact-items{display:flex;flex-direction:column;gap:20px}
-.contact-item .c-label{font-family:var(--mono);font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
-.contact-item a,.contact-item span{font-size:14px;color:var(--sand);transition:color .2s}
-.contact-item a:hover{color:var(--teal)}
-
-.contact-form{display:flex;flex-direction:column;gap:18px}
-.f-group{display:flex;flex-direction:column;gap:8px}
-.f-group label{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
-.f-group input,.f-group textarea,.f-group select{font-family:var(--body);font-size:13px;color:var(--sand);background:var(--surface);border:1px solid rgba(78,205,196,0.15);border-radius:3px;padding:12px 16px;width:100%;outline:none;transition:border-color .2s,box-shadow .2s;appearance:none}
-.f-group input:focus,.f-group textarea:focus,.f-group select:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(78,205,196,0.08)}
-.f-group input::placeholder,.f-group textarea::placeholder{color:rgba(136,146,164,0.5)}
-.f-group textarea{resize:vertical;min-height:120px}
-.f-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.btn-send{font-family:var(--display);font-size:13px;font-weight:600;padding:14px 32px;background:var(--teal);color:var(--night);border:none;border-radius:3px;cursor:pointer;align-self:flex-start;transition:all .2s var(--ease)}
-.btn-send:hover{background:var(--sand);transform:translateY(-2px)}
-
-/* ── FOOTER ──────────────────────────────── */
-footer{background:var(--deep);padding:40px var(--gap);border-top:1px solid rgba(78,205,196,0.1);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
-.footer-logo{font-family:var(--display);font-size:15px;font-weight:700;color:var(--sand)}
-.footer-logo span{color:var(--teal)}
-.footer-links{display:flex;gap:24px;list-style:none}
-.footer-links a{font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);transition:color .2s}
-.footer-links a:hover{color:var(--teal)}
-.footer-copy{font-family:var(--mono);font-size:10px;letter-spacing:1px;color:rgba(136,146,164,0.4)}
-
-/* ── SCROLL REVEAL ───────────────────────── */
-[data-reveal]{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-[data-reveal].visible{opacity:1;transform:translateY(0)}
-
-/* ── RESPONSIVE ──────────────────────────── */
-
-/* Tablet landscape / small laptop: tighten spacing, keep full nav */
-@media(max-width:1100px){
-  :root{ --gap:clamp(20px,5vw,56px); }
-  .data-nodes{width:38%}
-  .exp-item{grid-template-columns:170px 1fr;gap:32px}
-}
-
-/* Tablet: switch to hamburger nav, single-column heavy grids start collapsing */
-@media(max-width:900px){
-  .nav-links,.nav-badge{display:none}
-  .nav-toggle{display:flex}
-  .edu-grid,.contact-inner{grid-template-columns:1fr}
-  .skills-grid{grid-template-columns:1fr 1fr}
-  .exp-item{grid-template-columns:1fr;gap:8px}
-  .data-nodes{display:none}
-  .hero-name{font-size:clamp(42px,12vw,72px)}
-  .hero-stats{grid-template-columns:repeat(3,auto);gap:0}
-  .lead-item{gap:24px}
-  .lead-period{min-width:120px}
-  .report-card{width:min(70vw,360px);padding:32px 28px 28px}
-}
-
-/* Mobile: stack the terminal + sidekick, single-column grids, roomier tap targets */
-@media(max-width:680px){
-  section{padding:64px 0}
-  .hero{min-height:auto;padding-bottom:60px}
-  .hero-content{padding:56px 0 40px}
-  .terminal-line{flex-wrap:wrap;row-gap:10px}
-  .sidekick{order:-1;width:38px;height:48px}
-  .hero-actions{width:100%}
-  .hero-actions a{flex:1;text-align:center}
-  .hero-stats{display:flex;flex-direction:column;gap:16px}
-  .stat{padding:0;margin:0;border:none}
-  .skills-grid{grid-template-columns:1fr}
-  .lead-item{flex-wrap:wrap;gap:12px 24px}
-  .lead-period{min-width:0;flex-basis:100%;order:1}
-  .contact-inner{gap:48px}
-  .f-row{grid-template-columns:1fr}
-  footer{flex-direction:column;text-align:center;gap:20px}
-  .footer-links{flex-wrap:wrap;justify-content:center}
-  .report-card{width:82vw}
-  .report-index{font-size:40px}
-}
-
-/* Small phones: reclaim edge padding, shrink display type further */
-@media(max-width:420px){
-  :root{ --gap:16px; }
-  .hero-name{font-size:clamp(36px,13vw,52px)}
-  .terminal-line{font-size:13px}
-  .sec-title{font-size:clamp(24px,7vw,32px)}
-  .report-card,.edu-card{padding:26px}
-  .exp-role{font-size:17px}
-  .mobile-menu a{font-size:clamp(26px,10vw,36px)}
-}
-
-@media(prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important}
-}
-</style>
+<link rel="stylesheet" href="assets/style.css"/>
+<script src="assets/main.js" defer></script>
 </head>
 <body>
-
+<a class="skip" href="#main">Skip to content</a>
 <div class="cursor-ring" id="cursor-ring"><span class="cursor-label" id="cursor-label"></span></div>
 <div class="cursor-dot" id="cursor-dot"></div>
 
-
-<!-- NAV -->
+->
 <nav>
-  <!--div class="nav-logo">Elaf <span>Alnayer</span></div-->
   <a href="#home" class="brand">
   <span class="brand-glyph"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
   <span class="brand-word">Elaf Alnayer<span class="curs"></span></span>
@@ -759,34 +51,10 @@ footer{background:var(--deep);padding:40px var(--gap);border-top:1px solid rgba(
   <a href="mailto:alnayer.eee@gmail.com" class="mobile-menu-badge">alnayer.eee@gmail.com</a>
 </div>
 
-<!-- HERO -->
+<main id="main">
+->
 <section class="hero" id="home">
   <div class="grid-line"></div>
-
-  <!-- Floating data annotation nodes -->
-  <!--div class="data-nodes">
-    <div class="node node-1">
-      <div class="node-dot"></div>
-      <div>model: XGBoost Regressor</div>
-      <div>dataset: Sudan rain-fed crops</div>
-      <div>accuracy: ↑ optimized</div>
-    </div>
-    <div class="node node-2">
-      <div>org: UNICEF × World Bank</div>
-      <div>scope: Sudan governance</div>
-      <div>role: Data Scientist</div>
-    </div>
-    <div class="node node-3">
-      <div>tools: ArcGIS · Tableau · R</div>
-      <div>method: Spatial analysis</div>
-      <div>domain: Digital economy</div>
-    </div>
-    <div class="node node-4">
-      <div>conf: #BuildPeace2025</div>
-      <div>location: Barcelona</div>
-      <div>topic: AI × Conflict analysis</div>
-    </div>
-</div-->
 
   <div class="wrap hero-content">
     <div class="hero-eyebrow">
@@ -825,11 +93,10 @@ footer{background:var(--deep);padding:40px var(--gap);border-top:1px solid rgba(
       <a href="#research" class="btn-primary magnetic" data-cursor="VIEW">View Research</a>
       <a href="#contact" class="btn-ghost magnetic" data-cursor="SAY HI">Get in Touch</a>
     </div>
-    </div>
   </div>
 </section>
 
-<!-- EXPERIENCE -->
+->
 <section class="exp-section" id="experience">
   <div class="wrap">
     <div class="sec-header">
@@ -941,7 +208,7 @@ footer{background:var(--deep);padding:40px var(--gap);border-top:1px solid rgba(
   </div>
 </section>
 
-<!-- RESEARCH REPORTS -->
+->
 <section class="reports-section" id="research">
   <div class="wrap">
     <div class="sec-header">
@@ -952,56 +219,7 @@ footer{background:var(--deep);padding:40px var(--gap);border-top:1px solid rgba(
 
   <div class="reports-rail" id="reports-rail">
 
-    <div class="report-card">
-      <div class="report-index">01</div>
-      <div class="report-tag">Lead Researcher · HBs & Build Up</div>
-      <div class="report-title">Online Hate Speech in Sudan: A Systemic Design Analysis</div>
-      <div class="report-desc">Conducted a systemic design study to map the ecosystem of counter-hate speech organizations and stakeholders in Sudan, analyzing coordination barriers and funding volatility.</div>
-      <div class="report-outcome">Diagnostic blueprint with multi-layered stakeholder map</div>
-    </div>
-
-    <div class="report-card">
-      <div class="report-index">02</div>
-      <div class="report-tag">Research Assistant · ISTinaD</div>
-      <div class="report-title">Sustainable Financing of Communally Operated Social Service Provision (COSP)</div>
-      <div class="report-desc">Synthesized research on the evolution of mutual aid and political resistance as sustainable alternatives to traditional humanitarian models during state decay.</div>
-      <div class="report-outcome">Presented at DSA 2025 (Bath, UK) · SASE 2025 (Montreal, Canada)</div>
-    </div>
-
-    <div class="report-card">
-      <div class="report-index">03</div>
-      <div class="report-tag">Research Assistant · ERF / RAISED Africa</div>
-      <div class="report-title">Renewable Energy Access Impact on Africa's Socio-Economic Development — Sudan Case Study</div>
-      <div class="report-desc">Supporting research on socio-economic impacts of renewable energy adoption in Sudan, examining SMEs/MSMEs, financing mechanisms, and governance frameworks with attention to vulnerable communities.</div>
-      <div class="report-outcome">Co-authoring National Case Study (Expected Jan–Apr 2027) · Regional Policy Forum (2028)</div>
-    </div>
-
-    <div class="report-card">
-      <div class="report-index">04</div>
-      <div class="report-tag">Lead Author · ISTinaD Research Centre</div>
-      <div class="report-title">Digital Payment Technology in Sudan — Policy Paper</div>
-      <div class="report-desc">Examined Sudan's FinTech ecosystem through the Digital Public Infrastructure (DPI) framework, analyzing how conflict and the 2024 currency change accelerated FinTech adoption under dual pressure.</div>
-      <div class="report-outcome">Published policy brief · istinad.org/policy-paper-digital-payment-technology-in-sudan</div>
-    </div>
-
-    <div class="report-card">
-      <div class="report-index">05</div>
-      <div class="report-tag">Lead Author · University of Khartoum</div>
-      <div class="report-title">Enhancement of Sorghum Forecasting Models: Optimizing XGBoost Regressors</div>
-      <div class="report-desc">Developed and optimized ML models using Python to forecast crop yields in Sudan's rain-fed agricultural sector. Conducted comparative analysis addressing data gaps from environmental variability.</div>
-      <div class="report-outcome">Published at ICECCE 2023 (UAE) · DOI: 10.1109/ICECCE61019.2023.10442132</div>
-    </div>
-
-    <div class="report-card">
-      <div class="report-index">06</div>
-      <div class="report-tag">Data Scientist · UNICEF × World Bank × ERF</div>
-      <div class="report-title">Evolving Governance Modalities of Service Provision</div>
-      <div class="report-desc">Analyzed primary and secondary data sources to assess service provision, digital economy, and local governance systems amid the crisis in Sudan.</div>
-      <div class="report-outcome">Co-authored comprehensive report for UNICEF and the World Bank</div>
-</div>
-
-</div-->
-<a class="report-card magnetic" href="project.html?id=01" data-cursor="OPEN">
+    <a class="report-card magnetic" href="project.html?id=01" data-cursor="OPEN">
       <div class="report-index">01</div>
       <div class="report-tag">Lead Researcher · HBs & Build Up</div>
       <div class="report-title">Online Hate Speech in Sudan: A Systemic Design Analysis</div>
@@ -1054,12 +272,14 @@ footer{background:var(--deep);padding:40px var(--gap);border-top:1px solid rgba(
       <div class="report-outcome">Co-authored comprehensive report for UNICEF and the World Bank</div>
       <div class="report-open">View project ↗</div>
     </a>
+  </div>
+
   <div class="reports-progress-track">
     <div class="reports-progress-fill" id="reports-progress-fill"></div>
   </div>
 </section>
 
-<!-- SKILLS -->
+->
 <section class="skills-section" id="skills">
   <div class="wrap">
     <div class="sec-header">
@@ -1109,7 +329,7 @@ footer{background:var(--deep);padding:40px var(--gap);border-top:1px solid rgba(
   </div>
 </section>
 
-<!-- EDUCATION -->
+->
 <section class="edu-section" id="education">
   <div class="wrap">
     <div class="sec-header">
@@ -1133,7 +353,7 @@ footer{background:var(--deep);padding:40px var(--gap);border-top:1px solid rgba(
   </div>
 </section>
 
-<!-- LEADERSHIP -->
+->
 <section class="lead-section" id="leadership">
   <div class="wrap">
     <div class="sec-header">
@@ -1190,7 +410,7 @@ footer{background:var(--deep);padding:40px var(--gap);border-top:1px solid rgba(
   </div>
 </section>
 
-<!-- CONTACT -->
+->
 <section class="contact-section" id="contact">
   <div class="wrap">
     <div class="contact-inner">
@@ -1217,38 +437,7 @@ footer{background:var(--deep);padding:40px var(--gap);border-top:1px solid rgba(
           </div>
         </div>
       </div>
-
-     <!-- <form class="contact-form" onsubmit="return false;">
-        <div class="f-row">
-          <div class="f-group">
-            <label>Name</label>
-            <input type="text" placeholder="Your name"/>
-          </div>
-          <div class="f-group">
-            <label>Email</label>
-            <input type="email" placeholder="your@email.com"/>
-          </div>
-        </div>
-        <div class="f-group">
-          <label>Subject</label>
-          <select>
-            <option value="">Select a topic…</option>
-            <option>Research Collaboration</option>
-            <option>Data Analysis Project</option>
-            <option>Policy Consulting</option>
-            <option>Speaking Engagement</option>
-            <option>Other</option>
-          </select>
-        </div>
-        <div class="f-group">
-          <label>Message</label>
-          <textarea placeholder="Describe your project or inquiry…"></textarea>
-        </div>
-        <button type="submit" class="btn-send magnetic" data-cursor="SEND">Send Message</button>
-      </form>-->
-      <!-- Replace onsubmit="return false;" with your JS function -->
 <form class="contact-form" onsubmit="handleSubmit(event)">
-  <!-- Web3Forms Access Key -->
   <input type="hidden" name="access_key" value="742b901b-7a80-43da-9950-5e7f28d0601f" />
 
   <div class="f-row">
@@ -1278,63 +467,20 @@ footer{background:var(--deep);padding:40px var(--gap);border-top:1px solid rgba(
     <label for="message">Message</label>
     <textarea id="message" name="message" placeholder="Describe your project or inquiry…" required></textarea>
   </div>
-
-  <!-- Status message element for user feedback -->
   <div id="result" style="margin-top: 10px; font-weight: 500;"></div>
 
   <button type="submit" class="btn-send magnetic" data-cursor="SEND">Send Message</button>
 </form>
 
-<script>
-  async function handleSubmit(event) {
-    event.preventDefault(); // Prevents page reload
-
-    const form = event.target;
-    const result = document.getElementById('result');
-    const submitBtn = form.querySelector('button[type="submit"]');
-
-    // UI Feedback: Show loading state
-    result.style.color = "#888";
-    result.innerHTML = "Sending...";
-    submitBtn.disabled = true;
-
-    const formData = new FormData(form);
-
-    try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        body: formData
-      });
-
-      const data = await response.json();
-
-      if (data.success) {
-        result.style.color = "#10B981"; // Green success text
-        result.innerHTML = "Message sent successfully!";
-        form.reset(); // Clear the form inputs
-      } else {
-        result.style.color = "#EF4444"; // Red error text
-        result.innerHTML = data.message || "Something went wrong. Please try again.";
-      }
-    } catch (error) {
-      result.style.color = "#EF4444";
-      result.innerHTML = "Network error. Please try again later.";
-    } finally {
-      submitBtn.disabled = false;
-    }
-  }
-</script>
     </div>
-  </div> */ 
+  </div>
 </section>
+</main>
 
-<!-- FOOTER -->
 <footer>
-  <!--div class="footer-logo">Elaf <span>Alnayer</span></div-->
 
-  <span class="brand-glyph"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-  <span class="brand-word">Elaf Alnayer<span class="curs"></span></span>
-</a>
+  <a href="#home" class="brand"><span class="brand-glyph"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="brand-word">Elaf Alnayer<span class="curs"></span></span></a>
+
   <ul class="footer-links">
     <li><a href="#experience">Experience</a></li>
     <li><a href="#research">Research</a></li>
@@ -1343,240 +489,3 @@ footer{background:var(--deep);padding:40px var(--gap);border-top:1px solid rgba(
   </ul>
   <div class="footer-copy">© 2025 Elaf Alnayer · Data Analyst & Researcher</div>
 </footer>
-
-<script>
-/* ── NAME LETTER SPLIT ────────────────────── */
-(function(){
-  const el = document.getElementById('first-name');
-  const text = el.textContent;
-  el.textContent = '';
-  [...text].forEach(function(ch, i){
-    const span = document.createElement('span');
-    span.className = 'letter';
-    span.style.animationDelay = (0.15 + i * 0.09) + 's';
-    span.textContent = ch;
-    el.appendChild(span);
-  });
-})();
-
-/* ── TERMINAL TYPEWRITER + SIDEKICK REACTIONS ─────────────────── */
-(function(){
-  // Each role maps to a pose the sidekick strikes while that title is on screen.
-  const roles = [
-    { text: 'Data Analyst & Researcher',              pose: 'walk',  thought: '📊' },
-    { text: 'ML Researcher · Peace Classifier Fellow', pose: 'think', thought: '🧠' },
-    { text: 'Open Source Investigator',                pose: 'type',  thought: '🔎' },
-    { text: 'Policy & Governance Analyst',             pose: 'point', thought: '📌' },
-    { text: 'FinTech & Digital Economy Researcher',    pose: 'dance', thought: '💸' },
-  ];
-  const el = document.getElementById('typed-text');
-  const sidekick = document.getElementById('sidekick');
-  const thoughtEl = document.getElementById('sk-thought');
-  let ri = 0, ci = 0, deleting = false;
-
-  function setPose(index){
-    const role = roles[index];
-    sidekick.className = 'sidekick pose-' + role.pose;
-    thoughtEl.textContent = role.thought;
-    // little "startle" pop whenever the pose changes
-    sidekick.style.transform = 'scale(1.15)';
-    setTimeout(function(){ sidekick.style.transform = 'scale(1)'; }, 180);
-  }
-
-  function type() {
-    const current = roles[ri].text;
-    if (!deleting) {
-      el.textContent = current.slice(0, ++ci);
-      if (ci === 1) setPose(ri); // strike the pose as soon as the role starts typing
-      if (ci === current.length) { deleting = true; setTimeout(type, 2200); return; }
-      setTimeout(type, 48);
-    } else {
-      el.textContent = current.slice(0, --ci);
-      if (ci === 0) { deleting = false; ri = (ri + 1) % roles.length; setTimeout(type, 300); return; }
-      setTimeout(type, 22);
-    }
-  }
-  setPose(0);
-  type();
-})();
-
-/* ── NAV SCROLL STYLE ────────────────────── */
-window.addEventListener('scroll', function(){
-  document.querySelector('nav').style.borderBottomColor =
-    window.scrollY > 40 ? 'rgba(78,205,196,0.2)' : 'rgba(78,205,196,0.1)';
-});
-
-/* ── MOBILE MENU TOGGLE ──────────────────── */
-(function(){
-  const toggle = document.getElementById('nav-toggle');
-  const menu = document.getElementById('mobile-menu');
-
-  function closeMenu(){
-    document.body.classList.remove('nav-open');
-    toggle.setAttribute('aria-expanded', 'false');
-  }
-  function openMenu(){
-    document.body.classList.add('nav-open');
-    toggle.setAttribute('aria-expanded', 'true');
-  }
-
-  toggle.addEventListener('click', function(){
-    document.body.classList.contains('nav-open') ? closeMenu() : openMenu();
-  });
-
-  // Close the menu once a link is tapped, so scrolling to the section is visible.
-  menu.querySelectorAll('a').forEach(function(a){
-    a.addEventListener('click', closeMenu);
-  });
-
-  // If the viewport grows back past the mobile breakpoint, reset menu state.
-  window.addEventListener('resize', function(){
-    if (window.innerWidth > 900) closeMenu();
-  });
-
-  // Escape key closes the menu too.
-  document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape') closeMenu();
-  });
-})();
-
-/* ── CUSTOM CURSOR ────────────────────────── */
-(function(){
-  // Only activate for devices with an actual pointer — never fight with touch.
-  if (!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
-  document.documentElement.classList.add('has-cursor');
-
-  const dot = document.getElementById('cursor-dot');
-  const ring = document.getElementById('cursor-ring');
-  const label = document.getElementById('cursor-label');
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
-  let ringX = mouseX, ringY = mouseY;
-
-  window.addEventListener('mousemove', function(e){
-    mouseX = e.clientX; mouseY = e.clientY;
-    dot.style.transform = 'translate(' + mouseX + 'px,' + mouseY + 'px) translate(-50%,-50%)';
-  });
-
-  function raf(){
-    // Ring trails the dot with easing, giving the "follower" feel Eldon-style cursors use.
-    ringX += (mouseX - ringX) * 0.18;
-    ringY += (mouseY - ringY) * 0.18;
-    ring.style.transform = 'translate(' + ringX + 'px,' + ringY + 'px) translate(-50%,-50%)';
-    requestAnimationFrame(raf);
-  }
-  if (!reduceMotion) requestAnimationFrame(raf);
-  else {
-    window.addEventListener('mousemove', function(){
-      ring.style.transform = 'translate(' + mouseX + 'px,' + mouseY + 'px) translate(-50%,-50%)';
-    });
-  }
-
-  // Elements can opt into a contextual cursor label via data-cursor="VIEW" etc.
-  document.querySelectorAll('a, button, [data-cursor]').forEach(function(el){
-    el.addEventListener('mouseenter', function(){
-      ring.classList.add('is-active');
-      document.body.classList.add('cursor-hovering');
-      label.textContent = el.getAttribute('data-cursor') || '';
-    });
-    el.addEventListener('mouseleave', function(){
-      ring.classList.remove('is-active');
-      document.body.classList.remove('cursor-hovering');
-      label.textContent = '';
-    });
-  });
-
-  // Hide the cursor entirely when it leaves the window.
-  document.addEventListener('mouseleave', function(){
-    dot.style.opacity = '0'; ring.style.opacity = '0';
-  });
-  document.addEventListener('mouseenter', function(){
-    dot.style.opacity = '1'; ring.style.opacity = '1';
-  });
-})();
-
-/* ── MAGNETIC HOVER ───────────────────────── */
-(function(){
-  if (!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  document.querySelectorAll('.magnetic').forEach(function(el){
-    let bounds;
-    el.addEventListener('mouseenter', function(){ bounds = el.getBoundingClientRect(); });
-    el.addEventListener('mousemove', function(e){
-      if (!bounds) bounds = el.getBoundingClientRect();
-      const relX = e.clientX - bounds.left - bounds.width / 2;
-      const relY = e.clientY - bounds.top - bounds.height / 2;
-      // Pull the element a fraction of the distance toward the pointer — a light
-      // "magnetic" tug rather than a full 1:1 follow.
-      el.style.transform = 'translate(' + relX * 0.25 + 'px,' + relY * 0.35 + 'px)';
-    });
-    el.addEventListener('mouseleave', function(){
-      el.style.transform = 'translate(0,0)';
-    });
-  });
-})();
-
-/* ── HORIZONTAL REPORTS RAIL ─────────────── */
-(function(){
-  const rail = document.getElementById('reports-rail');
-  const fill = document.getElementById('reports-progress-fill');
-  if (!rail || !fill) return;
-
-  function updateProgress(){
-    const max = rail.scrollWidth - rail.clientWidth;
-    const pct = max > 0 ? (rail.scrollLeft / max) * 100 : 0;
-    fill.style.width = pct + '%';
-  }
-  rail.addEventListener('scroll', updateProgress);
-  window.addEventListener('resize', updateProgress);
-  updateProgress();
-
-  // Click-and-drag scrolling (mouse), in addition to native touch/trackpad scroll.
-  let isDown = false, startX = 0, startScroll = 0, moved = false;
-
-  rail.addEventListener('mousedown', function(e){
-    isDown = true; moved = false;
-    rail.classList.add('is-dragging');
-    startX = e.pageX;
-    startScroll = rail.scrollLeft;
-  });
-  window.addEventListener('mouseup', function(){
-    isDown = false;
-    rail.classList.remove('is-dragging');
-  });
-  window.addEventListener('mousemove', function(e){
-    if (!isDown) return;
-    e.preventDefault();
-    const dx = e.pageX - startX;
-    if (Math.abs(dx) > 4) moved = true;
-    rail.scrollLeft = startScroll - dx;
-  });
-  // Prevent the drag from being read as a link click on the card underneath.
-  rail.addEventListener('click', function(e){
-    if (moved) { e.preventDefault(); e.stopPropagation(); }
-  }, true);
-})();
-
-/* ── INTERSECTION REVEAL ─────────────────── */
-(function(){
-  const obs = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(e.isIntersecting){
-        e.target.classList.add('visible');
-        obs.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.1 });
-
-  document.querySelectorAll(
-    '.exp-item, .report-card, .skill-cell, .edu-card, .lead-item, [data-reveal]'
-  ).forEach(function(el, i){
-    el.style.transitionDelay = (i % 4) * 80 + 'ms';
-    obs.observe(el);
-  });
-})();
-</script>
-</body>
-</html>
