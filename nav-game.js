@@ -95,7 +95,10 @@
     ".hg-skip{position:absolute;right:var(--gap,20px);bottom:calc(9vh + 14px);z-index:5;padding:8px 10px;border:2px solid #fff!important;font-size:8px;color:#fff}",
     ".hg-skip:hover{background:#fff!important;color:#000}",
     "#hg.ready .hg-skip{display:none}",
-    "@media (prefers-reduced-motion:reduce){#hg *,#hg{animation:none!important;transition:none!important}}"
+    ".hg-home{position:fixed;left:var(--gap,20px);bottom:20px;z-index:70;padding:10px 12px;border:2px solid #fff;background:#000;color:#fff;font:400 9px/1.4 'Press Start 2P',monospace;cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s}",
+    ".hg-home.show{opacity:1;transform:none;pointer-events:auto}",
+    ".hg-home:hover{background:#fff;color:#000}.hg-home:focus-visible{outline:3px solid #fff;outline-offset:4px}",
+    "@media (prefers-reduced-motion:reduce){.hg-home{transition:none}#hg *,#hg{animation:none!important;transition:none!important}}"
   ].join("\n");
   var st = document.createElement("style"); st.id = "hg-css"; st.textContent = css; document.head.appendChild(st);
 
@@ -115,7 +118,7 @@
   hg.innerHTML =
     '<div class="hg-head"><div class="hg-title"></div><p class="hg-sub"></p>' +
     '<p class="hg-hint"><span class="hg-key"></span><span class="hg-touch"></span></p></div>' +
-    '<nav class="hg-folders" aria-label="Sections"></nav>' +
+    '<div class="hg-folders" role="navigation" aria-label="Sections"></div>' +
     '<div class="hg-char" data-s="spin"><div class="hg-flip"><div class="hg-ci">' + robot + '</div></div></div>' +
     '<div class="hg-load" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">LOADING' +
     '<div class="hg-bar"><i></i></div><div class="hg-pct">0%</div></div>' +
@@ -281,6 +284,38 @@
     e.preventDefault(); window.scrollTo(0, 0); begin(false);
   });
   window.HeroGame = { replay: function () { window.scrollTo(0, 0); begin(false); } };
+
+  /* ---------- back to the main page, from anywhere ---------- */
+  function goHome(e) {
+    if (e) e.preventDefault();
+    keys.l = keys.r = false;
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  }
+  var homeBtn = document.createElement("button");
+  homeBtn.type = "button"; homeBtn.className = "hg-home"; homeBtn.textContent = "\u2191 MAIN";
+  homeBtn.setAttribute("aria-label", "Back to the main page");
+  homeBtn.addEventListener("click", goHome);
+  document.body.appendChild(homeBtn);
+  function toggleHome() { homeBtn.classList.toggle("show", !!sheet && sheet.getBoundingClientRect().top < innerHeight * 0.5); }
+  addEventListener("scroll", toggleHome, { passive: true }); addEventListener("resize", toggleHome); toggleHome();
+  var navList = document.querySelector("nav ul");               // add ~/main to the top nav
+  if (navList) { var li = document.createElement("li"); li.innerHTML = '<a href="#home">~/main</a>'; li.firstChild.addEventListener("click", goHome); navList.insertBefore(li, navList.firstChild); }
+  var brand = document.querySelector(".brand[href='#home']"); if (brand) brand.addEventListener("click", goHome);
+  addEventListener("keydown", function (e) {                    // Esc / Home key = back to main
+    if ((e.key === "Escape" || e.key === "Home") && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || "") && !heroVisible()) goHome(e);
+  });
+
+  /* ---------- safety net: keeps the page usable even if the inline script in index.html errors ---------- */
+  function fullToggle() { if (sheet) sheet.classList.toggle("full", sheet.getBoundingClientRect().top <= innerHeight * 0.5); }
+  addEventListener("scroll", fullToggle, { passive: true }); addEventListener("resize", fullToggle); fullToggle();
+  var rvEls = document.querySelectorAll(".rv");
+  if ("IntersectionObserver" in window) {
+    var rvIO = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); rvIO.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    rvEls.forEach(function (el) { rvIO.observe(el); });
+  } else rvEls.forEach(function (el) { el.classList.add("in"); });
 
   /* ---------- go ---------- */
   var deepLinked = !!location.hash && location.hash !== "#home" && location.hash !== "#play";
