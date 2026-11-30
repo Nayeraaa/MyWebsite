@@ -320,7 +320,7 @@
     if (footEl) { footSlot = document.createComment("hg-foot"); footEl.parentNode.insertBefore(footSlot, footEl); page.appendChild(footEl); }
     curEl = el; page.classList.add("open"); rootEl.classList.add("hg-view"); page.scrollTop = 0;
   }
-  function setView(el) { keys.l = keys.r = false; if (el) openSection(el); else closeSection(); toggleHome(); }
+  function setView(el) { keys.l = keys.r = false; if (el) openSection(el); else closeSection(); toggleHome(); if (typeof markMenu === "function") markMenu(); }
   function showSection(id, push) {
     var el = sectionFor(id); if (!el) return false;
     if (push && location.hash !== "#" + id) history.pushState(null, "", "#" + id);
@@ -347,9 +347,26 @@
       else if (sectionFor(id)) { e.preventDefault(); showSection(id, true); }
     });
   }
-  var navList = document.querySelector("nav ul");               // add ~/main to the top nav
-  if (navList) { var li = document.createElement("li"); li.innerHTML = '<a href="#home">~/main</a>'; navList.insertBefore(li, navList.firstChild); }
-  [].forEach.call(document.querySelectorAll("nav a[href^='#']:not([data-play]), .peek"), wire);
+  /* top menu is built from CONFIG.folders, so menu names always match the folder names */
+  var menuLinks = [];
+  var navList = document.querySelector("nav ul");
+  if (navList) {
+    navList.innerHTML = "";
+    var items = [{ label: "main", href: "#home" }].concat(CONFIG.folders.map(function (f) {
+      return { label: f.label.toLowerCase(), href: f.href, ext: f.type === "link" };
+    }));
+    items.forEach(function (it) {
+      var li = document.createElement("li"), a = document.createElement("a");
+      a.href = it.href; a.textContent = "~/" + it.label;
+      if (it.ext) { a.target = "_blank"; a.rel = "noopener"; } else wire(a);
+      li.appendChild(a); navList.appendChild(li); menuLinks.push(a);
+    });
+  }
+  [].forEach.call(document.querySelectorAll(".peek"), wire);
+  function markMenu() {
+    var cur = curEl ? "#" + curEl.id : "#home";
+    menuLinks.forEach(function (a) { if (a.getAttribute("href") === cur) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  }
   addEventListener("keydown", function (e) {                    // Esc / Home key = back to main
     if ((e.key === "Escape" || e.key === "Home") && rootEl.classList.contains("hg-view") &&
         !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || "")) { e.preventDefault(); showMain(true); }
