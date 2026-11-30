@@ -1,491 +1,323 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Elaf Alnayer — Data Analyst & Researcher</title>
-<meta name="description" content="Researcher and analyst exploring the power dynamics of the digital economy. Combining rigorous informatics with a focus on how technology and data shape local communities."/>
-<link rel="canonical" href="https://nayeraaa.github.io/MyWebsite/"/>
-<meta property="og:title" content="Elaf Alnayer — Data Analyst & Researcher"/>
-<meta property="og:description" content="Researcher and analyst exploring the power dynamics of the digital economy. Combining rigorous informatics with a focus on how technology and data shape local communities."/>
-<meta property="og:type" content="website"/>
-<meta property="og:url" content="https://nayeraaa.github.io/MyWebsite/"/>
-<meta name="twitter:card" content="summary_large_image"/>
-<meta name="theme-color" content="#0B1120"/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="assets/style.css"/>
-<script src="assets/main.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elaf Alnayer — Data Analyst &amp; Researcher</title>
+<meta name="description" content="Researcher and analyst exploring the power dynamics of the digital economy. Combining rigorous informatics with a focus on how technology and data shape local communities.">
+<link rel="canonical" href="https://nayeraaa.github.io/MyWebsite/">
+<meta property="og:title" content="Elaf Alnayer — Data Analyst &amp; Researcher">
+<meta property="og:description" content="Researcher and analyst exploring the power dynamics of the digital economy.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nayeraaa.github.io/MyWebsite/">
+<meta property="og:image" content="https://nayeraaa.github.io/MyWebsite/elaf.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c0615">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Mono:wght@400;700&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<script>document.documentElement.className='js'</script>
+<style>
+/* TOKENS */
+:root{--ink:#0c0615;--plum:#1a0b2e;--card:#241238;--mag:#ff3df2;--cy:#38f3ff;--lime:#d4ff3a;--terra:#e2725b;--must:#f2b84b;--sage:#9db88a;--cream:#f6ecd9;--mut:#a79bbd;--disp:'Syne',sans-serif;--mono:'Space Mono',monospace;--serif:'Cormorant Garamond',serif;--gap:clamp(20px,5vw,72px)}
+/* BASE */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:300 15px/1.8 Inter,sans-serif;color:var(--cream);overflow-x:hidden;background:radial-gradient(60vw 50vw at 0 0,rgba(255,61,242,.2),transparent 60%),radial-gradient(60vw 50vw at 100% 45%,rgba(56,243,255,.13),transparent 60%),var(--ink)}
+body::after{content:'';position:fixed;inset:0;z-index:60;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;z-index:99;background:var(--lime);color:var(--ink);padding:8px 14px;font:700 12px var(--mono)}
+.skip:focus{left:8px}
+/* NAV */
+nav{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;padding:12px var(--gap);background:rgba(12,6,21,.8);backdrop-filter:blur(12px);border-bottom:2px solid var(--mag)}
+.brand{display:flex;align-items:center;gap:8px;font:800 16px var(--disp);letter-spacing:-.3px}
+.brand i{width:14px;height:14px;border-radius:50%;background:conic-gradient(var(--mag),var(--cy),var(--must),var(--mag));animation:spin 6s linear infinite}
+nav ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none}
+nav li a{display:block;padding:6px 12px;border:1px solid transparent;border-radius:99px;font:400 12px var(--mono);transition:.2s}
+nav li a:hover,nav li a[aria-current]{border-color:var(--cy);color:var(--cy);box-shadow:0 0 12px rgba(56,243,255,.4)}
+/* HERO */
+section{position:relative;padding:90px var(--gap)}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;min-height:90vh;padding:64px var(--gap)}
+.tag{font:400 12px var(--mono);letter-spacing:1px;color:var(--lime)}
+h1{font:800 clamp(56px,10vw,128px)/.9 var(--disp);letter-spacing:-3px;margin:14px 0 4px}
+.f{display:block;filter:drop-shadow(3px 3px 0 var(--mag))}
+.f span{display:inline-block;background:linear-gradient(180deg,#fff 8%,#bfe8ff 38%,#7b8bd9 52%,#fff 54%,#ffc2f6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;animation:pop .7s cubic-bezier(.16,1,.3,1) both}
+.l{display:block;font:italic 500 1.05em/1 var(--serif);letter-spacing:0;text-shadow:0 0 22px var(--cy)}
+.term{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin:24px 0 18px;min-height:58px;font:400 clamp(13px,1.8vw,17px) var(--mono);color:var(--cy)}
+.tt::before{content:'> ';color:var(--mag)}
+.cur{display:inline-block;width:9px;height:1.1em;margin-left:3px;vertical-align:text-bottom;background:var(--lime);animation:blink .8s steps(1) infinite}
+.bio{max-width:540px;font-size:16px;color:#e8def2}
+.bio em{font:italic 500 1.3em/1 var(--serif);color:var(--must)}
+.acts{display:flex;flex-wrap:wrap;gap:18px;margin-top:28px}
+.btn{display:inline-block;padding:12px 24px;border:2px solid var(--cream);border-radius:4px;background:var(--mag);color:var(--ink);font:700 13px var(--mono);cursor:pointer;box-shadow:5px 5px 0 var(--cy);transition:.15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--cy)}
+.btn.g{background:transparent;color:var(--cream);box-shadow:5px 5px 0 var(--must)}
+/* PORTRAIT */
+.portrait{position:relative;justify-self:center;width:min(100%,380px)}
+.mandala{position:absolute;inset:-18%;border-radius:50%;background:repeating-conic-gradient(var(--mag) 0 5deg,transparent 5deg 10deg);-webkit-mask:radial-gradient(circle,transparent 56%,#000 57%,#000 70%,transparent 71%);mask:radial-gradient(circle,transparent 56%,#000 57%,#000 70%,transparent 71%);opacity:.5;animation:spin 50s linear infinite}
+.arch{position:relative;aspect-ratio:3/4;overflow:hidden;border:3px solid var(--cream);border-radius:999px 999px 18px 18px;background:linear-gradient(160deg,var(--plum),#3a1450 55%,var(--terra));box-shadow:0 0 0 6px var(--ink),0 0 0 8px var(--cy),12px 12px 0 8px var(--mag)}
+.arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:400 12px var(--mono);color:var(--cream);opacity:.8}
+.arch::after{content:'';position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px),linear-gradient(180deg,transparent 60%,rgba(255,61,242,.35))}
+figcaption{margin-top:28px;text-align:center;font:400 12px var(--mono);color:var(--mut)}
+.eye,.moon,.sp{position:absolute;animation:float 5s ease-in-out infinite}
+.eye{top:-4%;right:-6%;width:62px;height:62px;border:3px solid var(--mag);border-radius:50%;background:radial-gradient(#000 7px,var(--cy) 7px,var(--cy) 17px,#fff 17px);box-shadow:0 0 22px var(--cy)}
+.moon{bottom:10%;left:-9%;width:54px;height:54px;border-radius:50%;box-shadow:inset -16px -4px 0 0 var(--must);animation-delay:-2s}
+.sp{font-size:26px;color:var(--lime);animation:tw 2.4s ease-in-out infinite}
+/* TICKER */
+.mq{overflow:hidden;white-space:nowrap;padding:12px 0;border-block:2px solid var(--cy);background:var(--plum);color:var(--lime);font:700 13px var(--mono);letter-spacing:3px}
+.mq div{display:inline-block;animation:scroll 40s linear infinite}
+.band{height:14px;background:repeating-linear-gradient(90deg,var(--terra) 0 22px,var(--must) 22px 34px,var(--sage) 34px 46px,var(--mag) 46px 58px,var(--cy) 58px 64px)}
+/* SECTIONS */
+.sh{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:40px}
+h2{font:800 clamp(30px,5vw,56px)/1 var(--disp);letter-spacing:-1.5px;text-shadow:3px 3px 0 var(--mag),-2px -2px 0 var(--cy)}
+.hint{font:400 12px var(--mono);color:var(--mut)}
+/* RAIL */
+.rail{display:flex;gap:24px;overflow-x:auto;margin:0 calc(var(--gap)*-1);padding:10px var(--gap) 28px;scroll-snap-type:x proximity;scrollbar-color:var(--mag) var(--plum);cursor:grab}
+.card{position:relative;flex:none;width:min(78vw,340px);scroll-snap-align:start;padding:30px 26px;border:2px solid var(--cream);border-radius:20px 20px 4px 20px;background:var(--card);box-shadow:6px 6px 0 var(--tc,var(--mag));transition:transform .2s,box-shadow .2s}
+.card:nth-child(4n+2){--tc:var(--cy)}.card:nth-child(4n+3){--tc:var(--must)}.card:nth-child(4n){--tc:var(--lime)}
+.card:hover{transform:translate(-3px,-3px) rotate(-.6deg);box-shadow:10px 10px 0 var(--tc,var(--mag))}
+.card b{position:absolute;top:10px;right:18px;font:800 46px var(--disp);color:transparent;-webkit-text-stroke:1px var(--tc,var(--mag))}
+.card small{display:block;margin-bottom:12px;padding-right:48px;font:400 12px var(--mono);color:var(--must)}
+.card h3{margin-bottom:14px;font:700 18px/1.3 var(--disp)}
+.card p{padding-top:12px;border-top:1px dashed var(--mut);font:400 12px/1.6 var(--mono);color:var(--cy)}
+.card p::before{content:'outcome ↳ ';color:var(--mut)}
+/* DOSSIER WINDOW */
+.win{overflow:hidden;border:2px solid var(--cream);border-radius:10px 10px 4px 4px;background:var(--plum);box-shadow:8px 8px 0 var(--cy)}
+.tb{display:flex;align-items:center;gap:8px;padding:8px 12px;background:linear-gradient(90deg,var(--mag),var(--terra),var(--must));color:var(--ink);font:700 12px var(--mono)}
+.tb i{width:11px;height:11px;border:1.5px solid var(--ink);border-radius:50%;background:var(--cream)}
+.tb span{margin-left:auto}
+.wb{display:grid;grid-template-columns:1fr 1fr;gap:36px;padding:32px}
+.wide{grid-column:1/-1}
+.wb h3{margin-bottom:14px;font:700 13px var(--mono);color:var(--lime)}
+.formal{max-width:760px;font:italic 500 clamp(20px,2.4vw,27px)/1.4 var(--serif)}
+.tl{list-style:none;padding-left:18px;border-left:2px dotted var(--mag)}
+.tl li{position:relative;margin-bottom:14px;font-size:13px;color:var(--mut)}
+.tl li::before{content:'✦';position:absolute;left:-27px;top:-1px;background:var(--plum);color:var(--must)}
+.tl b{display:block;font:600 14px var(--disp);color:var(--cream)}
+.tl time{display:block;font:400 11px var(--mono);color:var(--cy)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.pills li{padding:5px 12px;border:1px solid var(--sage);border-radius:99px;font:400 12px var(--mono)}
+.pills li:hover{border-color:var(--mag);color:var(--mag)}
+/* CONTACT */
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.sub{max-width:460px;margin-top:18px;color:var(--mut)}
+dl{margin-top:24px;border:2px solid var(--cream);border-radius:6px}
+dl div{padding:14px 18px;border-bottom:1px dashed var(--mut)}dl div:last-child{border:0}
+dt{font:400 11px var(--mono);color:var(--mut)}
+dd a:hover{color:var(--mag)}
+form{display:grid;gap:16px;align-content:start}
+label{display:grid;gap:6px;font:400 12px var(--mono);color:var(--mut)}
+input,select,textarea{width:100%;padding:12px 14px;border:2px solid #4a2a68;border-radius:4px;background:var(--card);color:var(--cream);font:400 14px Inter,sans-serif}
+input:focus,select:focus,textarea:focus{border-color:var(--cy)}
+#res{min-height:1.6em;font:400 13px var(--mono)}
+footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;padding:32px var(--gap);border-top:2px solid var(--mag);background:var(--plum)}
+footer small{font:400 11px var(--mono);color:var(--mut)}
+/* ROBOT */
+.sidekick{position:relative;width:46px;height:58px;flex:none;transition:transform .18s}
+.sidekick>*{position:absolute}
+.sk-body{left:50%;bottom:10px;width:22px;height:20px;margin-left:-11px;border:1.5px solid var(--cream);border-radius:9px 9px 5px 5px;background:linear-gradient(160deg,var(--cy),var(--mag));box-shadow:0 0 12px rgba(56,243,255,.6)}
+.sk-nk{left:50%;bottom:17px;width:10px;height:3px;margin-left:-5px;border-bottom:1.5px dotted var(--must);border-radius:0 0 50% 50%;z-index:2}
+.sk-head{left:50%;bottom:26px;width:20px;height:18px;margin-left:-10px;border:1.5px solid #5c3a24;border-radius:7px 7px 6px 6px;background:#8a5a3b;transform-origin:bottom center}
+.sk-head>*{position:absolute}
+.sk-e{top:6px;width:4px;height:4.5px;border-radius:50%;background:var(--cy);box-shadow:0 0 5px var(--cy)}
+.sk-e.l{left:3px}.sk-e.r{right:3px}
+.sk-er{bottom:1px;width:3px;height:3px;border-radius:50%;background:var(--must);box-shadow:0 0 4px var(--must)}
+.sk-er.l{left:-2px}.sk-er.r{right:-2px}
+.sk-m{bottom:3px;left:50%;width:7px;height:3px;margin-left:-3.5px;border-radius:0 0 7px 7px;background:#3a2416}
+.sk-hair{left:50%;top:0;z-index:1;width:24px;height:12px;margin-left:-12px;border-radius:12px 12px 4px 4px;background:#221712;box-shadow:-6px 4px 0 -1px #221712,6px 4px 0 -1px #221712,0 -3px 0 -1px #221712}
+.sk-pin{left:50%;top:-2px;z-index:2;width:5px;height:5px;margin-left:5px;border-radius:50%;background:var(--must);box-shadow:0 0 6px var(--must)}
+.sk-arm{bottom:16px;width:9px;height:2.5px;border-radius:2px;background:#8a5a3b;transform-origin:left center;transition:transform .25s}
+.sk-arm.l{left:8px;transform-origin:right center}.sk-arm.r{right:8px}
+.sk-leg{bottom:0;width:2.5px;height:9px;border-radius:2px;background:#2b2320;transform-origin:top center}
+.sk-leg.l{left:17px}.sk-leg.r{right:17px}
+.sk-sh{bottom:-4px;left:50%;width:26px;height:5px;margin-left:-13px;background:radial-gradient(ellipse,rgba(56,243,255,.4),transparent 75%)}
+.sk-th{top:-30px;left:50%;margin-left:6px;font-size:14px;font-style:normal;opacity:0;transition:opacity .3s}
+.pose-walk .sk-leg.l{animation:wl .6s ease-in-out infinite}
+.pose-walk .sk-leg.r{animation:wl .6s ease-in-out infinite reverse}
+.pose-walk .sk-arm.l{animation:wa .6s ease-in-out infinite}
+.pose-walk .sk-arm.r{animation:wa .6s ease-in-out infinite reverse}
+.pose-walk .sk-body,.pose-walk .sk-head{animation:bob .6s ease-in-out infinite}
+.pose-think .sk-arm.r{transform:rotate(-95deg)}
+.pose-think .sk-head{transform:rotate(-8deg)}
+.pose-think .sk-th{opacity:1;animation:bob 1.6s ease-in-out infinite}
+.pose-type .sk-arm{animation:ty .28s ease-in-out infinite}
+.pose-type .sk-arm.r{animation-delay:.14s}
+.pose-type .sk-head{animation:nod .5s ease-in-out infinite}
+.pose-point .sk-arm.r{transform:rotate(-160deg)}
+.pose-point .sk-head{animation:bob 1s ease-in-out infinite}
+.pose-dance{animation:sway .5s ease-in-out infinite}
+.pose-dance .sk-arm.l{animation:da .5s ease-in-out infinite}
+.pose-dance .sk-arm.r{animation:dr .5s ease-in-out infinite}
+/* MOTION */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes float{50%{transform:translateY(-12px)}}
+@keyframes tw{50%{opacity:.25;transform:scale(.7) rotate(40deg)}}
+@keyframes scroll{to{transform:translateX(-50%)}}
+@keyframes pop{0%{opacity:0;transform:translateY(.4em) scale(.6) rotate(-6deg)}60%{opacity:1;transform:translateY(-.06em) scale(1.08)}100%{opacity:1;transform:none}}
+@keyframes wl{0%,100%{transform:rotate(24deg)}50%{transform:rotate(-24deg)}}
+@keyframes wa{0%,100%{transform:rotate(-30deg)}50%{transform:rotate(30deg)}}
+@keyframes bob{50%{transform:translateY(-3px)}}
+@keyframes ty{0%,100%{transform:rotate(60deg)}50%{transform:rotate(85deg)}}
+@keyframes nod{50%{transform:rotate(4deg)}}
+@keyframes sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) translateY(-4px)}}
+@keyframes da{0%,100%{transform:rotate(-120deg)}50%{transform:rotate(-40deg)}}
+@keyframes dr{0%,100%{transform:rotate(120deg)}50%{transform:rotate(40deg)}}
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.js .rv.in{opacity:1;transform:none}
+/* RESPONSIVE */
+@media(max-width:860px){.hero,.ct,.wb{grid-template-columns:1fr}.hero{min-height:auto}.portrait{order:-1;width:min(76%,300px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="cursor-ring" id="cursor-ring"><span class="cursor-label" id="cursor-label"></span></div>
-<div class="cursor-dot" id="cursor-dot"></div>
-
-->
-<nav>
-  <a href="#home" class="brand">
-  <span class="brand-glyph"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-  <span class="brand-word">Elaf Alnayer<span class="curs"></span></span>
-</a>
-  <ul class="nav-links">
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#research">Research</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#education">Education</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <a href="mailto:alnayer.eee@gmail.com" class="nav-badge magnetic" data-cursor="MAIL">Get in Touch with me</a>
-  <button class="nav-toggle magnetic" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
-    <span class="bars"><span></span><span></span><span></span></span>
-  </button>
+<nav aria-label="Main">
+<a class="brand" href="#home"><i></i>Elaf Alnayer</a>
+<ul><li><a href="#home" aria-current="page">~/me</a><li><a href="#research">~/research</a><li><a href="#dossier">~/dossier</a><li><a href="cv.html">~/cv</a><li><a href="projects.html">~/casework</a><li><a href="#contact">~/contact</a></ul>
 </nav>
-
-<div class="mobile-menu" id="mobile-menu">
-  <a href="#experience"><span>01</span>Experience</a>
-  <a href="#research"><span>02</span>Research</a>
-  <a href="#skills"><span>03</span>Skills</a>
-  <a href="#education"><span>04</span>Education</a>
-  <a href="#contact"><span>05</span>Contact</a>
-  <a href="mailto:alnayer.eee@gmail.com" class="mobile-menu-badge">alnayer.eee@gmail.com</a>
-</div>
-
 <main id="main">
-->
-<section class="hero" id="home">
-  <div class="grid-line"></div>
 
-  <div class="wrap hero-content">
-    <div class="hero-eyebrow">
-      <span class="tag">Welcome to my corner of the internet</span>
-    </div>
-    <h1 class="hero-name">
-      <span class="first" id="first-name">Elaf</span>
-      <span class="last">Alnayer</span>
-    </h1>
-    <div class="terminal-line" id="terminal">
-      <span class="terminal-text"><span id="typed-text"></span><span class="cursor"></span></span>
-      <div class="sidekick pose-walk" id="sidekick" aria-hidden="true">
-        <div class="sk-thought" id="sk-thought">?</div>
-        <div class="sk-hair"></div>
-        <div class="sk-pin"></div>
-        <div class="sk-head">
-          <div class="sk-eye l"></div>
-          <div class="sk-eye r"></div>
-          <div class="sk-earring l"></div>
-          <div class="sk-earring r"></div>
-          <div class="sk-mouth"></div>
-        </div>
-        <div class="sk-arm l"></div>
-        <div class="sk-arm r"></div>
-        <div class="sk-necklace"></div>
-        <div class="sk-body"></div>
-        <div class="sk-leg l"></div>
-        <div class="sk-leg r"></div>
-        <div class="sk-shadow"></div>
-      </div>
-    </div>
-    <p class="hero-bio">
-      Researcher and analyst exploring the <strong>power dynamics of the digital economy</strong>. Combining rigorous informatics with a focus on how technology and data shape <strong>local communities</strong>.
-    </p>
-    <div class="hero-actions">
-      <a href="#research" class="btn-primary magnetic" data-cursor="VIEW">View Research</a>
-      <a href="#contact" class="btn-ghost magnetic" data-cursor="SAY HI">Get in Touch</a>
-    </div>
-  </div>
+<section class="hero" id="home" aria-labelledby="t">
+<div>
+<span class="tag">✦ signal found. hello, human. ✦</span>
+<h1 id="t" aria-label="Elaf Alnayer"><span class="f" id="fn" aria-hidden="true">Elaf</span><span class="l" aria-hidden="true">Alnayer</span></h1>
+<div class="term">
+<span class="tt"><span id="typed"></span><i class="cur"></i></span>
+<div class="sidekick pose-walk" id="bot" aria-hidden="true">
+<i class="sk-th" id="th">?</i><i class="sk-hair"></i><i class="sk-pin"></i>
+<div class="sk-head"><i class="sk-e l"></i><i class="sk-e r"></i><i class="sk-er l"></i><i class="sk-er r"></i><i class="sk-m"></i></div>
+<i class="sk-arm l"></i><i class="sk-arm r"></i><i class="sk-nk"></i><i class="sk-body"></i><i class="sk-leg l"></i><i class="sk-leg r"></i><i class="sk-sh"></i>
+</div>
+</div>
+<p class="bio">Hi, I'm Elaf. I follow <em>money, data and rumours</em> through places where institutions have stopped working, mostly Sudan. I verify what happens online, help teach machines to recognise the language of violence, and turn messy realities into models, maps and policy briefs. I believe technology should be shaped by the <em>communities it touches</em>.</p>
+<div class="acts"><a class="btn" href="#research">Explore my research</a><a class="btn g" href="#contact">Say hi</a></div>
+</div>
+<figure class="portrait">
+<div class="mandala" aria-hidden="true"></div>
+<div class="arch"><span class="ph">your photo here<br>elaf.jpg</span><img src="elaf.jpg" alt="Portrait of Elaf Alnayer" onerror="this.remove()"></div>
+<i class="eye" aria-hidden="true"></i><i class="moon" aria-hidden="true"></i>
+<span class="sp" style="top:6%;left:-4%" aria-hidden="true">✦</span><span class="sp" style="bottom:22%;right:-7%;animation-delay:-1s" aria-hidden="true">✦</span>
+<figcaption>✦ transmitting from the UAE ✦</figcaption>
+</figure>
 </section>
 
-->
-<section class="exp-section" id="experience">
-  <div class="wrap">
-    <div class="sec-header">
-      <h2 class="sec-title">Professional Experience</h2>
-    </div>
+<div class="mq" aria-hidden="true"><div id="mq">data ✦ governance ✦ fintech ✦ open source investigation ✦ peace tech ✦ spatial analysis ✦ policy writing ✦ systemic design ✦ </div></div>
 
-    <div class="exp-item">
-      <div class="exp-left">
-        <div class="exp-period">Jul 2023 – Oct 2025</div>
-        <div class="exp-org">ISTinaD Research Centre<br/>Remote · Part-time</div>
-      </div>
-      <div class="exp-right">
-        <div class="exp-role">Research Assistant</div>
-        <ul class="exp-bullets">
-          <li>Conducted interdisciplinary research on <strong>service provision, FinTech, digital economy, and governance systems</strong>.</li>
-          <li>Analyzed primary and secondary data sources, integrating spatial and regulatory insights.</li>
-          <li>Managed digital platforms and streamlined internal coordination across project teams.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="exp-item">
-      <div class="exp-left">
-        <div class="exp-period">Jan 2024 – Dec 2025</div>
-        <div class="exp-org">Mnemonic<br/>Remote · Full-time</div>
-      </div>
-      <div class="exp-right">
-        <div class="exp-role">Open Source Researcher</div>
-        <ul class="exp-bullets">
-          <li>Led data collection and verification for OS investigations in <strong>conflict-affected regions</strong>.</li>
-          <li>Integrated <strong>AI/ML workflows</strong> into the Sudanese Archive, improving dataset curation and training protocols.</li>
-          <li>Designed and conducted training sessions for researchers and partners in verification methodologies.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="exp-item">
-      <div class="exp-left">
-        <div class="exp-period">Oct 2023 – Dec 2023</div>
-        <div class="exp-org">Alela Technologies Ltd<br/>Juba, South Sudan</div>
-      </div>
-      <div class="exp-right">
-        <div class="exp-role">Technology Coordinator</div>
-        <ul class="exp-bullets">
-          <li>Organized and supervised <strong>The Girls Leadership Summit</strong> and The Banat Initiative for Leadership & Digital Development (BiLDD).</li>
-          <li>Developed training materials for digital literacy sessions.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="exp-item">
-      <div class="exp-left">
-        <div class="exp-period">UNDP Project</div>
-        <div class="exp-org">Solar Energy<br/>Value Chains · Sudan</div>
-      </div>
-      <div class="exp-right">
-        <div class="exp-role">Research Assistant — Solar Energy Value Chains</div>
-        <ul class="exp-bullets">
-          <li>Conducted technical and economic assessment of solar supply chains in Sudan — <strong>100% import dependency</strong> mapping.</li>
-          <li>Documented critical market barriers including port clearance delays and currency instability choke points.</li>
-          <li>Co-authored UNDP report proposing <strong>microfinanced microgrid models</strong> and PAYGO mechanisms.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="exp-item">
-      <div class="exp-left">
-        <div class="exp-period">Build Up × IBM</div>
-        <div class="exp-org">Peace Classifier Fellowship<br/>ML / Ethics</div>
-      </div>
-      <div class="exp-right">
-        <div class="exp-role">ML Researcher & Fellow — Peace Classifier</div>
-        <ul class="exp-bullets">
-          <li>Co-developed <strong>AI classifiers</strong> to detect polarized content and languages of violence on social media.</li>
-          <li>Integrated local expertise into machine annotation workflows.</li>
-          <li>Presented research on human oversight in conflict analysis at <strong>#BuildPeace2025, Barcelona</strong>.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="exp-item">
-      <div class="exp-left">
-        <div class="exp-period">UNICEF × World Bank</div>
-        <div class="exp-org">Economic Research Forum (ERF)<br/>Sudan</div>
-      </div>
-      <div class="exp-right">
-        <div class="exp-role">Data Scientist — Governance & Service Provision</div>
-        <ul class="exp-bullets">
-          <li>Analyzed primary and secondary data to assess <strong>service provision, digital economy, and local governance</strong> amid the Sudan crisis.</li>
-          <li>Co-authored a comprehensive report for UNICEF and the World Bank through the ERF.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="exp-item">
-      <div class="exp-left">
-        <div class="exp-period">Dec 2021 – Aug 2022</div>
-        <div class="exp-org">World Food Programme<br/>Khartoum, Sudan</div>
-      </div>
-      <div class="exp-right">
-        <div class="exp-role">Targeting Information Management Intern</div>
-        <ul class="exp-bullets">
-          <li>Maintained the IMS process of the profiling and targeting project at the digitization unit.</li>
-          <li>Designed an interface, trained data collectors, monitored data gathering, and performed <strong>data analysis</strong> for the beneficiary database.</li>
-        </ul>
-      </div>
-    </div>
-
-  </div>
+<section id="research" aria-labelledby="rt">
+<div class="sh"><h2 id="rt">Research &amp; Working Reports</h2><span class="hint">drag or scroll sideways</span></div>
+<div class="rail" id="rail">
+<a class="card rv" href="hate-speech.html"><b>01</b><small>Lead Researcher · HBs &amp; Build Up</small><h3>Online Hate Speech in Sudan: A Systemic Design Analysis</h3><p>Diagnostic blueprint with multi-layered stakeholder map</p></a>
+<a class="card rv" href="cosp.html"><b>02</b><small>Research Assistant · ISTinaD</small><h3>Sustainable Financing of Communally Operated Social Service Provision (COSP)</h3><p>Presented at DSA 2025 (Bath, UK) · SASE 2025 (Montreal, Canada)</p></a>
+<a class="card rv" href="project.html?id=03"><b>03</b><small>Research Assistant · ERF / RAISED Africa</small><h3>Renewable Energy Access Impact on Africa's Socio-Economic Development — Sudan Case Study</h3><p>Co-authoring National Case Study (Expected Jan–Apr 2027) · Regional Policy Forum (2028)</p></a>
+<a class="card rv" href="fintech.html"><b>04</b><small>Lead Author · ISTinaD Research Centre</small><h3>Digital Payment Technology in Sudan — Policy Paper</h3><p>Published policy brief · istinad.org/policy-paper-digital-payment-technology-in-sudan</p></a>
+<a class="card rv" href="sorghum.html"><b>05</b><small>Lead Author · University of Khartoum</small><h3>Enhancement of Sorghum Forecasting Models: Optimizing XGBoost Regressors</h3><p>Published at ICECCE 2023 (UAE) · DOI: 10.1109/ICECCE61019.2023.10442132</p></a>
+<a class="card rv" href="project.html?id=06"><b>06</b><small>Data Scientist · UNICEF × World Bank × ERF</small><h3>Evolving Governance Modalities of Service Provision</h3><p>Co-authored comprehensive report for UNICEF and the World Bank</p></a>
+</div>
 </section>
 
-->
-<section class="reports-section" id="research">
-  <div class="wrap">
-    <div class="sec-header">
-      <h2 class="sec-title">Research & Working Reports</h2>
-      <span class="reports-hint">Drag or scroll sideways</span>
-    </div>
-  </div>
+<div class="band" aria-hidden="true"></div>
 
-  <div class="reports-rail" id="reports-rail">
-
-    <a class="report-card magnetic" href="project.html?id=01" data-cursor="OPEN">
-      <div class="report-index">01</div>
-      <div class="report-tag">Lead Researcher · HBs & Build Up</div>
-      <div class="report-title">Online Hate Speech in Sudan: A Systemic Design Analysis</div>
-      <div class="report-desc">Conducted a systemic design study to map the ecosystem of counter-hate speech organizations and stakeholders in Sudan, analyzing coordination barriers and funding volatility.</div>
-      <div class="report-outcome">Diagnostic blueprint with multi-layered stakeholder map</div>
-      <div class="report-open">View project ↗</div>
-    </a>
-
-    <a class="report-card magnetic" href="project.html?id=02" data-cursor="OPEN">
-      <div class="report-index">02</div>
-      <div class="report-tag">Research Assistant · ISTinaD</div>
-      <div class="report-title">Sustainable Financing of Communally Operated Social Service Provision (COSP)</div>
-      <div class="report-desc">Synthesized research on the evolution of mutual aid and political resistance as sustainable alternatives to traditional humanitarian models during state decay.</div>
-      <div class="report-outcome">Presented at DSA 2025 (Bath, UK) · SASE 2025 (Montreal, Canada)</div>
-      <div class="report-open">View project ↗</div>
-    </a>
-
-    <a class="report-card magnetic" href="project.html?id=03" data-cursor="OPEN">
-      <div class="report-index">03</div>
-      <div class="report-tag">Research Assistant · ERF / RAISED Africa</div>
-      <div class="report-title">Renewable Energy Access Impact on Africa's Socio-Economic Development — Sudan Case Study</div>
-      <div class="report-desc">Supporting research on socio-economic impacts of renewable energy adoption in Sudan, examining SMEs/MSMEs, financing mechanisms, and governance frameworks with attention to vulnerable communities.</div>
-      <div class="report-outcome">Co-authoring National Case Study (Expected Jan–Apr 2027) · Regional Policy Forum (2028)</div>
-      <div class="report-open">View project ↗</div>
-    </a>
-
-    <a class="report-card magnetic" href="project.html?id=04" data-cursor="OPEN">
-      <div class="report-index">04</div>
-      <div class="report-tag">Lead Author · ISTinaD Research Centre</div>
-      <div class="report-title">Digital Payment Technology in Sudan — Policy Paper</div>
-      <div class="report-desc">Examined Sudan's FinTech ecosystem through the Digital Public Infrastructure (DPI) framework, analyzing how conflict and the 2024 currency change accelerated FinTech adoption under dual pressure.</div>
-      <div class="report-outcome">Published policy brief · istinad.org/policy-paper-digital-payment-technology-in-sudan</div>
-      <div class="report-open">View project ↗</div>
-    </a>
-
-    <a class="report-card magnetic" href="project.html?id=05" data-cursor="OPEN">
-      <div class="report-index">05</div>
-      <div class="report-tag">Lead Author · University of Khartoum</div>
-      <div class="report-title">Enhancement of Sorghum Forecasting Models: Optimizing XGBoost Regressors</div>
-      <div class="report-desc">Developed and optimized ML models using Python to forecast crop yields in Sudan's rain-fed agricultural sector. Conducted comparative analysis addressing data gaps from environmental variability.</div>
-      <div class="report-outcome">Published at ICECCE 2023 (UAE) · DOI: 10.1109/ICECCE61019.2023.10442132</div>
-      <div class="report-open">View project ↗</div>
-    </a>
-
-    <a class="report-card magnetic" href="project.html?id=06" data-cursor="OPEN">
-      <div class="report-index">06</div>
-      <div class="report-tag">Data Scientist · UNICEF × World Bank × ERF</div>
-      <div class="report-title">Evolving Governance Modalities of Service Provision</div>
-      <div class="report-desc">Analyzed primary and secondary data sources to assess service provision, digital economy, and local governance systems amid the crisis in Sudan.</div>
-      <div class="report-outcome">Co-authored comprehensive report for UNICEF and the World Bank</div>
-      <div class="report-open">View project ↗</div>
-    </a>
-  </div>
-
-  <div class="reports-progress-track">
-    <div class="reports-progress-fill" id="reports-progress-fill"></div>
-  </div>
+<section id="dossier" aria-labelledby="dt">
+<div class="sh"><h2 id="dt">The formal file</h2><span class="hint">the grown-up version of me</span></div>
+<div class="win rv">
+<div class="tb"><i></i><i></i><i></i><span>elaf_formal_bio.txt</span></div>
+<div class="wb">
+<div class="wide"><h3>// bio</h3><p class="formal">Researcher and analyst exploring the power dynamics of the digital economy. Combining rigorous informatics with a focus on how technology and data shape local communities.</p></div>
+<div><h3>// experience</h3><ul class="tl">
+<li><time>Jul 2023 – Oct 2025</time><b>Research Assistant</b>ISTinaD Research Centre · Remote · Part-time
+<li><time>Jan 2024 – Dec 2025</time><b>Open Source Researcher</b>Mnemonic · Remote · Full-time
+<li><time>Oct 2023 – Dec 2023</time><b>Technology Coordinator</b>Alela Technologies Ltd · Juba, South Sudan
+<li><time>UNDP Project</time><b>Research Assistant — Solar Energy Value Chains</b>Solar Energy Value Chains · Sudan
+<li><time>Build Up × IBM</time><b>ML Researcher &amp; Fellow — Peace Classifier</b>Peace Classifier Fellowship · ML / Ethics
+<li><time>UNICEF × World Bank</time><b>Data Scientist — Governance &amp; Service Provision</b>Economic Research Forum (ERF) · Sudan
+<li><time>Dec 2021 – Aug 2022</time><b>Targeting Information Management Intern</b>World Food Programme · Khartoum, Sudan
+</ul></div>
+<div><h3>// education</h3><ul class="tl">
+<li><time>2026 – Present</time><b>MITx MicroMasters® — Data, Economics, and Development Policy (DEDP)</b>Massachusetts Institute of Technology · In Progress
+<li><time>2015 – 2023</time><b>BSc (Honors) in Information Technology</b>University of Khartoum, Sudan · Dissertation: Enhancement of Sorghum Forecasting Models — Optimizing XGBoost Regressors
+</ul>
+<h3 style="margin-top:28px">// leadership</h3><ul class="tl">
+<li><time>Nov 2020 – Aug 2021</time><b>Technical Communicator</b>SIHA Sudan — facilitated digital literacy for 100+ women
+<li><time>May 2022 – Dec 2022</time><b>Community Engagement Officer</b>CivilScope Organization · BlueNile, Sudan
+<li><time>Aug 2021 – Aug 2022</time><b>Founder — School Feminists Society (SFS)</b>Head of Research and Technology Office, University of Khartoum
+<li><time>Jan 2021 – Aug 2021</time><b>President, FMS Student Association</b>Faculty of Mathematical Sciences and Informatics, University of Khartoum
+<li><time>Jan 2020 – Jan 2021</time><b>Member, FMS Student Association</b>Faculty of Mathematical Sciences and Informatics, University of Khartoum
+</ul></div>
+<div class="wide"><h3>// skills</h3><ul class="pills">
+<li>RStudio<li>Tableau<li>ArcGIS<li>Google Earth Engine<li>Kobo Toolbox<li>Moodlebox<li>Google Earth Pro<li>DB Administration<li>Python<li>R<li>JavaScript<li>HTML / CSS<li>C++<li>Java<li>XGBoost<li>ML Pipelines<li>Qualitative Research<li>Quantitative Analysis<li>Spatial Analysis<li>Policy Writing<li>Data Visualization<li>Open Source OSINT<li>Systemic Design<li>Project Management
+</ul></div>
+</div>
+</div>
 </section>
 
-->
-<section class="skills-section" id="skills">
-  <div class="wrap">
-    <div class="sec-header">
-      <h2 class="sec-title">Skills & Tools</h2>
-    </div>
-    <div class="skills-grid">
-      <div class="skill-cell">
-        <div class="skill-cat">Technical Tools</div>
-        <div class="skill-list">
-          <span class="skill-pill">RStudio</span>
-          <span class="skill-pill">Tableau</span>
-          <span class="skill-pill">ArcGIS</span>
-          <span class="skill-pill">Google Earth Engine</span>
-          <span class="skill-pill">Kobo Toolbox</span>
-          <span class="skill-pill">Moodlebox</span>
-          <span class="skill-pill">Google Earth Pro</span>
-          <span class="skill-pill">DB Administration</span>
-        </div>
-      </div>
-      <div class="skill-cell">
-        <div class="skill-cat">Programming</div>
-        <div class="skill-list">
-          <span class="skill-pill">Python</span>
-          <span class="skill-pill">R</span>
-          <span class="skill-pill">JavaScript</span>
-          <span class="skill-pill">HTML / CSS</span>
-          <span class="skill-pill">C++</span>
-          <span class="skill-pill">Java</span>
-          <span class="skill-pill">XGBoost</span>
-          <span class="skill-pill">ML Pipelines</span>
-        </div>
-      </div>
-      <div class="skill-cell">
-        <div class="skill-cat">Research Methods</div>
-        <div class="skill-list">
-          <span class="skill-pill">Qualitative Research</span>
-          <span class="skill-pill">Quantitative Analysis</span>
-          <span class="skill-pill">Spatial Analysis</span>
-          <span class="skill-pill">Policy Writing</span>
-          <span class="skill-pill">Data Visualization</span>
-          <span class="skill-pill">Open Source OSINT</span>
-          <span class="skill-pill">Systemic Design</span>
-          <span class="skill-pill">Project Management</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+<div class="band" aria-hidden="true"></div>
 
-->
-<section class="edu-section" id="education">
-  <div class="wrap">
-    <div class="sec-header">
-      <h2 class="sec-title">Education</h2>
-    </div>
-    <div class="edu-grid">
-      <div class="edu-card featured">
-        <div class="edu-year">2026 – Present</div>
-        <div class="edu-inst">Massachusetts Institute of Technology</div>
-        <div class="edu-degree">MITx MicroMasters® Program<br/>Data, Economics, and Development Policy (DEDP)</div>
-        <div><span class="edu-badge amber">● In Progress</span></div>
-      </div>
-      <div class="edu-card">
-        <div class="edu-year">2015 – 2023</div>
-        <div class="edu-inst">University of Khartoum</div>
-        <div class="edu-degree">BSc (Honors) in Information Technology<br/>Khartoum, Sudan</div>
-        <div class="edu-degree" style="margin-top:10px;font-style:italic">Dissertation: Enhancement of Sorghum Forecasting Models — Optimizing XGBoost Regressors</div>
-        <div><span class="edu-badge">✓ Graduated</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-->
-<section class="lead-section" id="leadership">
-  <div class="wrap">
-    <div class="sec-header">
-      <h2 class="sec-title">Leadership & Activities</h2>
-    </div>
-    <div class="lead-list">
-
-      <div class="lead-item">
-        <div class="lead-period">Nov 2020 – Aug 2021<br/>Khartoum, Sudan</div>
-        <div class="lead-dot"></div>
-        <div>
-          <div class="lead-role">Technical Communicator</div>
-          <div class="lead-org">Strategic Initiative for Women in the Horn of Africa (SIHA Sudan) — facilitated digital literacy for 100+ women</div>
-        </div>
-      </div>
-
-      <div class="lead-item">
-        <div class="lead-period">May 2022 – Dec 2022<br/>BlueNile, Sudan</div>
-        <div class="lead-dot"></div>
-        <div>
-          <div class="lead-role">Community Engagement Officer</div>
-          <div class="lead-org">CivilScope Organization — community strategy, risk management, event planning, and the CivilEd project</div>
-        </div>
-      </div>
-
-      <div class="lead-item">
-        <div class="lead-period">Aug 2021 – Aug 2022<br/>Khartoum, Sudan</div>
-        <div class="lead-dot"></div>
-        <div>
-          <div class="lead-role">Founder — School Feminists Society (SFS)</div>
-          <div class="lead-org">Head of Research and Technology Office, University of Khartoum</div>
-        </div>
-      </div>
-
-      <div class="lead-item">
-        <div class="lead-period">Jan 2021 – Aug 2021<br/>Khartoum, Sudan</div>
-        <div class="lead-dot"></div>
-        <div>
-          <div class="lead-role">President, FMS Student Association</div>
-          <div class="lead-org">Faculty of Mathematical Sciences and Informatics, University of Khartoum</div>
-        </div>
-      </div>
-
-      <div class="lead-item">
-        <div class="lead-period">Jan 2020 – Jan 2021<br/>Khartoum, Sudan</div>
-        <div class="lead-dot"></div>
-        <div>
-          <div class="lead-role">Member, FMS Student Association</div>
-          <div class="lead-org">Faculty of Mathematical Sciences and Informatics, University of Khartoum</div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-->
-<section class="contact-section" id="contact">
-  <div class="wrap">
-    <div class="contact-inner">
-      <div>
-        <span class="tag">Get in Touch</span>
-        <h2 class="contact-title">Let's work<br/><em>together.</em></h2>
-        <p class="contact-sub">Available for research collaborations, data analysis projects, policy consulting, and speaking engagements. Based in UAE, working globally.</p>
-        <div class="contact-items">
-          <div class="contact-item">
-            <div class="c-label">Email</div>
-            <a href="mailto:alnayer.eee@gmail.com">alnayer.eee@gmail.com</a>
-          </div>
-          <div class="contact-item">
-            <div class="c-label">WhatsApp</div>
-            <a href="tel:+971522446129">+971 522 446 129</a>
-          </div>
-          <div class="contact-item">
-            <div class="c-label">LinkedIn</div>
-            <a href="https://www.linkedin.com/in/elaf-alnayer-7a1613127" target="_blank">linkedin.com/in/elaf-alnayer</a>
-          </div>
-          <div class="contact-item">
-            <div class="c-label">Location</div>
-            <span>United Arab Emirates</span>
-          </div>
-        </div>
-      </div>
-<form class="contact-form" onsubmit="handleSubmit(event)">
-  <input type="hidden" name="access_key" value="742b901b-7a80-43da-9950-5e7f28d0601f" />
-
-  <div class="f-row">
-    <div class="f-group">
-      <label for="name">Name</label>
-      <input type="text" id="name" name="name" placeholder="Your name" required />
-    </div>
-    <div class="f-group">
-      <label for="email">Email</label>
-      <input type="email" id="email" name="email" placeholder="your@email.com" required />
-    </div>
-  </div>
-
-  <div class="f-group">
-    <label for="subject">Subject</label>
-    <select id="subject" name="subject" required>
-      <option value="">Select a topic…</option>
-      <option value="Research Collaboration">Research Collaboration</option>
-      <option value="Data Analysis Project">Data Analysis Project</option>
-      <option value="Policy Consulting">Policy Consulting</option>
-      <option value="Speaking Engagement">Speaking Engagement</option>
-      <option value="Other">Other</option>
-    </select>
-  </div>
-
-  <div class="f-group">
-    <label for="message">Message</label>
-    <textarea id="message" name="message" placeholder="Describe your project or inquiry…" required></textarea>
-  </div>
-  <div id="result" style="margin-top: 10px; font-weight: 500;"></div>
-
-  <button type="submit" class="btn-send magnetic" data-cursor="SEND">Send Message</button>
+<section id="contact" aria-labelledby="ct">
+<div class="ct">
+<div>
+<span class="tag">// get in touch</span>
+<h2 id="ct">Let's work together.</h2>
+<p class="sub">Available for research collaborations, data analysis projects, policy consulting, and speaking engagements. Based in UAE, working globally.</p>
+<dl>
+<div><dt>Email</dt><dd><a href="mailto:alnayer.eee@gmail.com">alnayer.eee@gmail.com</a></dd></div>
+<div><dt>WhatsApp</dt><dd><a href="tel:+971522446129">+971 522 446 129</a></dd></div>
+<div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/elaf-alnayer-7a1613127" target="_blank" rel="noopener">linkedin.com/in/elaf-alnayer</a></dd></div>
+<div><dt>Location</dt><dd>United Arab Emirates</dd></div>
+</dl>
+</div>
+<form id="cf">
+<input type="hidden" name="access_key" value="742b901b-7a80-43da-9950-5e7f28d0601f">
+<label>Name<input name="name" placeholder="Your name" required></label>
+<label>Email<input type="email" name="email" placeholder="your@email.com" required></label>
+<label>Subject<select name="subject" required><option value="">Select a topic…<option>Research Collaboration<option>Data Analysis Project<option>Policy Consulting<option>Speaking Engagement<option>Other</select></label>
+<label>Message<textarea name="message" rows="5" placeholder="Describe your project or inquiry…" required></textarea></label>
+<p id="res" role="status"></p>
+<button class="btn" type="submit">Send message</button>
 </form>
-
-    </div>
-  </div>
+</div>
 </section>
 </main>
 
-<footer>
+<footer><span class="brand"><i></i>Elaf Alnayer</span><small>✦ best viewed with imagination ✦</small><small>© 2026 Elaf Alnayer · Data Analyst &amp; Researcher</small></footer>
 
-  <a href="#home" class="brand"><span class="brand-glyph"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="brand-word">Elaf Alnayer<span class="curs"></span></span></a>
+<script>
+/* NAME SPLIT */
+(()=>{const f=document.getElementById('fn'),t=f.textContent;f.textContent='';[...t].forEach((c,i)=>{const s=document.createElement('span');s.textContent=c;s.style.animationDelay=(.15+i*.09)+'s';f.append(s)})})();
 
-  <ul class="footer-links">
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#research">Research</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <div class="footer-copy">© 2025 Elaf Alnayer · Data Analyst & Researcher</div>
-</footer>
+/* TYPEWRITER + ROBOT POSES */
+(()=>{const R=[['Data Analyst & Researcher','walk','📊'],['ML Researcher · Peace Classifier Fellow','think','🧠'],['Open Source Investigator','type','🔎'],['Policy & Governance Analyst','point','📌'],['FinTech & Digital Economy Researcher','dance','💸']],
+t=document.getElementById('typed'),s=document.getElementById('bot'),h=document.getElementById('th');let r=0,c=0,d=0;
+const pose=i=>{s.className='sidekick pose-'+R[i][1];h.textContent=R[i][2];s.style.transform='scale(1.15)';setTimeout(()=>s.style.transform='',180)};
+pose(0);
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){t.textContent=R[0][0];return}
+const tick=()=>{const w=R[r][0];
+if(!d){t.textContent=w.slice(0,++c);if(c==1)pose(r);if(c==w.length){d=1;return setTimeout(tick,2200)}setTimeout(tick,48)}
+else{t.textContent=w.slice(0,--c);if(!c){d=0;r=(r+1)%R.length;return setTimeout(tick,300)}setTimeout(tick,22)}};
+tick()})();
+
+/* TICKER */
+(()=>{const m=document.getElementById('mq');m.innerHTML+=m.innerHTML;m.innerHTML+=m.innerHTML})();
+
+/* RESEARCH RAIL: drag to scroll */
+(()=>{const r=document.getElementById('rail');let d=0,x=0,s=0,m=0;
+r.addEventListener('dragstart',e=>e.preventDefault());
+r.addEventListener('mousedown',e=>{d=1;m=0;x=e.pageX;s=r.scrollLeft;r.style.scrollSnapType='none'});
+addEventListener('mouseup',()=>{d=0;r.style.scrollSnapType=''});
+addEventListener('mousemove',e=>{if(!d)return;const dx=e.pageX-x;if(Math.abs(dx)>4)m=1;r.scrollLeft=s-dx});
+r.addEventListener('click',e=>{if(m){e.preventDefault();m=0}},true)})();
+
+/* SCROLL REVEAL */
+(()=>{const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll('.rv').forEach(el=>o.observe(el))})();
+
+/* CONTACT FORM (Web3Forms) */
+(()=>{const f=document.getElementById('cf'),r=document.getElementById('res'),b=f.querySelector('button');
+f.addEventListener('submit',async e=>{e.preventDefault();r.style.color='#a79bbd';r.textContent='Sending…';b.disabled=true;
+try{const j=await(await fetch('https://api.web3forms.com/submit',{method:'POST',body:new FormData(f)})).json();
+r.style.color=j.success?'#9bff9b':'#ff7a7a';r.textContent=j.success?'Message sent successfully!':(j.message||'Something went wrong. Please try again.');if(j.success)f.reset()}
+catch{r.style.color='#ff7a7a';r.textContent='Network error. Please try again later.'}
+b.disabled=false})})();
+</script>
+</body>
+</html>
