@@ -30,6 +30,11 @@
   var home = document.getElementById("home");
   var sheet = document.getElementById("sheet");
   if (!home) return;
+  (function heal() {   // if a missing </div> trapped the sheet inside the 100vh hero, move it back out
+    var parent = home.parentNode, sp = document.querySelector(".scrollspace");
+    if (sp && home.contains(sp)) parent.insertBefore(sp, home.nextSibling);
+    if (sheet && home.contains(sheet)) parent.insertBefore(sheet, sp && sp.parentNode === parent ? sp.nextSibling : home.nextSibling);
+  })();
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- CSS (injected, all scoped to #hg / #home) ---------- */
@@ -95,6 +100,11 @@
     ".hg-skip{position:absolute;right:var(--gap,20px);bottom:calc(9vh + 14px);z-index:5;padding:8px 10px;border:2px solid #fff!important;font-size:8px;color:#fff}",
     ".hg-skip:hover{background:#fff!important;color:#000}",
     "#hg.ready .hg-skip{display:none}",
+    "html.hg-view #home,html.hg-view .scrollspace{display:none}",
+    "html.hg-view .sheet{width:100%!important;margin:0;border-radius:0!important;min-height:100vh}",
+    "html.hg-view .sheet>section:not(.hg-on),html.hg-view .sheet>.band{display:none}",
+    "html.hg-view .sheet>section.hg-on{padding-top:150px;animation:hg-in .35s}",
+    "@keyframes hg-in{from{opacity:0;transform:translateY(10px)}}",
     ".hg-home{position:fixed;left:var(--gap,20px);bottom:20px;z-index:70;padding:10px 12px;border:2px solid #fff;background:#000;color:#fff;font:400 9px/1.4 'Press Start 2P',monospace;cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s}",
     ".hg-home.show{opacity:1;transform:none;pointer-events:auto}",
     ".hg-home:hover{background:#fff;color:#000}.hg-home:focus-visible{outline:3px solid #fff;outline-offset:4px}",
@@ -235,7 +245,7 @@
       var c = f.cfg;
       if (c.type === "link") { window.location.href = c.href; return; }
       if (c.type === "event") document.dispatchEvent(new CustomEvent("hg:open", { detail: { id: c.id } }));
-      else { var el = document.querySelector(c.href); if (el) el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }
+      else showSection(c.href.replace("#", ""), true);
       f.bar.style.width = "0"; dwellF = null; dwellT = 0;
       setTimeout(function () { opening = false; pose(false, false); }, 500);
     }, reduce ? 0 : 250);
@@ -280,30 +290,52 @@
 
   /* nav "~/play" replays the intro */
   var play = document.querySelector("[data-play]");
-  function jumpTop() { var h = document.documentElement; h.style.scrollBehavior = "auto"; window.scrollTo(0, 0); h.style.scrollBehavior = ""; }
-  function replay() { jumpTop(); if (location.hash) history.replaceState(null, "", location.pathname + location.search); begin(false); }
+  function replay() { setView(null); if (location.hash) history.replaceState(null, "", location.pathname + location.search); begin(false); }
   if (play) play.addEventListener("click", function (e) { e.preventDefault(); replay(); });
   window.HeroGame = { replay: replay };
 
-  /* ---------- back to the main page, from anywhere ---------- */
-  function goHome(e) {
-    if (e) e.preventDefault();
-    keys.l = keys.r = false;
-    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
-    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  /* ---------- sections open as their own page; MAIN goes back ---------- */
+  var rootEl = document.documentElement;
+  function jumpTop() { var h = rootEl; h.style.scrollBehavior = "auto"; window.scrollTo(0, 0); h.style.scrollBehavior = ""; }
+  function sectionFor(id) { var el = id && document.getElementById(id); return el && el.tagName === "SECTION" && sheet && sheet.contains(el) ? el : null; }
+  function setView(el) {
+    if (sheet) [].forEach.call(sheet.querySelectorAll("section"), function (n) { n.classList.toggle("hg-on", n === el); });
+    rootEl.classList.toggle("hg-view", !!el);
+    if (el) [].forEach.call(el.querySelectorAll(".rv"), function (n) { n.classList.add("in"); });
+    keys.l = keys.r = false; jumpTop(); toggleHome();
   }
+  function showSection(id, push) {
+    var el = sectionFor(id); if (!el) return false;
+    if (push && location.hash !== "#" + id) history.pushState(null, "", "#" + id);
+    setView(el); return true;
+  }
+  function showMain(push) {
+    if (push && location.hash) history.pushState(null, "", location.pathname + location.search);
+    setView(null);
+  }
+  function route() { var el = sectionFor(location.hash.slice(1)); setView(el); }
+  addEventListener("popstate", route); addEventListener("hashchange", route);
+
   var homeBtn = document.createElement("button");
-  homeBtn.type = "button"; homeBtn.className = "hg-home"; homeBtn.textContent = "\u2191 MAIN";
+  homeBtn.type = "button"; homeBtn.className = "hg-home"; homeBtn.textContent = "\u2190 MAIN";
   homeBtn.setAttribute("aria-label", "Back to the main page");
-  homeBtn.addEventListener("click", goHome);
+  homeBtn.addEventListener("click", function () { showMain(true); });
   document.body.appendChild(homeBtn);
-  function toggleHome() { homeBtn.classList.toggle("show", !!sheet && sheet.getBoundingClientRect().top < innerHeight * 0.5); }
-  addEventListener("scroll", toggleHome, { passive: true }); addEventListener("resize", toggleHome); toggleHome();
+  function toggleHome() { homeBtn.classList.toggle("show", rootEl.classList.contains("hg-view")); }
+
+  function wire(a) {                                            // any in-page link: section -> own page, #home -> main
+    a.addEventListener("click", function (e) {
+      var id = (a.getAttribute("href") || "").slice(1);
+      if (id === "home") { e.preventDefault(); showMain(true); }
+      else if (sectionFor(id)) { e.preventDefault(); showSection(id, true); }
+    });
+  }
   var navList = document.querySelector("nav ul");               // add ~/main to the top nav
-  if (navList) { var li = document.createElement("li"); li.innerHTML = '<a href="#home">~/main</a>'; li.firstChild.addEventListener("click", goHome); navList.insertBefore(li, navList.firstChild); }
-  var brand = document.querySelector(".brand[href='#home']"); if (brand) brand.addEventListener("click", goHome);
+  if (navList) { var li = document.createElement("li"); li.innerHTML = '<a href="#home">~/main</a>'; navList.insertBefore(li, navList.firstChild); }
+  [].forEach.call(document.querySelectorAll("nav a[href^='#']:not([data-play]), .peek"), wire);
   addEventListener("keydown", function (e) {                    // Esc / Home key = back to main
-    if ((e.key === "Escape" || e.key === "Home") && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || "") && !heroVisible()) goHome(e);
+    if ((e.key === "Escape" || e.key === "Home") && rootEl.classList.contains("hg-view") &&
+        !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || "")) { e.preventDefault(); showMain(true); }
   });
 
   /* ---------- safety net: keeps the page usable even if the inline script in index.html errors ---------- */
@@ -318,7 +350,8 @@
   } else rvEls.forEach(function (el) { el.classList.add("in"); });
 
   /* ---------- go ---------- */
-  var deepLinked = !!location.hash && location.hash !== "#home" && location.hash !== "#play";
-  begin(deepLinked || reduce);          // deep link -> skip intro so the browser lands on the section
+  var deepLinked = !!sectionFor(location.hash.slice(1));
+  begin(deepLinked || reduce);          // deep link -> skip the intro
   requestAnimationFrame(loop);
+  route();                              // open #research / #dossier / #contact straight away
 })();
