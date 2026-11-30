@@ -16,7 +16,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=Press+Start+2P&display=swap" rel="stylesheet">
 <script>document.documentElement.className='js'</script>
-<link rel="stylesheet" href="nav-game.css">
 <style>
 /* TOKENS */
 :root{--ink:#0c0615;--plum:#1a0b2e;--card:#241238;--mag:#ff3df2;--cy:#38f3ff;--lime:#d4ff3a;--terra:#e2725b;--must:#f2b84b;--sage:#9db88a;--cream:#f6ecd9;--mut:#a79bbd;--disp:'Instrument Serif',serif;--mono:'DM Mono',monospace;--serif:'Instrument Serif',serif;--gap:clamp(20px,5vw,72px)}
@@ -263,30 +262,7 @@ footer small{color:#888}
 
 <div class="hero-stick" id="home">
   <h1 class="sr">Elaf Alnayer</h1>
-  <div class="name" id="nm" aria-hidden="true">Elaf Alnayer</div>
   <div class="ground" id="ground"></div>
-
-  <svg id="char" viewBox="0 0 240 340" aria-hidden="true">
-    <g id="fig" fill="#000" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-      <g id="legL"><path d="M104 214V300h-20"/></g>
-      <g id="legR"><path d="M136 214V300h20"/></g>
-      <g id="armL"><path d="M88 134L70 212"/></g>
-      <g id="armR"><path d="M152 134L170 212"/></g>
-      <rect x="84" y="122" width="72" height="102" rx="30"/>
-      <g id="head">
-        <circle cx="120" cy="76" r="40"/>
-        <path d="M80 72C80 28 160 28 160 72C150 52 90 52 80 72Z" fill="#fff"/>
-        <circle cx="105" cy="84" r="4" fill="#fff" stroke="none"/>
-        <circle cx="135" cy="84" r="4" fill="#fff" stroke="none"/>
-        <path d="M110 99q10 8 20 0" fill="none"/>
-        <circle cx="154" cy="42" r="5" fill="#fff" stroke="none"/>
-      </g>
-    </g>
-  </svg>
-
-  <div class="cue" id="cue">SCROLL ↓</div>
-  <a class="peek" href="#research"><span>01 — RESEARCH</span><span>↓</span></a>
-</div>
 
 <div class="scrollspace"></div>
 
@@ -372,57 +348,9 @@ footer small{color:#888}
 <footer><span class="brand">E</span><small>✦ best viewed with imagination ✦</small><small>© 2026 Elaf Alnayer · Data Analyst &amp; Researcher</small></footer>
 
 <script>
-/* SCROLL-SCRUBBED CHARACTER */
-(()=>{
-const $=id=>document.getElementById(id),
- fig=$('fig'),lL=$('legL'),lR=$('legR'),aL=$('armL'),aR=$('armR'),hd=$('head'),
- nm=$('nm'),gr=$('ground'),cue=$('cue'),sheet=$('sheet');
-const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),
- sm=x=>x*x*(3-2*x),
- mix=(a,b,t)=>a+(b-a)*t,
- zone=(p,a,b)=>sm(cl((p-a)/.04))*sm(cl((b-p)/.04));
-const DANCE=[[.26,.44],[.56,.72],[.84,1.2]];
-const rot=(el,a,x,y)=>el.setAttribute('transform','rotate('+a+' '+x+' '+y+')');
-function frame(){
-  const vh=innerHeight,
-        end=sheet.getBoundingClientRect().top+scrollY-vh*.91,
-        p=cl(scrollY/end);
-  const ph=p*70,
-        s=Math.sin(ph), d=Math.sin(ph*1.6),
-        w=Math.max(...DANCE.map(z=>zone(p,z[0],z[1])));
-  rot(lL,mix(s*26,d*22,w),104,214);
-  rot(lR,mix(-s*26,-d*22,w),136,214);
-  rot(aL,mix(-s*30,120+d*40,w),88,134);
-  rot(aR,mix(s*30,-120+d*40,w),152,134);
-  rot(hd,w*d*10,120,110);
-  const y=-Math.abs(Math.sin(ph*2))*(5+w*14);
-  fig.setAttribute('transform','translate(0 '+y+') rotate('+(w*d*5)+' 120 300)');
-  nm.style.opacity=w; nm.style.transform='scale('+(.92+.08*w)+')';
-  gr.style.backgroundPositionX=(-p*5000)+'px';
-  cue.style.opacity=1-cl(p*10);
-  sheet.classList.toggle('full',sheet.getBoundingClientRect().top<=vh*.5);
-}
-addEventListener('scroll',frame,{passive:true});addEventListener('resize',frame);frame();
-})();
-
-/* RESEARCH RAIL: drag to scroll */
-(()=>{const r=document.getElementById('rail');let d=0,x=0,s=0,m=0;
-r.addEventListener('dragstart',e=>e.preventDefault());
-r.addEventListener('mousedown',e=>{d=1;m=0;x=e.pageX;s=r.scrollLeft;r.style.scrollSnapType='none'});
-addEventListener('mouseup',()=>{d=0;r.style.scrollSnapType=''});
-addEventListener('mousemove',e=>{if(!d)return;const dx=e.pageX-x;if(Math.abs(dx)>4)m=1;r.scrollLeft=s-dx});
-r.addEventListener('click',e=>{if(m){e.preventDefault();m=0}},true)})();
-
-/* SCROLL REVEAL */
-(()=>{const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll('.rv').forEach(el=>o.observe(el))})();
-
-/* CONTACT FORM (Web3Forms) */
-(()=>{const f=document.getElementById('cf'),r=document.getElementById('res'),b=f.querySelector('button');
-f.addEventListener('submit',async e=>{e.preventDefault();r.style.color='#a79bbd';r.textContent='Sending…';b.disabled=true;
-try{const j=await(await fetch('https://api.web3forms.com/submit',{method:'POST',body:new FormData(f)})).json();
-r.style.color=j.success?'#9bff9b':'#ff7a7a';r.textContent=j.success?'Message sent successfully!':(j.message||'Something went wrong. Please try again.');if(j.success)f.reset()}
-catch{r.style.color='#ff7a7a';r.textContent='Network error. Please try again later.'}
-b.disabled=false})})();
+(()=>{const s=document.getElementById('sheet');
+const f=()=>s.classList.toggle('full',s.getBoundingClientRect().top<=innerHeight*.5);
+addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})();
 </script>
 <script src="nav-game.js" defer></script>
 </body>
