@@ -169,52 +169,34 @@ footer small{font:400 11px var(--mono);color:var(--mut)}
 /* RESPONSIVE */
 @media(max-width:860px){.hero,.ct,.wb{grid-template-columns:1fr}.hero{min-height:auto}.portrait{order:-1;width:min(76%,300px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
-  /* ===== B&W + SCROLL-HERO OVERRIDE ===== */
+/* ===== B&W + SCROLL-HERO OVERRIDE ===== */
 :root{--ink:#000;--plum:#0a0a0a;--card:#111;--mag:#fff;--cy:#fff;--lime:#fff;--terra:#888;--must:#bbb;--sage:#777;--cream:#fff;--mut:#8f8f8f}
 body{background:#000}
 body::after{display:none}
 h2{text-shadow:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-
-/* nav + "E" signature */
 nav{position:fixed;left:0;right:0;top:0;background:none;backdrop-filter:none;border:0;mix-blend-mode:difference;color:#fff}
 .brand{font:italic 500 40px/1 var(--serif);letter-spacing:0}
 footer{background:#000;border-top:1px solid #fff}
-
-/* HERO (sticky, 100vh) */
 .stage{position:relative}
 .hero-stick{position:sticky;top:0;height:100vh;overflow:hidden;background:#000;z-index:1}
 .scrollspace{height:300vh}
 #char{position:absolute;left:50%;bottom:6.7vh;height:62vh;aspect-ratio:240/340;transform:translateX(-50%);overflow:visible;z-index:2}
-.name{position:absolute;inset:0 0 14vh;z-index:1;display:grid;place-items:center;white-space:nowrap;text-align:center;
-  font:800 clamp(40px,11vw,170px)/.9 var(--disp);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px #fff;opacity:0;pointer-events:none}
-.ground{position:absolute;left:0;right:0;bottom:14vh;height:3vh;z-index:1;border-top:2px solid #fff;
-  background:linear-gradient(90deg,#fff 2px,transparent 2px) 0 0/70px 60% repeat-x}
+.name{position:absolute;inset:0 0 14vh;z-index:1;display:grid;place-items:center;white-space:nowrap;text-align:center;font:800 clamp(40px,11vw,170px)/.9 var(--disp);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px #fff;opacity:0;pointer-events:none}
+.ground{position:absolute;left:0;right:0;bottom:14vh;height:3vh;z-index:1;border-top:2px solid #fff;background:linear-gradient(90deg,#fff 2px,transparent 2px) 0 0/70px 60% repeat-x}
 .cue{position:absolute;left:var(--gap);bottom:calc(9vh + 20px);z-index:3;font:400 12px var(--mono);color:#8f8f8f;letter-spacing:2px}
-.peek{position:absolute;left:6%;right:6%;bottom:0;height:9vh;z-index:3;display:flex;align-items:flex-start;justify-content:space-between;
-  padding:20px 32px;background:#fff;color:#000;border-radius:28px 28px 0 0;font:700 12px var(--mono);letter-spacing:2px}
-
-/* SECTION 2+ : white sheet that slides over the hero, goes full width at screen middle */
-.sheet{position:relative;z-index:5;width:88%;margin:0 auto;background:#fff;color:#000;border-radius:28px 28px 0 0;
-  transition:width .7s cubic-bezier(.16,1,.3,1),border-radius .7s;
-  --ink:#fff;--plum:#f4f4f4;--card:#fff;--mag:#000;--cy:#000;--lime:#000;--terra:#444;--must:#222;--sage:#777;--cream:#000;--mut:#555}
+.peek{position:absolute;left:6%;right:6%;bottom:0;height:9vh;z-index:3;display:flex;align-items:flex-start;justify-content:space-between;padding:20px 32px;background:#fff;color:#000;border-radius:28px 28px 0 0;font:700 12px var(--mono);letter-spacing:2px}
+.sheet{position:relative;z-index:5;width:88%;margin:0 auto;background:#fff;color:#000;border-radius:28px 28px 0 0;transition:width .7s cubic-bezier(.16,1,.3,1),border-radius .7s;--ink:#fff;--plum:#f4f4f4;--card:#fff;--mag:#000;--cy:#000;--lime:#000;--terra:#444;--must:#222;--sage:#777;--cream:#000;--mut:#555}
 .sheet.full{width:100%;border-radius:0}
 .sheet .band{height:10px;background:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 10px)}
 .sheet input,.sheet select,.sheet textarea{border-color:#000}
-
-/* research boxes "sitting" in a recessed tray */
-.sheet .rail{margin:0;padding:36px 28px 40px;border-radius:18px;background:#e9e9e9;
-  box-shadow:inset 0 8px 16px -6px rgba(0,0,0,.3),inset 0 -2px 0 #fff}
-.sheet .card{border:1px solid #000;border-radius:14px;
-  box-shadow:inset 0 1px 0 #fff,0 16px 22px -12px rgba(0,0,0,.5),0 3px 6px rgba(0,0,0,.2)}
+.sheet .rail{margin:0;padding:36px 28px 40px;border-radius:18px;background:#e9e9e9;box-shadow:inset 0 8px 16px -6px rgba(0,0,0,.3),inset 0 -2px 0 #fff}
+.sheet .card{border:1px solid #000;border-radius:14px;box-shadow:inset 0 1px 0 #fff,0 16px 22px -12px rgba(0,0,0,.5),0 3px 6px rgba(0,0,0,.2)}
 .sheet .card.rv{transition:opacity .8s,transform .8s,translate .25s,box-shadow .25s}
 .sheet .card:hover{translate:0 -6px;box-shadow:inset 0 1px 0 #fff,0 26px 30px -14px rgba(0,0,0,.55),0 4px 8px rgba(0,0,0,.2)}
 .sheet .win{box-shadow:0 18px 30px -14px rgba(0,0,0,.45),0 2px 4px rgba(0,0,0,.2)}
-
-/* contact flips back to black */
 .sheet #contact{background:#000;color:#fff;--ink:#000;--card:#111;--mag:#fff;--cy:#fff;--lime:#fff;--cream:#fff;--mut:#999}
 #contact input,#contact select,#contact textarea{border-color:#444}
-  
 </style>
 </head>
 <body>
@@ -222,35 +204,40 @@ footer{background:#000;border-top:1px solid #fff}
 <nav aria-label="Main">
 <a class="brand" href="#home" aria-label="Elaf Alnayer">E</a>
 <ul><li><a href="#research">~/research</a><li><a href="#dossier">~/dossier</a><li><a href="cv.html">~/cv</a><li><a href="projects.html">~/casework</a><li><a href="#contact">~/contact</a></ul>
-
 </nav>
 <main id="main">
+<div class="stage">
 
-<section class="hero" id="home" aria-labelledby="t">
-<div>
-<span class="tag">✦ signal found. hello, human. ✦</span>
-<h1 id="t" aria-label="Elaf Alnayer"><span class="f" id="fn" aria-hidden="true">Elaf</span><span class="l" aria-hidden="true">Alnayer</span></h1>
-<div class="term">
-<span class="tt"><span id="typed"></span><i class="cur"></i></span>
-<div class="sidekick pose-walk" id="bot" aria-hidden="true">
-<i class="sk-th" id="th">?</i><i class="sk-hair"></i><i class="sk-pin"></i>
-<div class="sk-head"><i class="sk-e l"></i><i class="sk-e r"></i><i class="sk-er l"></i><i class="sk-er r"></i><i class="sk-m"></i></div>
-<i class="sk-arm l"></i><i class="sk-arm r"></i><i class="sk-nk"></i><i class="sk-body"></i><i class="sk-leg l"></i><i class="sk-leg r"></i><i class="sk-sh"></i>
-</div>
-</div>
-<p class="bio">Hi, I'm Elaf. I follow <em>money, data and rumours</em> through places where institutions have stopped working, mostly Sudan. I verify what happens online, help teach machines to recognise the language of violence, and turn messy realities into models, maps and policy briefs. I believe technology should be shaped by the <em>communities it touches</em>.</p>
-<div class="acts"><a class="btn" href="#research">Explore my research</a><a class="btn g" href="#contact">Say hi</a></div>
-</div>
-<figure class="portrait">
-<div class="mandala" aria-hidden="true"></div>
-<div class="arch"><span class="ph">your photo here<br>elaf.jpg</span><img src="elaf.jpg" alt="Portrait of Elaf Alnayer" onerror="this.remove()"></div>
-<i class="eye" aria-hidden="true"></i><i class="moon" aria-hidden="true"></i>
-<span class="sp" style="top:6%;left:-4%" aria-hidden="true">✦</span><span class="sp" style="bottom:22%;right:-7%;animation-delay:-1s" aria-hidden="true">✦</span>
-<figcaption>✦ transmitting from the UAE ✦</figcaption>
-</figure>
-</section>
+<div class="hero-stick" id="home">
+  <h1 class="sr">Elaf Alnayer</h1>
+  <div class="name" id="nm" aria-hidden="true">Elaf Alnayer</div>
+  <div class="ground" id="ground"></div>
 
-<div class="mq" aria-hidden="true"><div id="mq">data ✦ governance ✦ fintech ✦ open source investigation ✦ peace tech ✦ spatial analysis ✦ policy writing ✦ systemic design ✦ </div></div>
+  <svg id="char" viewBox="0 0 240 340" aria-hidden="true">
+    <g id="fig" fill="#000" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <g id="legL"><path d="M104 214V300h-20"/></g>
+      <g id="legR"><path d="M136 214V300h20"/></g>
+      <g id="armL"><path d="M88 134L70 212"/></g>
+      <g id="armR"><path d="M152 134L170 212"/></g>
+      <rect x="84" y="122" width="72" height="102" rx="30"/>
+      <g id="head">
+        <circle cx="120" cy="76" r="40"/>
+        <path d="M80 72C80 28 160 28 160 72C150 52 90 52 80 72Z" fill="#fff"/>
+        <circle cx="105" cy="84" r="4" fill="#fff" stroke="none"/>
+        <circle cx="135" cy="84" r="4" fill="#fff" stroke="none"/>
+        <path d="M110 99q10 8 20 0" fill="none"/>
+        <circle cx="154" cy="42" r="5" fill="#fff" stroke="none"/>
+      </g>
+    </g>
+  </svg>
+
+  <div class="cue" id="cue">SCROLL ↓</div>
+  <a class="peek" href="#research"><span>02 — RESEARCH &amp; WORKING REPORTS</span><span>↓</span></a>
+</div>
+
+<div class="scrollspace"></div>
+
+<div class="sheet" id="sheet">
 
 <section id="research" aria-labelledby="rt">
 <div class="sh"><h2 id="rt">Research &amp; Working Reports</h2><span class="hint">drag or scroll sideways</span></div>
@@ -325,27 +312,45 @@ footer{background:#000;border-top:1px solid #fff}
 </form>
 </div>
 </section>
+</div><!-- /sheet -->
+</div><!-- /stage -->
 </main>
 
-<footer><span class="brand"><i></i>Elaf Alnayer</span><small>✦ best viewed with imagination ✦</small><small>© 2026 Elaf Alnayer · Data Analyst &amp; Researcher</small></footer>
+<footer><span class="brand">E</span><small>✦ best viewed with imagination ✦</small><small>© 2026 Elaf Alnayer · Data Analyst &amp; Researcher</small></footer>
 
 <script>
-/* NAME SPLIT */
-(()=>{const f=document.getElementById('fn'),t=f.textContent;f.textContent='';[...t].forEach((c,i)=>{const s=document.createElement('span');s.textContent=c;s.style.animationDelay=(.15+i*.09)+'s';f.append(s)})})();
-
-/* TYPEWRITER + ROBOT POSES */
-(()=>{const R=[['Data Analyst & Researcher','walk','📊'],['ML Researcher · Peace Classifier Fellow','think','🧠'],['Open Source Investigator','type','🔎'],['Policy & Governance Analyst','point','📌'],['FinTech & Digital Economy Researcher','dance','💸']],
-t=document.getElementById('typed'),s=document.getElementById('bot'),h=document.getElementById('th');let r=0,c=0,d=0;
-const pose=i=>{s.className='sidekick pose-'+R[i][1];h.textContent=R[i][2];s.style.transform='scale(1.15)';setTimeout(()=>s.style.transform='',180)};
-pose(0);
-if(matchMedia('(prefers-reduced-motion:reduce)').matches){t.textContent=R[0][0];return}
-const tick=()=>{const w=R[r][0];
-if(!d){t.textContent=w.slice(0,++c);if(c==1)pose(r);if(c==w.length){d=1;return setTimeout(tick,2200)}setTimeout(tick,48)}
-else{t.textContent=w.slice(0,--c);if(!c){d=0;r=(r+1)%R.length;return setTimeout(tick,300)}setTimeout(tick,22)}};
-tick()})();
-
-/* TICKER */
-(()=>{const m=document.getElementById('mq');m.innerHTML+=m.innerHTML;m.innerHTML+=m.innerHTML})();
+/* SCROLL-SCRUBBED CHARACTER */
+(()=>{
+const $=id=>document.getElementById(id),
+ fig=$('fig'),lL=$('legL'),lR=$('legR'),aL=$('armL'),aR=$('armR'),hd=$('head'),
+ nm=$('nm'),gr=$('ground'),cue=$('cue'),sheet=$('sheet');
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),
+ sm=x=>x*x*(3-2*x),
+ mix=(a,b,t)=>a+(b-a)*t,
+ zone=(p,a,b)=>sm(cl((p-a)/.04))*sm(cl((b-p)/.04));
+const DANCE=[[.26,.44],[.56,.72],[.84,1.2]];
+const rot=(el,a,x,y)=>el.setAttribute('transform','rotate('+a+' '+x+' '+y+')');
+function frame(){
+  const vh=innerHeight,
+        end=sheet.getBoundingClientRect().top+scrollY-vh*.91,
+        p=cl(scrollY/end);
+  const ph=p*70,
+        s=Math.sin(ph), d=Math.sin(ph*1.6),
+        w=Math.max(...DANCE.map(z=>zone(p,z[0],z[1])));
+  rot(lL,mix(s*26,d*22,w),104,214);
+  rot(lR,mix(-s*26,-d*22,w),136,214);
+  rot(aL,mix(-s*30,120+d*40,w),88,134);
+  rot(aR,mix(s*30,-120+d*40,w),152,134);
+  rot(hd,w*d*10,120,110);
+  const y=-Math.abs(Math.sin(ph*2))*(5+w*14);
+  fig.setAttribute('transform','translate(0 '+y+') rotate('+(w*d*5)+' 120 300)');
+  nm.style.opacity=w; nm.style.transform='scale('+(.92+.08*w)+')';
+  gr.style.backgroundPositionX=(-p*5000)+'px';
+  cue.style.opacity=1-cl(p*10);
+  sheet.classList.toggle('full',sheet.getBoundingClientRect().top<=vh*.5);
+}
+addEventListener('scroll',frame,{passive:true});addEventListener('resize',frame);frame();
+})();
 
 /* RESEARCH RAIL: drag to scroll */
 (()=>{const r=document.getElementById('rail');let d=0,x=0,s=0,m=0;
