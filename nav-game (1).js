@@ -30,6 +30,11 @@
   var home = document.getElementById("home");
   var sheet = document.getElementById("sheet");
   if (!home) return;
+  (function heal() {   // if a missing </div> trapped the sheet inside the 100vh hero, move it back out
+    var parent = home.parentNode, sp = document.querySelector(".scrollspace");
+    if (sp && home.contains(sp)) parent.insertBefore(sp, home.nextSibling);
+    if (sheet && home.contains(sheet)) parent.insertBefore(sheet, sp && sp.parentNode === parent ? sp.nextSibling : home.nextSibling);
+  })();
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- CSS (injected, all scoped to #hg / #home) ---------- */
@@ -95,6 +100,13 @@
     ".hg-skip{position:absolute;right:var(--gap,20px);bottom:calc(9vh + 14px);z-index:5;padding:8px 10px;border:2px solid #fff!important;font-size:8px;color:#fff}",
     ".hg-skip:hover{background:#fff!important;color:#000}",
     "#hg.ready .hg-skip{display:none}",
+    /* main page = the hero game only (no long scroll); sections open in their own full-screen page */
+    "#sheet,.scrollspace,body>footer{display:none!important}",
+    "#hg-page{display:none}",
+    "#hg-page.open{display:block;position:fixed;inset:0;z-index:35;overflow-y:auto;overscroll-behavior:contain;width:100%;margin:0;border-radius:0;transition:none;background:#fff;color:#111}",
+    "#hg-page.open>section{padding-top:150px;animation:hg-in .35s}",
+    "html.hg-view{overflow:hidden}",
+    "@keyframes hg-in{from{opacity:0;transform:translateY(10px)}}",
     ".hg-home{position:fixed;left:var(--gap,20px);bottom:20px;z-index:70;padding:10px 12px;border:2px solid #fff;background:#000;color:#fff;font:400 9px/1.4 'Press Start 2P',monospace;cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s}",
     ".hg-home.show{opacity:1;transform:none;pointer-events:auto}",
     ".hg-home:hover{background:#fff;color:#000}.hg-home:focus-visible{outline:3px solid #fff;outline-offset:4px}",
@@ -235,7 +247,7 @@
       var c = f.cfg;
       if (c.type === "link") { window.location.href = c.href; return; }
       if (c.type === "event") document.dispatchEvent(new CustomEvent("hg:open", { detail: { id: c.id } }));
-      else { var el = document.querySelector(c.href); if (el) el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }
+      else showSection(c.href.replace("#", ""), true);
       f.bar.style.width = "0"; dwellF = null; dwellT = 0;
       setTimeout(function () { opening = false; pose(false, false); }, 500);
     }, reduce ? 0 : 250);
@@ -260,7 +272,7 @@
   });
   $(".hg-skip").addEventListener("click", function () { t0 = -1e9; fontsOk = true; });
 
-  function heroVisible() { return !sheet || sheet.getBoundingClientRect().top > innerHeight * 0.35; }
+  function heroVisible() { return !document.documentElement.classList.contains("hg-view"); }
   function keyDir(e) {
     var k = e.key;
     if (k === "ArrowLeft" || k === "a" || k === "A") return "l";
@@ -280,34 +292,103 @@
 
   /* nav "~/play" replays the intro */
   var play = document.querySelector("[data-play]");
-  if (play) play.addEventListener("click", function (e) {
-    e.preventDefault(); window.scrollTo(0, 0); begin(false);
-  });
-  window.HeroGame = { replay: function () { window.scrollTo(0, 0); begin(false); } };
+  function replay() { setView(null); if (location.hash) history.replaceState(null, "", location.pathname + location.search); begin(false); }
+  if (play) play.addEventListener("click", function (e) { e.preventDefault(); replay(); });
+  window.HeroGame = { replay: replay };
 
-  /* ---------- back to the main page, from anywhere ---------- */
-  function goHome(e) {
-    if (e) e.preventDefault();
-    keys.l = keys.r = false;
-    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
-    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  /* ---------- sections open as their own page; MAIN goes back ---------- */
+  var rootEl = document.documentElement;
+  function jumpTop() { var h = rootEl; h.style.scrollBehavior = "auto"; window.scrollTo(0, 0); h.style.scrollBehavior = ""; }
+  function sectionFor(id) { var el = id && document.getElementById(id); return el && el.tagName === "SECTION" && sheet && sheet.contains(el) ? el : null; }
+  var page = document.createElement("div");
+  page.id = "hg-page"; page.className = "sheet"; page.setAttribute("role", "region"); page.setAttribute("aria-label", "Section");
+  document.body.appendChild(page);
+  var curEl = null, slotEl = null, footEl = document.querySelector("body>footer"), footSlot = null;
+  function closeSection() {
+    if (!curEl) return;
+    slotEl.parentNode.insertBefore(curEl, slotEl); slotEl.parentNode.removeChild(slotEl);
+    if (footEl && footSlot) { footSlot.parentNode.insertBefore(footEl, footSlot); footSlot.parentNode.removeChild(footSlot); }
+    curEl.classList.remove("hg-on"); curEl = slotEl = footSlot = null;
+    page.classList.remove("open"); rootEl.classList.remove("hg-view");
   }
+  function openSection(el) {
+    if (curEl === el) return;
+    closeSection();
+    slotEl = document.createComment("hg-slot"); el.parentNode.insertBefore(slotEl, el);
+    page.appendChild(el); el.classList.add("hg-on");
+    [].forEach.call(el.querySelectorAll(".rv"), function (n) { n.classList.add("in"); });
+    if (footEl) { footSlot = document.createComment("hg-foot"); footEl.parentNode.insertBefore(footSlot, footEl); page.appendChild(footEl); }
+    curEl = el; page.classList.add("open"); rootEl.classList.add("hg-view"); page.scrollTop = 0;
+  }
+  function setView(el) { keys.l = keys.r = false; if (el) openSection(el); else closeSection(); toggleHome(); if (typeof markMenu === "function") markMenu(); }
+  function showSection(id, push) {
+    var el = sectionFor(id); if (!el) return false;
+    if (push && location.hash !== "#" + id) history.pushState(null, "", "#" + id);
+    setView(el); return true;
+  }
+  function showMain(push) {
+    if (push && location.hash) history.pushState(null, "", location.pathname + location.search);
+    setView(null);
+  }
+  function route() { var el = sectionFor(location.hash.slice(1)); setView(el); }
+  addEventListener("popstate", route); addEventListener("hashchange", route);
+
   var homeBtn = document.createElement("button");
-  homeBtn.type = "button"; homeBtn.className = "hg-home"; homeBtn.textContent = "\u2191 MAIN";
+  homeBtn.type = "button"; homeBtn.className = "hg-home"; homeBtn.textContent = "\u2190 MAIN";
   homeBtn.setAttribute("aria-label", "Back to the main page");
-  homeBtn.addEventListener("click", goHome);
+  homeBtn.addEventListener("click", function () { showMain(true); });
   document.body.appendChild(homeBtn);
-  function toggleHome() { homeBtn.classList.toggle("show", !!sheet && sheet.getBoundingClientRect().top < innerHeight * 0.5); }
-  addEventListener("scroll", toggleHome, { passive: true }); addEventListener("resize", toggleHome); toggleHome();
-  var navList = document.querySelector("nav ul");               // add ~/main to the top nav
-  if (navList) { var li = document.createElement("li"); li.innerHTML = '<a href="#home">~/main</a>'; li.firstChild.addEventListener("click", goHome); navList.insertBefore(li, navList.firstChild); }
-  var brand = document.querySelector(".brand[href='#home']"); if (brand) brand.addEventListener("click", goHome);
+  function toggleHome() { homeBtn.classList.toggle("show", rootEl.classList.contains("hg-view")); }
+
+  function wire(a) {                                            // any in-page link: section -> own page, #home -> main
+    a.addEventListener("click", function (e) {
+      var id = (a.getAttribute("href") || "").slice(1);
+      if (id === "home") { e.preventDefault(); showMain(true); }
+      else if (sectionFor(id)) { e.preventDefault(); showSection(id, true); }
+    });
+  }
+  /* top menu is built from CONFIG.folders, so menu names always match the folder names */
+  var menuLinks = [];
+  var navList = document.querySelector("nav ul");
+  if (navList) {
+    navList.innerHTML = "";
+    var items = [{ label: "main", href: "#home" }].concat(CONFIG.folders.map(function (f) {
+      return { label: f.label.toLowerCase(), href: f.href, ext: f.type === "link" };
+    }));
+    items.forEach(function (it) {
+      var li = document.createElement("li"), a = document.createElement("a");
+      a.href = it.href; a.textContent = "~/" + it.label;
+      if (it.ext) { a.target = "_blank"; a.rel = "noopener"; } else wire(a);
+      li.appendChild(a); navList.appendChild(li); menuLinks.push(a);
+    });
+  }
+  [].forEach.call(document.querySelectorAll(".peek"), wire);
+  function markMenu() {
+    var cur = curEl ? "#" + curEl.id : "#home";
+    menuLinks.forEach(function (a) { if (a.getAttribute("href") === cur) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  }
   addEventListener("keydown", function (e) {                    // Esc / Home key = back to main
-    if ((e.key === "Escape" || e.key === "Home") && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || "") && !heroVisible()) goHome(e);
+    if ((e.key === "Escape" || e.key === "Home") && rootEl.classList.contains("hg-view") &&
+        !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || "")) { e.preventDefault(); showMain(true); }
   });
+
+  /* ---------- safety net: keeps the page usable even if the inline script in index.html errors ---------- */
+  function fullToggle() { if (sheet) sheet.classList.toggle("full", sheet.getBoundingClientRect().top <= innerHeight * 0.5); }
+  addEventListener("scroll", fullToggle, { passive: true }); addEventListener("resize", fullToggle); fullToggle();
+  var rvEls = document.querySelectorAll(".rv");
+  if ("IntersectionObserver" in window) {
+    var rvIO = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); rvIO.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    rvEls.forEach(function (el) { rvIO.observe(el); });
+  } else rvEls.forEach(function (el) { el.classList.add("in"); });
+
+  function dropDupes() { [].forEach.call(document.querySelectorAll('a[aria-label="Back to the main page"]'), function (n) { n.parentNode.removeChild(n); }); }
+  dropDupes(); setTimeout(dropDupes, 0); addEventListener("load", dropDupes);
 
   /* ---------- go ---------- */
-  var deepLinked = !!location.hash && location.hash !== "#home" && location.hash !== "#play";
-  begin(deepLinked || reduce);          // deep link -> skip intro so the browser lands on the section
+  var deepLinked = !!sectionFor(location.hash.slice(1));
+  begin(deepLinked || reduce);          // deep link -> skip the intro
   requestAnimationFrame(loop);
+  route();                              // open #research / #dossier / #contact straight away
 })();
