@@ -20,10 +20,11 @@
       // type: "section" -> smooth-scrolls to an #id on this page
       //       "link"    -> goes to a URL / file (same tab)
       //       "event"   -> fires document event "hg:open" {detail:{id}}
-      { id: "research", label: "Research", type: "section", href: "#research" },
-      { id: "profile",  label: "Profile",  type: "section", href: "#dossier"  },
-      { id: "cv",       label: "CV",       type: "link",    href: "Elaf-Alnayer-CV.pdf" },
-      { id: "contact",  label: "Contact",  type: "section", href: "#contact"  }
+      // color: folder + label accent (any CSS hex colour)
+      { id: "research", label: "Research", type: "section", href: "#research", color: "#38f3ff" },
+      { id: "profile",  label: "Profile",  type: "section", href: "#dossier",  color: "#ff3df2" },
+      { id: "cv",       label: "CV",       type: "link",    href: "Elaf-Alnayer-CV.pdf", color: "#d4ff3a" },
+      { id: "contact",  label: "Contact",  type: "section", href: "#contact",  color: "#f2b84b" }
     ]
   };
 
@@ -40,7 +41,7 @@
   /* ---------- CSS (injected, all scoped to #hg / #home) ---------- */
   var css = [
     "html.hg-lock{overflow:hidden}",
-    "#home .cue{display:none}",
+    "#home .cue{opacity:.55}",
     "#hg{position:absolute;inset:0;z-index:2;pointer-events:none;color:#fff;font:400 10px/1.8 'Press Start 2P',monospace}",
     "#hg a,#hg button{pointer-events:auto}",
     "#hg button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}",
@@ -53,18 +54,27 @@
     ".hg-touch{display:none}@media (hover:none){.hg-key{display:none}.hg-touch{display:inline}}",
     "#hg.ready .hg-head{opacity:1;transform:none}",
 
-    /* folders: icon sits on the ground line, label underneath it */
+    /* folders: icon sits on the ground line, label underneath it; each folder has its own --fc colour */
     ".hg-folders{position:absolute;left:0;right:0;bottom:10vh;display:flex;justify-content:space-around;padding:0 4%;opacity:0;transition:opacity .6s .3s}",
     "#hg.ready .hg-folders{opacity:1}",
     ".hg-f{display:flex;flex-direction:column;align-items:center;width:clamp(64px,17vw,140px);color:#fff;text-decoration:none}",
-    ".hg-f svg{width:78%;height:auto;display:block;image-rendering:pixelated;shape-rendering:crispEdges;filter:drop-shadow(4px 4px 0 rgba(255,255,255,.14));transition:transform .2s}",
+    ".hg-f svg{width:78%;height:auto;display:block;image-rendering:pixelated;shape-rendering:crispEdges;filter:drop-shadow(4px 4px 0 var(--fc-s,rgba(255,255,255,.14)));transition:transform .2s}",
     ".hg-f:hover svg,.hg-f:focus-visible svg,.hg-f.hot svg{transform:translateY(-8px)}",
     ".hg-gap{height:max(0px,calc(7vh - 26px))}",
     ".hg-lab{position:relative;height:26px;text-align:center}",
     ".hg-lab span{display:inline-block;font-size:clamp(6px,1.5vw,9px);line-height:18px;padding:0 6px;white-space:nowrap}",
-    ".hg-lab i{position:absolute;left:0;bottom:0;height:3px;width:0;background:#fff}",
-    ".hg-f.hot .hg-lab span,.hg-f:hover .hg-lab span,.hg-f:focus-visible .hg-lab span{background:#fff;color:#000}",
+    ".hg-lab i{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--fc,#fff)}",
+    ".hg-f.hot .hg-lab span,.hg-f:hover .hg-lab span,.hg-f:focus-visible .hg-lab span{background:var(--fc,#fff);color:#000}",
     "#hg a:focus-visible,#hg button:focus-visible{outline:3px solid #fff;outline-offset:4px}",
+
+    /* pixel-sprite character (assets/*.png, 64x64 transparent) */
+    ".hg-spr{display:none;width:100%;height:100%}",
+    ".hg-spr img{width:100%;height:100%;object-fit:contain;object-position:bottom;display:block;image-rendering:pixelated;transform:scale(1.3);transform-origin:50% 100%;filter:drop-shadow(0 0 1px rgba(255,255,255,.55)) drop-shadow(1px 0 0 rgba(255,255,255,.35)) drop-shadow(-1px 0 0 rgba(255,255,255,.35))}",
+    "#hg.ready .hg-spr{display:block}",
+    "#hg.ready .sidekick{display:none}",
+
+    /* walking trail: little dashes left behind on the ground */
+    ".hg-trail{position:absolute;height:2px;width:14px;border-radius:1px;background:#fff;opacity:0;pointer-events:none;z-index:3}",
 
     /* character wrapper: x-position + scale come from JS */
     ".hg-char{position:absolute;left:0;bottom:calc(17vh - 2px);width:46px;height:58px;transform-origin:50% 100%;z-index:4;will-change:transform;transition:bottom .7s cubic-bezier(.5,0,.3,1)}",
@@ -86,7 +96,12 @@
     "#hg .sk-head{z-index:4;background:#000;border:1.5px solid #fff}",
     "#hg .sk-e,#hg .sk-er{background:#fff;box-shadow:none}",
     "#hg .sk-m{background:#fff}",
-    "#hg .sk-hair{z-index:5;background:#fff;box-shadow:-6px 4px 0 -1px #fff,6px 4px 0 -1px #fff,0 -3px 0 -1px #fff}",
+    "#hg .sk-hair{z-index:5;top:-3px;width:26px;height:14px;margin-left:-13px;border-radius:12px 12px 9px 9px;background:#fff;box-shadow:-9px 1px 0 -2px #fff,-8px 5px 0 -2px #fff,-4px -4px 0 -1px #fff,0 -5px 0 -1px #fff,4px -4px 0 -1px #fff,8px -2px 0 -2px #fff,9px 3px 0 -2px #fff,6px 6px 0 -2px #fff,-6px 6px 0 -2px #fff}",
+    "#hg .sk-hair::before,#hg .sk-hair::after{content:'';position:absolute;top:-4px;width:7px;height:7px;border-radius:50%;background:#fff}",
+    "#hg .sk-hair::before{left:-3px}",
+    "#hg .sk-hair::after{right:-2px}",
+    "#hg .sk-bl{top:12px;width:3px;height:2px;border-radius:50%;background:rgba(255,255,255,.4)}",
+    "#hg .sk-bl.l{left:1px}#hg .sk-bl.r{right:1px}",
     "#hg .sk-pin{z-index:6;background:#000;box-shadow:none}",
     "#hg .sk-sh{background:radial-gradient(ellipse,rgba(255,255,255,.28),transparent 75%)}",
     "#hg .pose-walk .sk-hair,#hg .pose-walk .sk-pin{animation:bob .6s ease-in-out infinite}",
@@ -110,19 +125,22 @@
     ".hg-home{position:fixed;left:var(--gap,20px);bottom:20px;z-index:70;padding:10px 12px;border:2px solid #fff;background:#000;color:#fff;font:400 9px/1.4 'Press Start 2P',monospace;cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s}",
     ".hg-home.show{opacity:1;transform:none;pointer-events:auto}",
     ".hg-home:hover{background:#fff;color:#000}.hg-home:focus-visible{outline:3px solid #fff;outline-offset:4px}",
-    "@media (prefers-reduced-motion:reduce){.hg-home{transition:none}#hg *,#hg{animation:none!important;transition:none!important}}"
+    "@media (prefers-reduced-motion:reduce){.hg-home{transition:none}#hg *,#hg{animation:none!important;transition:none!important}.hg-trail{display:none}}"
   ].join("\n");
   var st = document.createElement("style"); st.id = "hg-css"; st.textContent = css; document.head.appendChild(st);
 
   /* ---------- markup ---------- */
-  var folderSvg = '<svg viewBox="0 0 16 13" aria-hidden="true"><rect x="0" y="0" width="7" height="3" fill="#aaa"/>' +
-    '<rect x="0" y="2" width="16" height="11" fill="#fff"/><rect x="0" y="12" width="16" height="1" fill="#999"/>' +
-    '<rect x="2" y="5" width="12" height="1" fill="#000" opacity=".25"/><rect x="2" y="8" width="8" height="1" fill="#000" opacity=".25"/></svg>';
+  var folderSvg = function (c) {
+    var col = c.color || "#fff";
+    return '<svg viewBox="0 0 16 13" aria-hidden="true"><rect x="0" y="0" width="7" height="3" fill="' + col + '" opacity=".55"/>' +
+      '<rect x="0" y="2" width="16" height="11" fill="' + col + '"/><rect x="0" y="12" width="16" height="1" fill="#000" opacity=".35"/>' +
+      '<rect x="2" y="5" width="12" height="1" fill="#000" opacity=".25"/><rect x="2" y="8" width="8" height="1" fill="#000" opacity=".25"/></svg>';
+  };
 
   var robot = '<div class="sidekick" aria-hidden="true">' +
     '<i class="sk-leg l"></i><i class="sk-leg r"></i><i class="sk-body"></i><i class="sk-nk"></i>' +
     '<i class="sk-arm l"></i><i class="sk-arm r"></i>' +
-    '<i class="sk-head"><i class="sk-e l"></i><i class="sk-e r"></i><i class="sk-er l"></i><i class="sk-er r"></i><i class="sk-m"></i></i>' +
+    '<i class="sk-head"><i class="sk-e l"></i><i class="sk-e r"></i><i class="sk-er l"></i><i class="sk-er r"></i><i class="sk-m"></i><i class="sk-bl l"></i><i class="sk-bl r"></i></i>' +
     '<i class="sk-hair"></i><i class="sk-pin"></i><i class="sk-sh"></i></div>';
 
   var hg = document.createElement("div");
@@ -146,10 +164,77 @@
   var charEl = $(".hg-char"), flipEl = $(".hg-flip"), bot = $(".sidekick"),
       barFill = $(".hg-bar i"), pctEl = $(".hg-pct"), loader = $(".hg-load"), nav = $(".hg-folders");
 
+  /* ---------- pixel sprites (your photos, cut in assets/) ---------- */
+  var SPR = {
+    idle:  ["shades", "phone"],          // gentle pose swap while standing
+    walk:  ["walk", "back"],             // step + back view while moving
+    dance: ["selfie", "arms"],           // celebration beat when a folder opens
+    crouch:["crouch"]                    // crouches while a folder is arming
+  };
+  var ASSET = "assets/";
+  var sprEl = document.createElement("div");
+  sprEl.className = "hg-spr";
+  var sprImg = document.createElement("img");
+  sprImg.alt = ""; sprImg.draggable = false;
+  sprEl.appendChild(sprImg);
+  $(".hg-ci").appendChild(sprEl);
+  var curList = "", sprIdx = 0, sprT = 0;
+  function showSpr(name) { var src = ASSET + name + ".png"; if (sprImg.getAttribute("src") !== src) sprImg.src = src; }
+  function setPoseList(list, dt) {
+    if (!list || !SPR[list]) return;
+    if (list !== curList) { curList = list; sprIdx = 0; sprT = 0; showSpr(SPR[list][0]); return; }
+    if (SPR[list].length > 1) {
+      sprT += dt || 0;
+      if (sprT > 0.22) { sprT = 0; sprIdx = (sprIdx + 1) % SPR[list].length; showSpr(SPR[list][sprIdx]); }
+    }
+  }
+
+  /* ---------- walking trail ---------- */
+  var TRAIL_N = 26, trailEls = [], trailI = 0, trailAcc = 0;
+  for (var ti = 0; ti < TRAIL_N; ti++) {
+    var tel = document.createElement("i");
+    tel.className = "hg-trail";
+    hg.appendChild(tel);
+    trailEls.push(tel);
+  }
+  function updateTrail(moving, dt, sp) {
+    if (reduce) return;
+    if (moving) {
+      trailAcc += sp * dt;
+      if (trailAcc > 9) {
+        trailAcc = 0;
+        var t = trailEls[trailI++ % TRAIL_N];
+        t.style.left = (x - 7) + "px";
+        t.style.bottom = "calc(17vh - 5px)";
+        t.style.opacity = "0.5";
+      }
+    }
+    for (var j = 0; j < TRAIL_N; j++) {
+      var te = trailEls[j], o = parseFloat(te.style.opacity || "0");
+      if (o > 0) te.style.opacity = Math.max(0, o - dt * 0.8) + "";
+    }
+  }
+
+  /* ---------- preload every sprite; the loader waits for them ---------- */
+  var imgsOk = false, imgsLeft = 0;
+  (function preload() {
+    var names = ["shades", "walk", "back", "phone", "selfie", "arms", "crouch"];
+    imgsLeft = names.length;
+    names.forEach(function (n) {
+      var im = new Image();
+      var done = function () { imgsLeft--; if (imgsLeft <= 0) imgsOk = true; };
+      im.onload = done; im.onerror = done;
+      im.src = ASSET + n + ".png";
+    });
+    setTimeout(function () { imgsOk = true; }, 2500);
+  })();
+
   var folders = CONFIG.folders.map(function (c) {
     var a = document.createElement("a");
     a.className = "hg-f"; a.href = c.href;
-    a.innerHTML = folderSvg + '<div class="hg-gap"></div><div class="hg-lab"><span></span><i></i></div>';
+    a.style.setProperty("--fc", c.color || "#fff");
+    a.style.setProperty("--fc-s", (c.color || "#ffffff") + "59");
+    a.innerHTML = folderSvg(c) + '<div class="hg-gap"></div><div class="hg-lab"><span></span><i></i></div>';
     a.querySelector("span").textContent = c.label;
     nav.appendChild(a);
     return { cfg: c, el: a, bar: a.querySelector(".hg-lab i"), c: 0 };
@@ -206,7 +291,7 @@
         lastPct = pc; barFill.style.width = pc + "%"; pctEl.textContent = pc + "%";
         loader.setAttribute("aria-valuenow", pc);
       }
-      if (pc >= 100 && fontsOk) finish();
+      if (pc >= 100 && fontsOk && imgsOk) finish();
       return;
     }
     var dt = Math.min(0.05, (now - last) / 1000); last = now;
@@ -237,6 +322,8 @@
 
     pose(moving, !!arming && dwellT > 150);
     setS(moving ? "walk" : "idle");
+    setPoseList(moving ? "walk" : (opening ? "dance" : (arming && dwellT > 150 ? "crouch" : "idle")), dt);
+    updateTrail(moving, dt, sp);
   }
 
   /* ---------- opening ---------- */
