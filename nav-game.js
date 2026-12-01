@@ -21,10 +21,10 @@
       //       "link"    -> goes to a URL / file (same tab)
       //       "event"   -> fires document event "hg:open" {detail:{id}}
       // color: folder + label accent (any CSS hex colour)
-      { id: "research", label: "Research", type: "section", href: "#research", color: "#38f3ff" },
-      { id: "profile",  label: "Profile",  type: "section", href: "#dossier",  color: "#ff3df2" },
-      { id: "cv",       label: "CV",       type: "link",    href: "Elaf-Alnayer-CV.pdf", color: "#d4ff3a" },
-      { id: "contact",  label: "Contact",  type: "section", href: "#contact",  color: "#f2b84b" }
+      { id: "research", label: "Research", type: "section", href: "#research", color: "#4da8ff" },
+      { id: "profile",  label: "Profile",  type: "section", href: "#dossier",  color: "#ff4d29" },
+      { id: "cv",       label: "CV",       type: "link",    href: "Elaf-Alnayer-CV.pdf", color: "#8ec2ff" },
+      { id: "contact",  label: "Contact",  type: "section", href: "#contact",  color: "#ff8a5c" }
     ]
   };
 
@@ -71,6 +71,8 @@
     ".hg-spr{display:none;width:100%;height:100%}",
     ".hg-spr img{width:100%;height:100%;object-fit:contain;object-position:bottom;display:block;image-rendering:pixelated;transform:scale(1.3);transform-origin:50% 100%;filter:drop-shadow(0 0 1px rgba(255,255,255,.55)) drop-shadow(1px 0 0 rgba(255,255,255,.35)) drop-shadow(-1px 0 0 rgba(255,255,255,.35))}",
     "#hg.ready .hg-spr{display:block}",
+    ".hg-spr.off{display:none!important}",
+    "#hg.ready .sidekick.show{display:block}",
     "#hg.ready .sidekick{display:none}",
 
     /* walking trail: little dashes left behind on the ground */
@@ -122,7 +124,7 @@
     "#hg-page.open>section{padding-top:150px;animation:hg-in .35s}",
     "html.hg-view{overflow:hidden}",
     "@keyframes hg-in{from{opacity:0;transform:translateY(10px)}}",
-    ".hg-home{position:fixed;left:var(--gap,20px);bottom:20px;z-index:70;padding:10px 12px;border:2px solid #fff;background:#000;color:#fff;font:400 9px/1.4 'Press Start 2P',monospace;cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s}",
+    ".hg-home{position:fixed;left:var(--gap,20px);bottom:20px;z-index:70;padding:10px 12px;border:2px solid #4da8ff;background:#0a0e1a;color:#eef2fa;font:400 9px/1.4 'Press Start 2P',monospace;cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s}",
     ".hg-home.show{opacity:1;transform:none;pointer-events:auto}",
     ".hg-home:hover{background:#fff;color:#000}.hg-home:focus-visible{outline:3px solid #fff;outline-offset:4px}",
     "@media (prefers-reduced-motion:reduce){.hg-home{transition:none}#hg *,#hg{animation:none!important;transition:none!important}.hg-trail{display:none}}"
@@ -175,7 +177,7 @@
   var sprEl = document.createElement("div");
   sprEl.className = "hg-spr";
   var sprImg = document.createElement("img");
-  sprImg.alt = ""; sprImg.draggable = false;
+  sprImg.alt = ""; sprImg.draggable = false; sprImg.onerror = function(){ sprEl.classList.add("off"); bot.classList.add("show"); };
   sprEl.appendChild(sprImg);
   $(".hg-ci").appendChild(sprEl);
   var curList = "", sprIdx = 0, sprT = 0;
@@ -216,14 +218,14 @@
   }
 
   /* ---------- preload every sprite; the loader waits for them ---------- */
-  var imgsOk = false, imgsLeft = 0;
+  var imgsOk = false, imgsLeft = 0, imgsFail = 0;
   (function preload() {
     var names = ["shades", "walk", "back", "phone", "selfie", "arms", "crouch"];
     imgsLeft = names.length;
     names.forEach(function (n) {
       var im = new Image();
-      var done = function () { imgsLeft--; if (imgsLeft <= 0) imgsOk = true; };
-      im.onload = done; im.onerror = done;
+      var done = function (ok) { if (!ok) { imgsFail++; sprEl.classList.add("off"); bot.classList.add("show"); } imgsLeft--; if (imgsLeft <= 0) imgsOk = true; };
+      im.onload = function(){done(true);}; im.onerror = function(){done(false);};
       im.src = ASSET + n + ".png";
     });
     setTimeout(function () { imgsOk = true; }, 2500);
