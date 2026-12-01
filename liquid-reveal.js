@@ -10,22 +10,23 @@
 
   /* ---------- EDIT ME ---------- */
   var CFG = {
-    top: "poses.png",  // your cut-out picture (transparent PNG)
-    bottom: "",        // optional: your own 2nd image. "" = auto crunchy pixel version + the reveal text
-    revealText: "BUSY|WORKING",   // what appears in the liquid ("|" = new line). "" = no text
-    pixels: 64,        // crunchiness of the pixel version (lower = chunkier)
-    width: 340,        // size in px (max)
-    rotate: 0,         // tilt in degrees
-    shadow: 0.34,      // 0 = no shadow, 1 = very dark shadow under the poses
-    pageBg: "#ffffff", // contact-page colour, matched to the picture's white background ("" = leave page as is)
-    blend: "",         // optional CSS blend mode for a JPG on a dark page
+    var CFG = {
+    top: "signature_hi.png",      // was "poses.png" – your file is in the repo root, correct
+    bottom: "",                   // keep "" (auto crunchy pixel version)
+    revealText: "",               // was "BUSY|WORKING" – "" = no text, just the crunchy signature
+    pixels: 64,
+    width: 340,
+    rotate: -3,                   // was 0 – small tilt like a real sticker
+    shadow: 0.34,                 // keep
+    pageBg: "",                   // was "#ffffff" – "" keeps your dark #contact background
+    blend: "",
     hint: "hover me",
-    alt: "Seven poses of Elaf Alnayer. Move the cursor over them to reveal that she is busy working."
-  };
+    alt: "Signature. Move the cursor over it to reveal a pixel-dither version."
+};
+// was: var form = document.getElementById("cf");
+var form = document.getElementById("sig-reveal");
+if (!form) return;
 
-  var form = document.getElementById("cf");
-  if (!form) return;
-  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- markup + css ---------- */
   var st = document.createElement("style");
