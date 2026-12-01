@@ -58,3 +58,9 @@ h2,
 footer {
   font-family: var(--mono);
 }
+@import url('https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@400;600;700;800&display=swap');
+/* ===== FONT OVERRIDE ===== */
+body,.top nav,.chip,.role,.pills span,h2,.src,.back,footer{font-family:'Nunito',sans-serif}
+.top .e,h1{font-family:'Bagel Fat One',cursive;font-style:normal;font-weight:400;letter-spacing:0}
+h1{font-size:clamp(32px,5.2vw,60px);line-height:1.1}
+.top .e{font-size:34px}
