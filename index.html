@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a0e1a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=Press+Start+2P&family=Bagel+Fat+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script>document.documentElement.className='js'</script>
 <style>
 /* TOKENS */
@@ -326,6 +326,27 @@ footer{background:#fff;color:#111;border-top:1px solid #e6e6e6}
 footer .brand{color:#000}
 footer small{color:#888}
 .peek{font-weight:500}
+   /* ===== FONT: playful display + rounded body ===== */
+:root{
+  --fd:'Bagel Fat One','Chewy',cursive;          /* display: swap this one line to change the look */
+  --fb:'Nunito','DM Sans',sans-serif;            /* body + small labels */
+  --disp:var(--fd);--serif:var(--fd);--mono:var(--fb);--sans:var(--fb);
+}
+body,input,select,textarea,button{font-family:var(--fb)}
+
+/* big playful type */
+h1,h2,.brand,.name,.sheet h2,.sheet .card h3{font-family:var(--fd);font-weight:400;font-style:normal;letter-spacing:0}
+.name{font-size:clamp(44px,13vw,220px);-webkit-text-stroke:2px #fff}
+.sheet h2{font-size:clamp(36px,5.2vw,72px);line-height:1.08}
+.sheet h2 em{font-style:normal;color:var(--mag)}
+.sheet .card h3{font-size:22px;line-height:1.25}
+.brand{font-size:36px}
+
+/* readable text */
+.sheet .formal{font:600 clamp(20px,2.4vw,30px)/1.45 var(--fb);color:#111}
+.sheet .tl b{font:800 14px var(--fb)}
+nav li a,.n,.hint,.tag,.cue,.btn,.peek,dt,time,label,.pills li,.wb h3,.card b,.card small,.card p,.tb{font-family:var(--fb)}
+.n,.peek,.btn,nav li a{font-weight:700}
 </style>
 </head>
 <body>
