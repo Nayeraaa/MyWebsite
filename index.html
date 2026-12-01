@@ -18,16 +18,93 @@
 <script>document.documentElement.className='js'</script>
 <style>
 /* TOKENS */
-:root{--ink:#0a0e1a;--plum:#0e1526;--card:#131c33;--mag:#ff4d29;--cy:#4da8ff;--lime:#8ec2ff;--terra:#ff8a5c;--must:#ffb38a;--sage:#8fb3d9;--cream:#eef2fa;--mut:#8fa0c0;--disp:'Instrument Serif',serif;--mono:'DM Mono',monospace;--serif:'Instrument Serif',serif;--gap:clamp(20px,5vw,72px)}
-/* BASE */
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font:300 15px/1.8 Inter,sans-serif;color:var(--cream);overflow-x:hidden;background:radial-gradient(60vw 50vw at 0 0,rgba(255,77,41,.15),transparent 60%),radial-gradient(60vw 50vw at 100% 45%,rgba(77,168,255,.13),transparent 60%),var(--ink)}
-body::after{content:'';position:fixed;inset:0;z-index:60;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px)}
-a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
-.skip{position:absolute;left:-999px;top:8px;z-index:99;background:var(--lime);color:var(--ink);padding:8px 14px;font:700 12px var(--mono)}
-.skip:focus{left:8px}
+/* ============================================================
+   UNIFIED SYSTEM v2 – anchored on /contact
+   paper + ink canvas, sky + red-soil accents
+   ============================================================ */
+:root{
+  --paper:#F4F1EA;      --paper-2:#ECE7DD;    --card:#FBFAF6;
+  --ink:#141310;        --ink-soft:#4A463E;   --ink-mute:#8B857A;
+  --line:#DCD6C9;       --line-strong:#B9B2A4;
+  --sky:#5C7A99;        --sky-deep:#3E556C;   /* muted atmospheric sky  */
+  --soil:#B4552F;       --soil-soft:#C97A54;  /* red soil / terracotta  */
+  --clay:#A8845C;                             /* warm earthy neutral    */
+  --disp:'Instrument Serif',serif;
+  --mono:'DM Mono',monospace;
+  --sans:'DM Sans',sans-serif;
+}
+/* base */
+body{font:400 16px/1.75 var(--sans);color:var(--ink);background:var(--paper)}
+body::after{display:none}
+:focus-visible{outline:2px solid var(--soil);outline-offset:3px}
+
+/* type scale: serif display, mono index labels, sans body */
+h1,h2,.card h3,.brand,.formal,.name{font-family:var(--disp);font-weight:400}
+h2{font-size:clamp(44px,6.5vw,88px);line-height:1;letter-spacing:-.02em}
+.card h3{font-size:25px;line-height:1.18;letter-spacing:-.01em}
+.n,.hint,.tag,.card b,.card small,.wb h3,.cue,.btn,
+dt,time,.pills li{font-family:var(--mono)}
+.n{color:var(--soil)}                 /* section index tags: "01 – Research" */
+.tag{color:var(--ink-mute)}
+.hint{color:var(--ink-mute)}
+p,.sub,.card p,.tl li,.formal{color:var(--ink-soft)}
+
+/* hero-game page + sheet share the paper canvas */
+#hg-page.open{background:var(--paper);color:var(--ink)}
+.sheet{background:var(--paper);color:var(--ink);
+  --cream:var(--ink);--plum:var(--paper-2);--card:#FBFAF6;
+  --mag:var(--soil);--cy:var(--sky);--lime:var(--sky);
+  --terra:var(--soil);--must:var(--clay);--sage:var(--ink-mute);
+  --mut:var(--ink-mute)}
+
+/* soft file / folder / document cards */
+.sheet .card,.sheet .win,.sheet dl{
+  border:1px solid var(--line);border-radius:14px;background:var(--card);
+  box-shadow:0 1px 2px rgba(20,19,16,.04),0 10px 24px -18px rgba(20,19,16,.18)}
+.sheet .card{padding:30px 26px}
+.sheet .card:hover{translate:0 -3px;box-shadow:0 1px 2px rgba(20,19,16,.05),
+  0 18px 30px -18px rgba(20,19,16,.24)}
+.sheet .card b{color:var(--clay)}
+.sheet .card small{color:var(--ink-mute)}
+.sheet .card p{border-top:1px solid var(--line)}
+.sheet .card p::before{color:var(--soil)}
+.sheet .win{border-radius:16px}
+.sheet .tb{background:var(--paper-2);color:var(--ink-mute);
+  border-bottom:1px solid var(--line)}
+.sheet .tb i{border:0;background:var(--line-strong)}
+.sheet .wb{border-top:0}
+.sheet .wb h3{color:var(--sky-deep)}          /* "// bio" mono labels      */
+.sheet .formal{color:var(--ink)}
+.sheet .tl{border-left:1px solid var(--line)}
+.sheet .tl li::before{background:var(--soil)}
+.sheet .tl time{color:var(--ink-mute)}
+.sheet .tl b{color:var(--ink);font-family:var(--sans);font-weight:600;font-size:14px}
+.sheet .pills li{border:1px solid var(--line);color:var(--ink-soft);border-radius:99px}
+.sheet .pills li:hover{border-color:var(--sky);color:var(--sky-deep)}
+
+/* contact: the anchor, now on the same paper as everything else */
+.sheet #contact{background:var(--paper);color:var(--ink)}
+.sheet #contact input,.sheet #contact select,.sheet #contact textarea{
+  border:1px solid var(--line);border-radius:10px;
+  background:var(--card);color:var(--ink);font:400 14px var(--sans)}
+.sheet #contact input:focus,.sheet #contact select:focus,
+.sheet #contact textarea:focus{border-color:var(--sky);outline:0}
+.btn{border:0;border-radius:99px;background:var(--soil);color:#FBFAF6;
+  padding:13px 28px;font:500 13px var(--mono)}
+.btn:hover{background:var(--soil-soft);transform:none;box-shadow:none}
+.sheet dl div{border-bottom:1px solid var(--line)}
+.sheet dl dt{color:var(--ink-mute)}
+.sheet dl a:hover{color:var(--soil);text-decoration:underline}
+
+/* footer */
+footer{background:var(--paper);color:var(--ink);border-top:1px solid var(--line)}
+footer .brand{color:var(--ink)}
+footer small{color:var(--ink-mute)}
+
+/* rail tray */
+.sheet .rail{background:var(--paper-2);border-radius:18px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 8px 16px -10px rgba(20,19,16,.12)}
+
 /* NAV */
 nav{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;padding:12px var(--gap);background:rgba(10,14,26,.85);backdrop-filter:blur(12px);border-bottom:2px solid var(--mag)}
 .brand{display:flex;align-items:center;gap:8px;font:800 16px var(--disp);letter-spacing:-.3px}
