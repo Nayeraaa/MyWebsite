@@ -10,16 +10,17 @@
 
   /* ---------- EDIT ME ---------- */
   var CFG = {
-    top: "elaf.jpg",   // your picture. Use a TRANSPARENT PNG (e.g. "elaf.png") for a true die-cut
-                       // sticker with a white outline; a JPG is faded softly into the page instead.
-    bottom: "",        // optional 2nd image. "" = auto crunchy pixel-dither version of the top one.
-    pixels: 64,        // crunchiness of the auto version (lower = chunkier)
-    width: 300,        // sticker size in px (max)
-    rotate: -3,        // sticker tilt in degrees
-    outline: 0.012,    // white sticker outline thickness (transparent PNG only)
-    blend: "",         // optional CSS blend mode for a JPG on a dark page: "screen" or "lighten"
+    top: "poses.png",  // your cut-out picture (transparent PNG)
+    bottom: "",        // optional: your own 2nd image. "" = auto crunchy pixel version + the reveal text
+    revealText: "BUSY|WORKING",   // what appears in the liquid ("|" = new line). "" = no text
+    pixels: 64,        // crunchiness of the pixel version (lower = chunkier)
+    width: 340,        // size in px (max)
+    rotate: 0,         // tilt in degrees
+    shadow: 0.34,      // 0 = no shadow, 1 = very dark shadow under the poses
+    pageBg: "#ffffff", // contact-page colour, matched to the picture's white background ("" = leave page as is)
+    blend: "",         // optional CSS blend mode for a JPG on a dark page
     hint: "hover me",
-    alt: "Portrait of Elaf Alnayer. Move the cursor over it to reveal a second image."
+    alt: "Seven poses of Elaf Alnayer. Move the cursor over them to reveal that she is busy working."
   };
 
   var form = document.getElementById("cf");
@@ -31,13 +32,13 @@
   st.textContent =
     ".lr{position:relative;margin:0;width:min(100%," + CFG.width + "px);justify-self:center;align-self:center;aspect-ratio:4/5;transform:rotate(" + CFG.rotate + "deg);--h:300}" +
     ".lr-in{position:absolute;inset:0}" +
-    ".lr-cut .lr-in{filter:drop-shadow(0 12px 20px rgba(0,0,0,.5))}" +
     ".lr-soft .lr-in{-webkit-mask-image:linear-gradient(to right,transparent,#000 16%,#000 84%,transparent),linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 16%,#000 84%,transparent),linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}" +
     ".lr-c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:none}" +
     ".lr-dot{position:absolute;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:2px solid hsl(var(--h) 95% 62%);box-shadow:0 0 14px hsl(var(--h) 95% 60%),inset 0 0 8px hsl(var(--h) 95% 60%);pointer-events:none;opacity:0;transition:opacity .2s}" +
     ".lr-dot.on{opacity:1}" +
-    ".lr-hint{position:absolute;left:0;right:0;bottom:-26px;text-align:center;font:400 11px 'DM Mono',monospace;letter-spacing:2px;text-transform:uppercase;color:#fff;transition:opacity .5s;pointer-events:none}" +
-    ".lr-hint.off{opacity:0}";
+    ".lr-hint{position:absolute;left:0;right:0;bottom:-26px;text-align:center;font:400 11px 'DM Mono',monospace;letter-spacing:2px;text-transform:uppercase;color:#555;transition:opacity .5s;pointer-events:none}" +
+    ".lr-hint.off{opacity:0}" +
+    (CFG.pageBg ? "#hg-page #contact{background:" + CFG.pageBg + "!important;color:#111!important;--ink:#fff;--card:#fff;--mag:#000;--cy:#000;--lime:#000;--cream:#000;--mut:#666}" : "");
   document.head.appendChild(st);
 
   var fig = document.createElement("figure");
@@ -69,9 +70,32 @@
       p[k] = p[k + 1] = p[k + 2] = q; p[k + 3] = p[k + 3] > 128 ? 255 : 0;
     }
     x.putImageData(d, 0, 0);
+    if (CFG.revealText) pixelText(x, w, h);
     var s = 10, o = document.createElement("canvas"); o.width = w * s; o.height = h * s;
     var ox = o.getContext("2d"); ox.imageSmoothingEnabled = false; ox.drawImage(c, 0, 0, o.width, o.height);
     return o;
+  }
+  function pixelText(x, w, h) {      // chunky pixel text: black letters with a white 1px outline
+    var lines = CFG.revealText.split("|"), longest = Math.max.apply(null, lines.map(function (l) { return l.length; }));
+    var fs = 8 * Math.max(1, Math.floor(w * .88 / (8 * longest)));
+    var t = document.createElement("canvas"); t.width = w; t.height = h;
+    var tx = t.getContext("2d"); tx.font = fs + "px 'Press Start 2P', monospace"; tx.textAlign = "center"; tx.textBaseline = "middle"; tx.fillStyle = "#000";
+    lines.forEach(function (l, i) { tx.fillText(l, w / 2, h / 2 + (i - (lines.length - 1) / 2) * (fs + 4)); });
+    var g = tx.getImageData(0, 0, w, h).data, base = x.getImageData(0, 0, w, h), p = base.data, i, j, k, dx, dy;
+    function on(i2, j2) { return i2 >= 0 && j2 >= 0 && i2 < w && j2 < h && g[(j2 * w + i2) * 4 + 3] > 110; }
+    for (j = 0; j < h; j++) for (i = 0; i < w; i++) {
+      k = (j * w + i) * 4;
+      if (on(i, j)) { p[k] = p[k + 1] = p[k + 2] = 0; p[k + 3] = 255; continue; }
+      var near = false;
+      for (dy = -1; dy <= 1 && !near; dy++) for (dx = -1; dx <= 1; dx++) if (on(i + dx, j + dy)) { near = true; break; }
+      if (near) { p[k] = p[k + 1] = p[k + 2] = 255; p[k + 3] = 255; }
+    }
+    x.putImageData(base, 0, 0);
+  }
+  function fontReady(cb) {
+    var done = false; function fin() { if (!done) { done = true; cb(); } }
+    if (!CFG.revealText || !document.fonts || !document.fonts.load) return fin();
+    document.fonts.load("16px 'Press Start 2P'", "BUSY").then(fin, fin); setTimeout(fin, 1500);
   }
   function hasAlpha(img) {
     try {
@@ -89,7 +113,7 @@
       fig.classList.add(alpha ? "lr-cut" : "lr-soft");
       fig.style.aspectRatio = (top.naturalWidth / top.naturalHeight).toFixed(4);
       if (CFG.bottom) load(CFG.bottom, function (b) { cb(top, b || crunchy(top), alpha); });
-      else cb(top, crunchy(top), alpha);
+      else fontReady(function () { cb(top, crunchy(top), alpha); });
     });
   }
   function size(o) { return (o.naturalWidth || o.width) / (o.naturalHeight || o.height); }
@@ -147,7 +171,7 @@
       grad: prog("uniform sampler2D uP,uV;void main(){float L=texture(uP,vL).x,R=texture(uP,vR).x,T=texture(uP,vT).x,B=texture(uP,vB).x;" +
         "vec2 v=texture(uV,vUv).xy;v-=vec2(R-L,T-B);o=vec4(v,0.,1.);}"),
       clr: prog("uniform sampler2D uT;uniform float v;void main(){o=v*texture(uT,vUv);}"),
-      show: prog("uniform sampler2D uTop,uBot,uDye;uniform float cA,iA1,iA2,uHas,uPad,uOut;" +
+      show: prog("uniform sampler2D uTop,uBot,uDye;uniform float cA,iA1,iA2,uHas,uPad,uShA;" +
         "vec2 cv(vec2 uv,float ia){vec2 s=cA>ia?vec2(1.,ia/cA):vec2(cA/ia,1.);return ((uv-.5)*uPad)*s+.5;}" +
         "vec4 S(sampler2D t,vec2 uv,float ia){vec2 u=cv(uv,ia);vec4 c=texture(t,u);if(u.x<0.||u.x>1.||u.y<0.||u.y>1.)c.a=0.;if(uHas<.5)c.a=1.;return c;}" +
         "float dens(vec2 uv){vec3 c=texture(uDye,uv).rgb;return max(c.r,max(c.g,c.b));}" +
@@ -156,10 +180,10 @@
         "vec4 A=S(uTop,vUv+n*.02,iA1),B=S(uBot,vUv-n*.03,iA2);" +
         "vec3 bc=mix(tint*.10,tint*1.05+.12,B.r);vec3 col=mix(A.rgb,bc,m);float a=mix(A.a,B.a,m);" +
         "float rim=smoothstep(.1,.3,d)*(1.-smoothstep(.45,.8,d));col+=rim*tint*.35;" +
-        "float oa=a;if(uHas>.5){float e=0.;for(int i=0;i<12;i++){float t=float(i)*.5236;vec2 off=vec2(cos(t)/cA,sin(t))*uOut;" +
-        "e=max(e,mix(S(uTop,vUv+off,iA1).a,S(uBot,vUv+off,iA2).a,m));}" +
-        "oa=max(a,smoothstep(.2,.6,e));col=mix(vec3(1.),col,a);}" +
-        "o=vec4(col*oa,oa);}")
+        "float wa=m*.30*(1.-a);float a2=a+wa;vec3 c2=(col*a+tint*wa)/max(a2,.001);" +
+        "float sh=0.;if(uHas>.5&&uShA>0.){vec2 D=vec2(.012/cA,-.015);for(int i=0;i<14;i++){float t=float(i)*2.39996;float r=.02*sqrt((float(i)+.5)/14.);" +
+        "vec2 off=vec2(cos(t)/cA,sin(t))*r;sh+=mix(S(uTop,vUv-D+off,iA1).a,S(uBot,vUv-D+off,iA2).a,m);}sh/=14.;}" +
+        "float sa=sh*uShA*(1.-a2);o=vec4(c2*a2,a2+sa);}")
     };
 
     var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
@@ -228,7 +252,7 @@
       var a = P.show; use(a, null, dye.r);
       bind(0, tTop, a.u.uTop); bind(1, tBot, a.u.uBot); bind(2, dye.r, a.u.uDye);
       gl.uniform1f(a.u.cA, cA); gl.uniform1f(a.u.iA1, aTop); gl.uniform1f(a.u.iA2, aBot);
-      gl.uniform1f(a.u.uHas, alphaImg ? 1 : 0); gl.uniform1f(a.u.uPad, alphaImg ? 1.12 : 1); gl.uniform1f(a.u.uOut, CFG.outline); draw();
+      gl.uniform1f(a.u.uHas, alphaImg ? 1 : 0); gl.uniform1f(a.u.uPad, alphaImg ? 1.1 : 1); gl.uniform1f(a.u.uShA, CFG.shadow); draw();
     }
 
     var last = 0, t0 = 0;
