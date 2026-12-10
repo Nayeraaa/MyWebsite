@@ -9,13 +9,19 @@
   "use strict";
 
   /* ---------- EDIT ME ---------- */
-  var CFG = {
-   top: "portrait.jpg",     // was "poses.png"
-pageBg: "",              // was "#ffffff", so the contact section stays dark navy
-width: 460,              // optional: your photo is landscape, so a little wider looks better
-pixels: 96,              // optional: higher gives a more detailed pixel version on hover
-alt: "Portrait of Elaf Alnayer. Move the cursor over it to reveal that she is busy working."
-
+   var CFG = {
+    top: "portrait.jpg",
+    bottom: "",
+    revealText: "BUSY|WORKING",
+    pixels: 96,
+    width: 460,
+    rotate: 0,
+    shadow: 0,
+    pageBg: "",
+    blend: "",
+    hint: "hover me",
+    alt: "Portrait of Elaf Alnayer. Move the cursor over it to reveal that she is busy working."
+  };
   var form = document.getElementById("cf");
   if (!form) return;
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
