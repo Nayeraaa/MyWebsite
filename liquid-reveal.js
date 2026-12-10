@@ -10,18 +10,11 @@
 
   /* ---------- EDIT ME ---------- */
   var CFG = {
-    top: "poses.png",  // your cut-out picture (transparent PNG)
-    bottom: "",        // optional: your own 2nd image. "" = auto crunchy pixel version + the reveal text
-    revealText: "BUSY|WORKING",   // what appears in the liquid ("|" = new line). "" = no text
-    pixels: 64,        // crunchiness of the pixel version (lower = chunkier)
-    width: 340,        // size in px (max)
-    rotate: 0,         // tilt in degrees
-    shadow: 0.34,      // 0 = no shadow, 1 = very dark shadow under the poses
-    pageBg: "#ffffff", // contact-page colour, matched to the picture's white background ("" = leave page as is)
-    blend: "",         // optional CSS blend mode for a JPG on a dark page
-    hint: "hover me",
-    alt: "Seven poses of Elaf Alnayer. Move the cursor over them to reveal that she is busy working."
-  };
+   top: "portrait.jpg",     // was "poses.png"
+pageBg: "",              // was "#ffffff", so the contact section stays dark navy
+width: 460,              // optional: your photo is landscape, so a little wider looks better
+pixels: 96,              // optional: higher gives a more detailed pixel version on hover
+alt: "Portrait of Elaf Alnayer. Move the cursor over it to reveal that she is busy working."
 
   var form = document.getElementById("cf");
   if (!form) return;
