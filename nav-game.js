@@ -10,6 +10,9 @@
   ];
   const TEXT = {
     sub: 'Walk over a section or click one to get to know me',
+    keys:,
+    touch:,
+    sub:,
   };
   const SPEED = 300, BEAT = 650, LOAD_MS = 2400;   // px/s · ms standing on a folder before it opens · loading time
 
