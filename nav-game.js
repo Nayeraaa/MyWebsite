@@ -3,10 +3,10 @@
    Edit FOLDERS below to add / rename / re-link folders. */
 (() => {
   const FOLDERS = [
-    { label: 'Research', href: '#research',           color: '#d8b189' },
-    { label: 'Profile',  href: '#dossier',            color: '#b4552f' },
-    { label: 'CV',       href: 'Elaf-Alnayer-CV.pdf', color: '#a8845c' },
-    { label: 'Contact',  href: '#contact',            color: '#efe3d2' }
+    { label: 'Research', href: '#research',           color: '#f3dfc1' },
+    { label: 'Profile',  href: '#dossier',            color: '#f4c7ab' },
+    { label: 'CV',       href: 'Elaf-Alnayer-CV.pdf', color: '#e6d5b8' },
+    { label: 'Contact',  href: '#contact',            color: '#faf6f0' }
   ];
   const TEXT = {
     sub: 'Walk over a section or click one to get to know me',
