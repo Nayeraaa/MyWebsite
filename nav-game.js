@@ -9,9 +9,7 @@
     { label: 'Contact',  href: '#contact',            color: '#efe3d2' }
   ];
   const TEXT = {
-    sub: 'Start by walking over a section — or click one',
-    keys: '← → / A D to walk · hover or click a folder',
-    touch: 'tap a folder or the floor'
+    sub: 'Walk over a section or click one to get to know me',
   };
   const SPEED = 300, BEAT = 650, LOAD_MS = 2400;   // px/s · ms standing on a folder before it opens · loading time
 
