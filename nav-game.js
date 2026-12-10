@@ -3,16 +3,16 @@
    Edit FOLDERS below to add / rename / re-link folders. */
 (() => {
   const FOLDERS = [
-    { label: 'Research', href: '#research',           color: '#d8b189' },
-    { label: 'Profile',  href: '#dossier',            color: '#b4552f' },
-    { label: 'CV',       href: 'Elaf-Alnayer-CV.pdf', color: '#a8845c' },
-    { label: 'Contact',  href: '#contact',            color: '#efe3d2' }
-  ];
-  const TEXT = {
-    sub: 'Start by walking over a section — or click one',
-    keys: '← → / A D to walk · hover or click a folder',
-    touch: 'tap a folder or the floor'
-  };
+  { label: 'Research', href: '#research',           color: '#4da8ff' },
+  { label: 'Profile',  href: '#dossier',            color: '#ff4d29' },
+  { label: 'CV',       href: 'Elaf-Alnayer-CV.pdf', color: '#8ec2ff' },
+  { label: 'Contact',  href: '#contact',            color: '#eef2fa' }
+];
+const TEXT = {
+  sub: 'Walk over a folder, or click one',
+  keys: '← → / A D to walk · hover or click a folder',
+  touch: 'tap a folder or the floor'
+};
   const SPEED = 300, BEAT = 650, LOAD_MS = 2400;   // px/s · ms standing on a folder before it opens · loading time
 
   const home = document.getElementById('home');
