@@ -8,11 +8,10 @@
     { label: 'CV',       href: 'Elaf-Alnayer-CV.pdf', color: '#e6d5b8' },
     { label: 'Contact',  href: '#contact',            color: '#faf6f0' }
   ];
-  const TEXT = {
+   const TEXT = {
     sub: 'Walk over a section or click one to get to know me',
-    keys:,
-    touch:,
-    sub:,
+    keys: '← → or A D to walk',
+    touch: 'Tap a folder to walk there'
   };
   const SPEED = 300, BEAT = 650, LOAD_MS = 2400;   // px/s · ms standing on a folder before it opens · loading time
 
