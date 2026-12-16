@@ -21,9 +21,10 @@
     blend: "",
     hint: "hover me",
     alt: "Portrait of Elaf Alnayer. Move the cursor over it to reveal that she is busy working."
-     };
+    };
   var form = document.getElementById("cf");
   if (!form) return;
+
    ```
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
