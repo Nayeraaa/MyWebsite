@@ -24,6 +24,8 @@
      };
   var form = document.getElementById("cf");
   if (!form) return;
+   ```
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 
   /* ---------- markup + css ---------- */
